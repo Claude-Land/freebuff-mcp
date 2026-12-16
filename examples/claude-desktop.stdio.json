@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "freebuff": {
+      "command": "node",
+      "args": ["/absolute/path/to/freebuff-mcp/dist/index.js", "stdio"],
+      "env": {
+        "FREEBUFF_WORKSPACE_ROOTS": "[\"/absolute/path/to/your/projects\"]",
+        "FREEBUFF_STATE_DIR": "/absolute/path/to/.freebuff-mcp",
+        "FREEBUFF_MCP_SCOPES": "read,write,run",
+        "CODEBUFF_API_KEY": "cb_your_key_here"
+      }
+    }
+  }
+}

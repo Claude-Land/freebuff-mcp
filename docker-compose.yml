@@ -1,0 +1,28 @@
+services:
+  freebuff-mcp:
+    build: .
+    restart: unless-stopped
+    ports:
+      # Bind to loopback. Put an HTTPS reverse proxy (Caddy, nginx, Cloudflare Tunnel)
+      # in front for remote clients such as ChatGPT.
+      - "127.0.0.1:8787:8787"
+    environment:
+      FREEBUFF_MCP_TRANSPORT: http
+      FREEBUFF_MCP_HOST: 0.0.0.0
+      FREEBUFF_MCP_PORT: 8787
+      FREEBUFF_STATE_DIR: /data
+      FREEBUFF_WORKSPACE_ROOTS: '["/workspaces"]'
+      FREEBUFF_MCP_PUBLIC_URL: ${FREEBUFF_MCP_PUBLIC_URL:-}
+      FREEBUFF_MCP_ALLOWED_HOSTS: ${FREEBUFF_MCP_ALLOWED_HOSTS:-}
+      # Paste the JSON array from .env.example. Leave empty to use OAuth only.
+      FREEBUFF_MCP_AUTH_TOKENS: ${FREEBUFF_MCP_AUTH_TOKENS:-}
+      FREEBUFF_MCP_OAUTH_PASSWORD: ${FREEBUFF_MCP_OAUTH_PASSWORD:-}
+      FREEBUFF_MCP_OAUTH_REDIRECT_HOSTS: ${FREEBUFF_MCP_OAUTH_REDIRECT_HOSTS:-}
+      CODEBUFF_API_KEY: ${CODEBUFF_API_KEY:-}
+      FREEBUFF_MCP_LOG_LEVEL: ${FREEBUFF_MCP_LOG_LEVEL:-info}
+    volumes:
+      - ${FREEBUFF_WORKSPACE_DIR:-./workspace}:/workspaces
+      - freebuff-mcp-data:/data
+
+volumes:
+  freebuff-mcp-data:

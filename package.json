@@ -1,0 +1,42 @@
+{
+  "name": "freebuff-mcp",
+  "version": "1.0.0",
+  "description": "MCP server that exposes local Freebuff project inspection and agent runs to Claude, ChatGPT, and other MCP clients.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "freebuff-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/index.js stdio",
+    "start:http": "node dist/index.js http",
+    "dev": "tsc -p tsconfig.json --watch",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@codebuff/sdk": "0.10.7",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "ignore": "7.0.5",
+    "zod": "4.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
