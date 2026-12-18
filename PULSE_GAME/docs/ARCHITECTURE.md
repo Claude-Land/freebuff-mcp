@@ -44,7 +44,7 @@ Le gameplay, l'audio et le rendu sont **indépendants** :
 | **Gameplay** | `src/gameplay/GameplayEngine.ts`, `InputManager.ts` | Machine à états des notes (pending / holding / sliding / done), jugement, combo, gestion des pointeurs, multitouch et clavier |
 | **Scoring** | `src/gameplay/ScoreSystem.ts` | Score déterministe, multiplicateurs, précision, rangs, score maximum |
 | **Settings** | `src/settings/Settings.ts` | Réglages persistés (`pulse.settings.v1`), assainissement, facteurs VFX / particules / DPR |
-| **Progression** | `src/progression/PlayerState.ts`, `challenges.ts`, `cosmetics.ts` | Sauvegarde joueur, récompenses, niveaux, boutique, équipement, succès, défis quotidiens, catalogue cosmétique |
+| **Progression** | `src/progression/PlayerState.ts`, `challenges.ts`, `cosmetics.ts` | Sauvegarde joueur, récompenses, niveaux, boutique, équipement, succès, défis quotidiens et défi du jour, catalogue cosmétique |
 | **Rendu** | `src/render/Renderer.ts`, `VfxSystem.ts` | Décor synchronisé au BPM, piste, anneaux, orbes, traînées, HOLD/SLIDE/DOUBLE/SPECIAL, spritesheets, particules, secousses, flashs |
 | **UI** | `src/ui/App.ts`, `dom.ts`, `i18n.ts`, `screens/*.ts`, `styles/*.css` | Routeur d'écrans, composants DOM, traductions FR/EN, styles responsive paysage |
 | **PWA** | `public/manifest.webmanifest`, `public/sw.js`, `src/main.ts` | Installation, plein écran paysage, précache de la coquille et des fichiers hachés, préchargement en arrière-plan des musiques et visuels (hors-ligne complet) |
@@ -116,10 +116,11 @@ Le gameplay, l'audio et le rendu sont **indépendants** :
 
 - `PlayerState` détient `PlayerSave` (schéma dans `src/core/types.ts`). Clé : `pulse.save.v1`.
 - `JsonStore` encapsule `localStorage` : lecture JSON tolérante aux erreurs, écriture avec repli mémoire en cas de quota ou de stockage bloqué.
-- `load()` réassainit tout : nombres finis et positifs, listes d'éléments valides, équipement possédé et cohérent avec sa catégorie, records valides, succès connus, objectifs quotidiens du jour ou régénérés.
+- `load()` réassainit tout : nombres finis et positifs, listes d'éléments valides, équipement possédé et cohérent avec sa catégorie, records valides, succès connus, objectifs quotidiens du jour ou régénérés, historique du défi du jour (dates valides, doublons fusionnés en conservant le succès, 7 entrées maximum).
 - **Écriture** : `save()` est appelée après chaque action (partie terminée, tutoriel, achat, équipement, réclamation, renommage, reset).
 - **Succès** : `evaluateAchievements()` recalcule les métriques, détecte les nouveaux succès, débloque les cosmétiques et badges associés. La réclamation des pièces reste explicite (`claimAchievement`).
 - **Défis quotidiens** : `dailyDefsForDate(date)` tire 3 objectifs (un par groupe) avec un RNG déterministe semé par la date locale ; `refreshDaily()` les renouvelle au changement de jour.
+- **Défi du jour** : `dailyChallengeForDate(date)` tire un seul défi (morceau, difficulté Facile/Normal/Difficile, objectif parmi Sans MISS / Précision ≥ 90 % / Rang A ou mieux / Score ≥ 80 %) avec un RNG déterministe semé par la date locale : même défi pour tous, sans serveur. `SongSelectScreen` affiche une carte compacte en tête de la liste ; un clic lance directement le morceau. Dans `recordPlay()`, `recordDailyChallenge()` évalue `dailyChallengeSuccess()` uniquement si le morceau et la difficulté correspondent, puis ajoute ou met à jour l'entrée du jour (`{ date, success }`, le succès reste acquis) et garde les 7 derniers jours. `dailyChallengeHistory` est la seule donnée stockée ; le résultat affiche un toast court.
 - **Achats** : `buyItem()` vérifie l'existence, la possession et le solde ; `equipItem()` vérifie la possession et la catégorie (les badges ne s'équipent pas).
 - **Reset** : `resetProgress()` crée une sauvegarde neuve en conservant le pseudo ; les réglages ne sont pas touchés.
 

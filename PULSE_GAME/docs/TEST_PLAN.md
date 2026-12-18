@@ -19,7 +19,7 @@ npm run typecheck && npm test && npm run build
 
 ## 2. Tests automatisés (Vitest)
 
-5 suites, **72 tests**, tous verts au 18/12/2026 (durée ~1,5 s).
+5 suites, **76 tests**, tous verts au 18/12/2026 (durée ~1,6 s).
 
 ### `tests/score-engine.test.ts`
 
@@ -52,6 +52,7 @@ npm run typecheck && npm test && npm run build
 - Fond : mode auto, achat + équipement, retour en auto.
 - Pseudo : espaces supprimés, pseudo vide refusé, limite de 16 caractères.
 - Quotidiens : déterminisme par date, 3 objectifs distincts, réclamation unique, solde, objectif non terminé, nouveau jour → nouveaux objectifs non réclamés ; `ensureDaily()` persiste le renouvellement (vérifié dans le stockage simulé).
+- Défi du jour : un défi déterministe par date locale (même résultat au même jour, liste des morceaux identique au catalogue, difficulté et objectif valides, variété sur 30 jours) ; `dailyChallengeSuccess()` vrai uniquement sur le couple morceau + difficulté exact et si l'objectif est atteint (Sans MISS, précision ≥ 90 %, rang ≥ A, score ≥ 80 % du max), faux pour un autre morceau, le tutoriel ou un résultat non terminé ; `recordPlay` enregistre réussi/raté une fois par jour, conserve un succès acquis, ignore les autres charts, limite l'historique à 7 jours ; assainissement au chargement (dates invalides, doublons, plus de 7 entrées) et remise à zéro avec la progression.
 - Persistance : aller-retour complet via un stockage simulé (pseudo, tutoriel, achat, équipement, record, succès réclamé, pièces, XP).
 - Robustesse : JSON corrompu, sauvegarde étrangère (valeurs négatives, éléments inconnus, équipement non possédé, record invalide, succès inconnu) → assainissement ou sauvegarde neuve.
 - Stockage qui lève des exceptions (quota / privé) → fonctionnement en mémoire.
@@ -156,6 +157,8 @@ Aucune erreur JavaScript non gérée n'a été relevée pendant ces scénarios (
   - hors-ligne partiel après la première visite → préchargement en arrière-plan de toutes les musiques, du kit UI, des fonds, particules, spritesheets, polices et cosmétiques par défaut (182 fichiers) ; réseau d'abord pour les JSON, cache d'abord pour les assets ; le beacon Cloudflare `/cdn-cgi/` n'est plus intercepté.
 - **Passe proactive — écran de fin sur mobile paysage** :
   - à 844×390 et 667×375, les libellés de statistiques étaient tronqués (« PRÉCIS… », « MEILLE… ») et la carte des jugements affichait une barre de défilement inutile (filigrane débordant en bas) → mise en page compacte dédiée jusqu'à 900 px de large, filigrane contenu dans la carte, libellé « Combo max », boutons d'action agrandis (39–41 px de haut) ; captures 52 à 54 dans `shots/` (après) contre 50 et 51 (avant).
+- **Passe — défi du jour** :
+  - défi unique déterministe par date locale (morceau + difficulté + objectif, sans serveur), carte compacte en tête de la sélection des morceaux avec état « À faire / Réussi / Raté » et 7 points d'historique ; clic → lancement direct du morceau ; toast court sur l'écran de résultats ; vérifié en navigateur : carte et états aux tailles 844×390, 667×375 et 568×320 (captures 92 à 97), clic → partie « Sugar Rush · Facile » conforme au défi du 18/12/2026, résultat raté → toast « Défi du jour manqué » + carte « Raté » + point rouge, résultat réussi → toast « Défi du jour réussi » + carte « Réussi » + point vert, un autre morceau ne modifie pas l'historique ; 76 tests OK.
 - **Passe proactive — ressenti de jeu (timing et lisibilité)** :
   - synchronisation : l'analyse du signal décodé (analyse du tampon Web Audio, dérivée autour des temps forts) montre que les 6 MP3 + le tutoriel conservent le délai codeur MP3 de 1105 échantillons (~25 ms) : le premier kick de « Sugar Rush » arrivait à +24,7 ms du temps 0 du chart. `startTrack(url, leadIn, duration)` saute maintenant ce délai quand le tampon décodé dépasse la durée du chart ; vérifié dans le navigateur : source démarrée avec `offset = 0,025057 s`, kick ramené à −0,4 ms du temps théorique ; test unitaire ajouté. Parties complètes automatiques (appuis `PointerEvent` calés sur l'horloge audio) : « Aurora Drift » Normal 232/232 PERFECT, « Sugar Rush » Expert 475 PERFECT + 10 MISS volontaires pour le retour de raté, « Neon Orbit » Difficile 351/351 PERFECT ; moyennes des deltas par tiers début/milieu/fin : 7,3/9,1/8,6 ms, 7,0/7,1/7,5 ms et 9,0/8,1/8,7 ms (latence de dispatch rAF), soit aucune dérive ; 60 FPS constants, horloge à taux 1,00001 ;
   - lisibilité : dans les drops denses Expert (8 à 9 notes/s), les gros bursts blancs dessinés par-dessus les notes masquaient les orbes, les pads et le jugement sur 667×375 et 568×320. Les bursts sont réduits (205/140 u au lieu de 250/170 u, alpha 0,68/0,48), le flash PERFECT passe de 0,16 à 0,10, et `VfxSystem.drawBack()` est dessiné sous les notes tandis que `drawOverlay()` garde le flash et la vignette de rupture au-dessus. Vérifié par captures avant/après 73 à 79 → 80 à 83 : orbes et anneaux nets sous les impacts, jugement PERFECT/MISS lisible, score/combo/multiplicateur/barre de progression entièrement visibles à 667×375 et 568×320 ;
