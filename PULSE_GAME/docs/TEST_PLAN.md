@@ -19,7 +19,7 @@ npm run typecheck && npm test && npm run build
 
 ## 2. Tests automatisés (Vitest)
 
-4 suites, **63 tests**, tous verts au 17/12/2026 (durée ~1 s).
+5 suites, **71 tests**, tous verts au 18/12/2026 (durée ~1,5 s).
 
 ### `tests/score-engine.test.ts`
 
@@ -67,6 +67,18 @@ npm run typecheck && npm test && npm run build
 - Tutoriel : 9 notes jugées, 5 types, étapes couvrant TAP/HOLD/SLIDE/DOUBLE/SPECIAL, textes FR/EN, proximité d'une note.
 - Assets : tous les sprites, images UI et particules référencés par `Assets.ts` existent ; polices et images `url(...)` du CSS existent ; manifest PWA (nom, plein écran, paysage, icônes existantes dont une maskable, apple-touch-icon), service worker et métadonnées `index.html`.
 - Service worker : toutes les entrées de préchargement (`SHELL`, `MUSIC`, `CORE_ASSETS`) existent dans `public/`, les 25 charts et les 7 musiques sont listés ; aucune entrée fantôme.
+
+### `tests/audio.test.ts`
+
+Environnement Web Audio simulé (contexte, gains, sources, tampons factices) :
+
+- `startTrack` remplace la source en cours (l'ancienne est arrêtée et détachée) : un seul lecteur actif.
+- Un `startTrack` obsolète (chargement lent) est annulé sans créer de seconde source quand un démarrage plus récent survient.
+- `fadeOutAndStop` programme le fondu et l'arrêt réel de la source dans le graphe audio (sans minuterie JS) ; `onended` libère la source et restaure le gain ; un nouveau morceau ou `stopTrack` annule un fondu en cours.
+- Pause / reprise : l'horloge musicale est figée pendant la suspension et reprend exactement au même endroit.
+- Reprise bloquée : `resume()` reste borné à 800 ms, reste en pause si le navigateur refuse, et suspend à nouveau le contexte si la reprise en attente aboutit trop tard.
+- Audio bloqué avant la première interaction : `ensureContext()` rend un contexte suspendu sans bloquer (course de 300 ms).
+- Volume musique et effets à zéro : gains à 0, fondu sans erreur, restauration à 0,8.
 
 ### `tests/settings-utils.test.ts`
 
@@ -143,6 +155,12 @@ Aucune erreur JavaScript non gérée n'a été relevée pendant ces scénarios (
   - hors-ligne partiel après la première visite → préchargement en arrière-plan de toutes les musiques, du kit UI, des fonds, particules, spritesheets, polices et cosmétiques par défaut (182 fichiers) ; réseau d'abord pour les JSON, cache d'abord pour les assets ; le beacon Cloudflare `/cdn-cgi/` n'est plus intercepté.
 - **Passe proactive — écran de fin sur mobile paysage** :
   - à 844×390 et 667×375, les libellés de statistiques étaient tronqués (« PRÉCIS… », « MEILLE… ») et la carte des jugements affichait une barre de défilement inutile (filigrane débordant en bas) → mise en page compacte dédiée jusqu'à 900 px de large, filigrane contenu dans la carte, libellé « Combo max », boutons d'action agrandis (39–41 px de haut) ; captures 52 à 54 dans `shots/` (après) contre 50 et 51 (avant).
+- **Passe proactive — fiabilité audio et chargement** :
+  - fin de morceau : le fondu était lancé mais sa minuterie d'arrêt était annulée au changement d'écran, et le gain restait au plancher du fondu → `fadeOutAndStop()` programme maintenant le fondu et `source.stop()` dans le graphe audio, `onended` libère la source et restaure le gain (0,8) ; vérifié en navigateur : source libérée, `isPlaying=false`, gain 0,8 sur l'écran de résultats, morceau suivant audible ;
+  - relance / changement de morceau : `startTrack` invalide les démarrages en attente (jeton) et arrête l'ancienne source avant d'en créer une nouvelle ; clic de reprise bloqué contre les doubles appuis (garde `resuming`) ;
+  - pause / reprise : une reprise lente restait « en attente » et pouvait relancer la musique sous l'écran de pause → le contexte est re-suspendu si la reprise aboutit après le délai de 800 ms ; reprise pendant que l'onglet passe en arrière-plan → contexte re-suspendu, jeu laissé en pause ; démarrage pendant que l'onglet est masqué → pause immédiate ; vérifié en navigateur : horloge figée (écart 0 ms pendant 0,9 s de pause et 0,7 s onglet masqué), reprise au même endroit (écart 41 ms sur la première image, latence du clic), relance depuis la pause → décompte à −2,0 s et son actif ;
+  - audio bloqué avant interaction : vérifié avec un contexte forcé suspendu → overlay « Touchez pour commencer » + message « Impossible de démarrer l’audio. Touchez à nouveau. », aucune source ni lecture fantôme, puis démarrage normal une fois l'audio autorisé ;
+  - chargement : délai maximal de 15 s, bouton **Retour** sur l'écran de chargement (et touche Échap), écran d'erreur avec **Réessayer** et **Retour aux morceaux** ; vérifié en navigateur : requête audio en échec → erreur + réessai concluant ; requête bloquée → message « Le morceau met trop de temps à charger. » après 14,9 s puis réessai concluant ; captures 60 à 68 dans `shots/`.
 
 ## 5. Ce qui n'a pas été vérifié
 

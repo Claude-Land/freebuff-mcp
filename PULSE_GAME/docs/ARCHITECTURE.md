@@ -39,7 +39,7 @@ Le gameplay, l'audio et le rendu sont **indépendants** :
 | Module | Fichiers | Rôle |
 |---|---|---|
 | **Core** | `src/core/types.ts`, `utils.ts`, `Storage.ts`, `Assets.ts` | Types partagés, fonctions pures (formatage, easing, hash, RNG déterministe, couleurs), `JsonStore` sécurisé, cache et préchargeur d'images |
-| **Audio** | `src/audio/AudioEngine.ts`, `Sfx.ts` | Contexte Web Audio, gain musique/effets, compresseur, chargement/décodage/cache des morceaux, horloge, pause/reprise, fondu, aperçus HTMLAudio, effets sonores synthétisés |
+| **Audio** | `src/audio/AudioEngine.ts`, `Sfx.ts` | Contexte Web Audio, gain musique/effets, compresseur, chargement/décodage/cache des morceaux, source unique, horloge, pause/reprise, fin de morceau avec fondu et arrêt réel, aperçus HTMLAudio, effets sonores synthétisés |
 | **Chart / Timeline** | `src/gameplay/ChartRuntime.ts`, `src/content/Catalog.ts` | Validation et développement des charts (`double` → 2 taps liés), catalogue des morceaux, chargement JSON |
 | **Gameplay** | `src/gameplay/GameplayEngine.ts`, `InputManager.ts` | Machine à états des notes (pending / holding / sliding / done), jugement, combo, gestion des pointeurs, multitouch et clavier |
 | **Scoring** | `src/gameplay/ScoreSystem.ts` | Score déterministe, multiplicateurs, précision, rangs, score maximum |
@@ -55,7 +55,7 @@ Le gameplay, l'audio et le rendu sont **indépendants** :
 2. `GameScreen.mount()` construit le HUD et les overlays, crée le canvas, puis `init()` :
    - lit `Catalog` et `settingsStore` ;
    - crée `GameRenderer` + `VfxSystem`, `InputManager` ;
-   - lance en parallèle le chargement du chart (`freshChart`), du morceau (`audio.loadTrack`) et des images (`images.preload`) ;
+   - lance en parallèle le chargement du chart (`freshChart`), du morceau (`audio.loadTrack`) et des images (`images.preload`), borné à 15 s (`LOAD_TIMEOUT_MS`) ; l'écran de chargement propose **Retour** (et Échap), et un échec ou un retard affiche l'overlay d'erreur avec **Réessayer** et **Retour aux morceaux** ;
    - crée `GameplayEngine` avec les notes neuves et un `ScoreSystem` neuf ;
    - passe l'état à `ready`.
 3. Si le contexte audio est déjà `running` (geste utilisateur lors de la navigation), `beginPlay()` démarre automatiquement. Sinon l'overlay « Touchez pour commencer » appelle `onStartTap()` → `ensureContext()` → `beginPlay()`.
@@ -67,26 +67,27 @@ Le gameplay, l'audio et le rendu sont **indépendants** :
    - HUD mis à jour à partir de `engine.snapshot()`.
 6. Les entrées (`InputManager`) appellent `engine.pressPad / releasePad / movePointer` avec `getTime()` = même horloge.
 7. `engine` émet `onJudge`, `onHoldStart`, `onSlideStart`, `onComboBreak` : `GameScreen` déclenche les effets (particules, secousses, anneau, jugement, son, combo).
-8. À `time >= endAt` : `finish()` fane la musique, construit `PlayResult`, appelle `player.completeTutorial()` ou `player.recordPlay()`, puis navigue vers `ResultScreen` (`replace: true`).
+8. À `time >= endAt` : `finish()` appelle `audio.fadeOutAndStop(0.3)` (fondu et arrêt de la source programmés dans le graphe audio, donc indépendants du changement d'écran), construit `PlayResult`, appelle `player.completeTutorial()` ou `player.recordPlay()`, puis navigue vers `ResultScreen` (`replace: true`).
 
 ### Pause, reprise, recommencer, quitter
 
-- **Pause** (`Échap`, `P`, bouton HUD, onglet masqué, ou perte de focus audio `statechange` / `interrupted`) : `input.releaseAll()` relâche les pointeurs et touches encore actifs (un HOLD relâché avant sa fin devient donc MISS, un HOLD dans la grâce de 140 ms est validé ; aucun HOLD ne peut être validé sans doigt après la reprise), puis `audio.pause()` (`ctx.suspend()`), arrêt de la boucle rAF, overlay affiché, Wake Lock relâché. L'horloge audio étant figée, le temps de jeu ne bouge pas. La reprise (`audio.resume()`, bornée à 800 ms) reste en pause avec un message si le navigateur refuse de réactiver le contexte audio.
-- **Reprise** : `audio.resume()` (`ctx.resume()`), la boucle redémarre.
+- **Pause** (`Échap`, `P`, bouton HUD, onglet masqué, ou perte de focus audio `statechange` / `interrupted`) : `input.releaseAll()` relâche les pointeurs et touches encore actifs (un HOLD relâché avant sa fin devient donc MISS, un HOLD dans la grâce de 140 ms est validé ; aucun HOLD ne peut être validé sans doigt après la reprise), puis `audio.pause()` (`ctx.suspend()`), arrêt de la boucle rAF, overlay affiché, Wake Lock relâché. L'horloge audio étant figée, le temps de jeu ne bouge pas. La reprise (`audio.resume()`, bornée à 800 ms) garde l'overlay et affiche un message si le navigateur refuse de réactiver le contexte ; si la reprise en attente aboutit trop tard, le contexte est re-suspendu pour que la musique ne joue jamais sous l'écran de pause. Un seul appel de reprise peut aboutir à la fois (`resuming`).
+- **Reprise** : `audio.resume()` (`ctx.resume()`), la boucle redémarre. Si l'onglet est masqué pendant la reprise, le contexte est re-suspendu et le jeu reste en pause.
+- **Démarrage en arrière-plan** : si l'onglet est masqué au moment où `beginPlay()` passe en `playing`, la partie est immédiatement mise en pause.
 - **Recommencer** : arrêt du morceau, `ctx.resume()` dans le geste de clic, navigation `replace` vers une nouvelle instance de `GameScreen` (nouveau chart, nouveau score).
 - **Quitter** : arrêt audio, retour à la sélection ou à l'accueil (tutoriel).
 
 ## 4. Horloge audio et synchronisation
 
-- Un seul morceau est joué via un `AudioBufferSourceNode` créé par `AudioEngine.startTrack()`.
-- `startedAt = ctx.currentTime + leadIn` ; `src.start(startedAt)` programme la lecture. `clock() = ctx.currentTime - startedAt`.
+- Un seul morceau est joué via un `AudioBufferSourceNode` créé par `AudioEngine.startTrack()`. Un jeton (`startToken`) invalide les démarrages en attente dès qu'un nouveau `startTrack()`, `stopTrack()` ou `fadeOutAndStop()` survient ; l'ancienne source est arrêtée et détachée avant d'en créer une nouvelle, et une lecture obsolète lève une erreur `AbortError` sans créer de source. `fadeOutAndStop()` programme le fondu et `src.stop(fin)` dans le graphe audio ; `onended` libère la source et restaure le gain musique.
+- `startedAt = ctx.currentTime + leadIn` ; `src.start(startedAt)` programme la lecture. `clock() = ctx.currentTime - startedAt`. Pendant une pause, `ctx.suspend()` fige `currentTime` : l'horloge et les notes reprennent exactement au même endroit.
 - `leadIn = 2.4 s` (constante `LEAD_IN` de `GameScreen`). Pendant le décompte, `time` est négatif : les premières notes approchent déjà.
 - **Offset de synchronisation** : `chartTime = audio.clock() − offsetMs / 1000 − chart.offset`. L'offset joueur (réglages, ms) et l'offset initial du chart (`offset`, secondes, 0 par défaut) s'ajoutent ; une valeur positive retarde les notes et les jugements. L'horloge audio, elle, n'est jamais modifiée.
 - **Latence de sortie** : `audio.clock()` retire aussi `AudioContext.outputLatency` (plafonnée à 500 ms) pour que les notes visuelles et les jugements correspondent au son réellement entendu (haut-parleur du téléphone, Bluetooth).
 - **Calibration** : 8 clics espacés de 0,75 s sont programmés dans le futur (`ctx.currentTime + délai`) et joués par `Sfx`. Chaque appui enregistre `delta = ctx.currentTime - beat`. La recommandation est la moyenne des deltas, arrondie en ms et bornée à ±200 ms.
 - Le rendu ne pilote jamais la synchronisation : même si une frame est en retard, `engine.update(time)` et le rendu utilisent tous deux l'horloge audio. Un `dt` seulement visuel est passé au rendu pour les animations.
 - `AudioEngine.loadTrack()` garde au plus 2 `AudioBuffer` décodés en mémoire (environ 35 Mo de PCM par morceau) et libère le plus ancien.
-- `ensureContext()` et `startTrack()` bornent les appels à `ctx.resume()` par une course de 300 ms : le chargement ne peut pas rester bloqué si le navigateur exige un geste utilisateur.
+- `ensureContext()` et `startTrack()` bornent les appels à `ctx.resume()` par une course de 300 ms : le chargement ne peut pas rester bloqué si le navigateur exige un geste utilisateur. Si le contexte reste suspendu, `beginPlay()` annule la source, revient à l'overlay « Touchez pour commencer » et affiche un message ; aucune lecture fantôme n'est laissée.
 
 ## 5. Entrées
 
