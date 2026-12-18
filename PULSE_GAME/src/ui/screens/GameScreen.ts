@@ -12,6 +12,7 @@ import { t } from '../i18n';
 import { el, clear, icon, toast } from '../dom';
 
 const LEAD_IN = 2.4;
+const LOAD_TIMEOUT_MS = 15000;
 
 interface GameParams {
   songId?: string;
@@ -50,7 +51,9 @@ export class GameScreen implements Screen {
   private lastHintIndex = -1;
   private lastCountLabel = '';
   private lastJudgmentTimer: number | null = null;
-  private stopAudioTimer: number | null = null;
+  private resuming = false;
+  private loadTimer: number | null = null;
+  private loadReject: ((err: Error) => void) | null = null;
   private accent = '#7C4DFF';
   private accent2 = '#22D3EE';
   private intensity = 1;
@@ -110,7 +113,13 @@ export class GameScreen implements Screen {
     for (const id of this.timers) clearTimeout(id);
     this.timers.clear();
     if (this.lastJudgmentTimer !== null) clearTimeout(this.lastJudgmentTimer);
-    if (this.stopAudioTimer !== null) clearTimeout(this.stopAudioTimer);
+    if (this.loadTimer !== null) {
+      clearTimeout(this.loadTimer);
+      this.loadTimer = null;
+    }
+    const rejectLoad = this.loadReject;
+    this.loadReject = null;
+    rejectLoad?.(new Error('Chargement annulé'));
     this.input?.detach();
     this.unbindGlobal();
     this.releaseWakeLock();
@@ -209,6 +218,10 @@ export class GameScreen implements Screen {
         el('img', { class: 'game-loading-orb', src: 'assets/pulse/Cosmetics/Skins/Balls/skin_01_holo_dream.png', alt: '' }),
         this.loadingLabel,
         el('div', { class: 'bar game-loading-bar' }, this.loadingFill),
+        el('button', {
+          class: 'btn btn-ghost btn-mini game-loading-back', type: 'button',
+          onClick: () => this.quitToMenu(this.isTutorial),
+        }, [icon('back', 'btn-icon', ''), el('span', { class: 'btn-label' }, t('common.back'))]),
       ]),
     ]);
 
@@ -244,14 +257,16 @@ export class GameScreen implements Screen {
         icon('info', 'error-icon', ''),
         el('h2', {}, t('game.loadError')),
         el('p', { class: 'error-detail' }, ''),
-        el('button', {
-          class: 'btn btn-primary', type: 'button',
-          onClick: () => {
-            this.app.audio.stopTrack(true);
-            this.keepAudio = true;
-            void this.app.navigate(this.isTutorial ? 'home' : 'songs', { select: this.params.songId }, { replace: true });
-          },
-        }, [icon('back', 'btn-icon', ''), el('span', { class: 'btn-label' }, this.isTutorial ? t('game.quit') : t('game.backToSongs'))]),
+        el('div', { class: 'error-actions' }, [
+          el('button', {
+            class: 'btn btn-primary', type: 'button',
+            onClick: () => this.retryLoad(),
+          }, [icon('restart', 'btn-icon', ''), el('span', { class: 'btn-label' }, t('common.retry'))]),
+          el('button', {
+            class: 'btn btn-secondary', type: 'button',
+            onClick: () => this.leaveGame(),
+          }, [icon('back', 'btn-icon', ''), el('span', { class: 'btn-label' }, this.isTutorial ? t('common.back') : t('game.backToSongs'))]),
+        ]),
       ]),
     ]);
 
@@ -327,7 +342,7 @@ export class GameScreen implements Screen {
       if (this.state === 'playing' || this.state === 'paused') {
         e.preventDefault();
         this.togglePause();
-      } else if (this.state === 'ready' || this.state === 'error') {
+      } else if (this.state === 'ready' || this.state === 'error' || this.state === 'loading') {
         e.preventDefault();
         this.quitToMenu(this.isTutorial);
       }
@@ -433,7 +448,23 @@ export class GameScreen implements Screen {
         imgDone = loaded;
         setLoad();
       }).then(() => undefined);
-      const [parsed] = await Promise.all([chartPromise, audioPromise, imgPromise]);
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        this.loadReject = reject;
+        this.loadTimer = window.setTimeout(() => {
+          this.loadTimer = null;
+          reject(new Error(t('game.loadTimeout')));
+        }, LOAD_TIMEOUT_MS);
+      });
+      let parsed: ParsedChart;
+      try {
+        [parsed] = await Promise.race([Promise.all([chartPromise, audioPromise, imgPromise]), timeoutPromise]);
+      } finally {
+        if (this.loadTimer !== null) {
+          clearTimeout(this.loadTimer);
+          this.loadTimer = null;
+        }
+        this.loadReject = null;
+      }
       if (this.cancelled) return;
 
       this.parsed = parsed;
@@ -482,8 +513,8 @@ export class GameScreen implements Screen {
         this.startOverlay.classList.remove('hidden');
       }
     } catch (err) {
-      console.error('[game] init failed', err);
       if (this.cancelled) return;
+      console.error('[game] init failed', err);
       this.state = 'error';
       this.loadingOverlay.classList.add('hidden');
       this.startOverlay.classList.add('hidden');
@@ -514,12 +545,14 @@ export class GameScreen implements Screen {
     try {
       await this.app.audio.startTrack(this.musicUrl, LEAD_IN);
     } catch (err) {
+      if (this.cancelled) return;
       console.error('[game] audio start failed', err);
       this.state = 'ready';
       this.startOverlay.classList.remove('hidden');
       toast(t('game.startError'), 'error');
       return;
     }
+    if (this.cancelled) return;
     // Mobile browsers can refuse to resume until a gesture: never start a frozen clock.
     const ctx = this.app.audio.ctx;
     if (ctx && ctx.state !== 'running') {
@@ -549,6 +582,10 @@ export class GameScreen implements Screen {
     this.fpsStart = 0;
     void this.acquireWakeLock();
     this.updateTutorialHint(-LEAD_IN);
+    if (document.hidden) {
+      this.pauseGame(false);
+      return;
+    }
     this.raf = requestAnimationFrame(this.frame);
   }
 
@@ -806,21 +843,31 @@ export class GameScreen implements Screen {
   }
 
   private async resumeGame(): Promise<void> {
-    if (this.state !== 'paused') return;
-    this.app.sfx.play('confirm');
-    await this.app.audio.resume();
-    if (this.cancelled || this.state !== 'paused') return;
-    const ctx = this.app.audio.ctx;
-    if (ctx && ctx.state !== 'running') {
-      // Audio still blocked (mobile autoplay policy / OS interruption): stay paused.
-      toast(t('game.startError'), 'error');
-      return;
+    if (this.state !== 'paused' || this.resuming) return;
+    this.resuming = true;
+    try {
+      this.app.sfx.play('confirm');
+      await this.app.audio.resume();
+      if (this.cancelled || this.state !== 'paused') return;
+      const ctx = this.app.audio.ctx;
+      if (ctx && ctx.state !== 'running') {
+        // Audio still blocked (mobile autoplay policy / OS interruption): stay paused.
+        toast(t('game.startError'), 'error');
+        return;
+      }
+      if (document.hidden) {
+        // The tab went to the background during resume: freeze the track again.
+        await this.app.audio.pause();
+        return;
+      }
+      this.pauseOverlay.classList.add('hidden');
+      this.state = 'playing';
+      this.lastTs = performance.now();
+      void this.acquireWakeLock();
+      this.raf = requestAnimationFrame(this.frame);
+    } finally {
+      this.resuming = false;
     }
-    this.pauseOverlay.classList.add('hidden');
-    this.state = 'playing';
-    this.lastTs = performance.now();
-    void this.acquireWakeLock();
-    this.raf = requestAnimationFrame(this.frame);
   }
 
   private async restartGame(): Promise<void> {
@@ -845,6 +892,20 @@ export class GameScreen implements Screen {
     void this.app.navigate('game', { ...this.params }, { replace: true });
   }
 
+  private retryLoad(): void {
+    this.app.sfx.play('confirm');
+    this.app.audio.stopTrack(true);
+    this.keepAudio = true;
+    void this.app.navigate('game', { ...this.params }, { replace: true });
+  }
+
+  private leaveGame(): void {
+    this.app.audio.stopTrack(true);
+    this.keepAudio = true;
+    if (this.isTutorial) void this.app.navigate('home', {}, { replace: true });
+    else void this.app.navigate('songs', { select: this.params.songId, difficulty: this.difficulty }, { replace: true });
+  }
+
   private quitToMenu(tutorialSkip = false): void {
     this.keepAudio = true;
     this.app.audio.stopTrack(true);
@@ -864,9 +925,7 @@ export class GameScreen implements Screen {
     this.releaseWakeLock();
     this.keepAudio = true;
     const app = this.app;
-    app.audio.fadeOut(0.3);
-    this.stopAudioTimer = window.setTimeout(() => app.audio.stopTrack(), 340);
-    this.timers.add(this.stopAudioTimer);
+    app.audio.fadeOutAndStop(0.3);
 
     const engine = this.engine!;
     const snap = engine.snapshot();
