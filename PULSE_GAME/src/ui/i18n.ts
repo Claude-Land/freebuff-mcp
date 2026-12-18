@@ -143,7 +143,7 @@ const FR: Dict = {
   'result.bestScore': 'Record personnel',
   'result.score': 'Score',
   'result.accuracy': 'Précision',
-  'result.maxCombo': 'Meilleur combo',
+  'result.maxCombo': 'Combo max',
   'result.rank': 'Rang',
   'result.judgments': 'Jugements',
   'result.perfect': 'Parfait',

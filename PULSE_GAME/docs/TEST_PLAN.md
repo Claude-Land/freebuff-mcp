@@ -141,6 +141,8 @@ Aucune erreur JavaScript non gérée n'a été relevée pendant ces scénarios (
   - écran qui s'éteint pendant un long morceau → Screen Wake Lock demandé en jeu et relâché en pause/fin ;
   - FPS insuffisants sur téléphone en qualité haute → qualité adaptative en fenêtres de 2,5 s après le décompte (deux paliers : DPR 1 + effets 0,6/0,7, puis 0,3/0,5) ;
   - hors-ligne partiel après la première visite → préchargement en arrière-plan de toutes les musiques, du kit UI, des fonds, particules, spritesheets, polices et cosmétiques par défaut (182 fichiers) ; réseau d'abord pour les JSON, cache d'abord pour les assets ; le beacon Cloudflare `/cdn-cgi/` n'est plus intercepté.
+- **Passe proactive — écran de fin sur mobile paysage** :
+  - à 844×390 et 667×375, les libellés de statistiques étaient tronqués (« PRÉCIS… », « MEILLE… ») et la carte des jugements affichait une barre de défilement inutile (filigrane débordant en bas) → mise en page compacte dédiée jusqu'à 900 px de large, filigrane contenu dans la carte, libellé « Combo max », boutons d'action agrandis (39–41 px de haut) ; captures 52 à 54 dans `shots/` (après) contre 50 et 51 (avant).
 
 ## 5. Ce qui n'a pas été vérifié
 

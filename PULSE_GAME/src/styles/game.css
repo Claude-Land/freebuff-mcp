@@ -770,7 +770,7 @@
 .result-watermark {
   position: absolute;
   left: 50%;
-  bottom: -9%;
+  bottom: 0;
   width: 54%;
   transform: translateX(-50%);
   opacity: 0.09;
@@ -1301,20 +1301,107 @@
   .hud-right {
     gap: 0.3rem;
   }
+}
+/* Phones held in landscape: keep the result cards readable and compact. */
+@media (max-width: 900px) {
+  .result-topbar {
+    padding-top: calc(env(safe-area-inset-top) + 0.35rem);
+    padding-bottom: 0.12rem;
+  }
   .result-layout {
-    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.02fr) minmax(0, 1.12fr);
-    gap: 0.35rem;
-    padding-left: 0.45rem;
-    padding-right: 0.45rem;
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.04fr) minmax(0, 1.14fr);
+    gap: 0.38rem;
+    padding-left: calc(env(safe-area-inset-left) + 0.55rem);
+    padding-right: calc(env(safe-area-inset-right) + 0.55rem);
+    padding-bottom: calc(env(safe-area-inset-bottom) + 0.45rem);
+  }
+  .result-left,
+  .result-mid,
+  .result-right {
+    border-radius: 1.05rem;
+  }
+  .result-left {
+    padding: 0.42rem 0.36rem 0.4rem;
+    gap: 0.2rem;
+  }
+  .result-rank-wrap {
+    width: clamp(74px, 19vh, 118px);
+  }
+  .result-rank-letter {
+    font-size: clamp(2rem, 7.4vh, 4rem);
+  }
+  .result-badges {
+    gap: 0.22rem;
   }
   .result-badge {
-    font-size: 0.54rem;
+    padding: 0.12rem 0.45rem 0.12rem 0.16rem;
+    font-size: 0.55rem;
+  }
+  .result-badge img {
+    height: clamp(17px, 2.9vh, 23px);
+  }
+  .result-score-box {
+    gap: 0;
+  }
+  .result-score-value {
+    font-size: clamp(1.2rem, 2.2vw + 0.4vh, 1.9rem);
+  }
+  .result-max-score,
+  .result-rank-meta {
+    font-size: 0.58rem;
+  }
+  .result-mid {
+    padding: 0.42rem 0.48rem;
+    gap: 0.32rem;
+  }
+  .result-stats {
+    gap: 0.25rem;
+  }
+  .stat-cell {
+    padding: 0.3rem 0.36rem;
+    border-radius: 0.65rem;
+    gap: 0.04rem;
+  }
+  .stat-label {
+    font-size: 0.5rem;
+    letter-spacing: 0.035em;
+  }
+  .stat-value {
+    font-size: clamp(0.72rem, 1.05vw, 0.88rem);
+  }
+  .result-watermark {
+    width: 48%;
+  }
+  .judgment-rows {
+    gap: 0.28rem;
+  }
+  .judgment-row {
+    gap: 0.36rem;
   }
   .judgment-row-img {
-    max-width: 6rem;
+    height: clamp(19px, 3.4vh, 26px);
+    max-width: 5.6rem;
+  }
+  .judgment-count {
+    font-size: 0.78rem;
+  }
+  .result-right {
+    padding: 0.42rem 0.48rem 0.38rem;
+    gap: 0.26rem;
+  }
+  .result-right-scroll {
+    gap: 0.28rem;
+  }
+  .reward-box {
+    padding: 0.36rem 0.45rem;
+    gap: 0.26rem;
+  }
+  .result-actions {
+    gap: 0.28rem;
   }
   .result-actions .btn {
-    font-size: 0.68rem;
+    min-height: clamp(36px, 10.5vh, 44px);
+    font-size: 0.7rem;
     padding: 0 0.35rem;
   }
   .tutorial-result {
