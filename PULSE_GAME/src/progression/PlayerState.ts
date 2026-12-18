@@ -1,5 +1,7 @@
 import type {
   AchievementProgress,
+  DailyChallengeDef,
+  DailyChallengeEntry,
   PlayerSave,
   PlayResult,
   RewardSummary,
@@ -14,6 +16,9 @@ import {
   ACHIEVEMENT_MAP,
   achievementValue,
   applyDailyMetric,
+  DAILY_CHALLENGE_HISTORY_DAYS,
+  dailyChallengeForDate,
+  dailyChallengeSuccess,
   dailyDef,
   freshDaily,
 } from './challenges';
@@ -79,6 +84,7 @@ export function freshSave(name = 'Player'): PlayerSave {
     environmentsPlayed: [],
     achievements: {},
     daily: freshDaily(localDateKey(new Date(now))),
+    dailyChallengeHistory: [],
     createdAt: now,
     updatedAt: now,
   };
@@ -198,6 +204,20 @@ export class PlayerState {
         .map((it) => ({ defId: it.defId, progress: Math.max(0, num(it.progress)), claimed: Boolean(it.claimed) }));
       save.daily = items.length === 3 ? { date: daily.date, items } : freshDaily(daily.date);
     }
+    // Daily challenge history: minimal, one entry per local date, last 7 kept.
+    const history: DailyChallengeEntry[] = [];
+    if (Array.isArray(raw.dailyChallengeHistory)) {
+      for (const entry of raw.dailyChallengeHistory) {
+        if (!entry || typeof entry !== 'object') continue;
+        const e = entry as Partial<DailyChallengeEntry>;
+        if (typeof e.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(e.date) || typeof e.success !== 'boolean') continue;
+        const prev = history.find((h) => h.date === e.date);
+        if (prev) prev.success = prev.success || e.success;
+        else history.push({ date: e.date, success: e.success });
+      }
+    }
+    history.sort((a, b) => a.date.localeCompare(b.date));
+    save.dailyChallengeHistory = history.slice(-DAILY_CHALLENGE_HISTORY_DAYS);
     return save;
   }
 
@@ -217,6 +237,30 @@ export class PlayerState {
     if (this.data.daily.date === today && this.data.daily.items.length === 3) return false;
     this.data.daily = freshDaily(today);
     return true;
+  }
+
+  /** Today's deterministic daily challenge (local date, no server). */
+  getDailyChallenge(): DailyChallengeDef {
+    return dailyChallengeForDate(localDateKey(this.now()));
+  }
+
+  /** Stored outcome for one local date, if the daily challenge chart was played. */
+  dailyChallengeResult(date: string): DailyChallengeEntry | undefined {
+    return this.data.dailyChallengeHistory.find((e) => e.date === date);
+  }
+
+  /** Record today's daily challenge outcome when the chart and difficulty match. */
+  private recordDailyChallenge(result: PlayResult): void {
+    const today = localDateKey(this.now());
+    const challenge = dailyChallengeForDate(today);
+    if (result.songId !== challenge.songId || result.difficulty !== challenge.difficulty) return;
+    const success = dailyChallengeSuccess(challenge, result);
+    const entries = this.data.dailyChallengeHistory;
+    const existing = entries.find((e) => e.date === today);
+    if (existing) existing.success = existing.success || success;
+    else entries.push({ date: today, success });
+    entries.sort((a, b) => a.date.localeCompare(b.date));
+    if (entries.length > DAILY_CHALLENGE_HISTORY_DAYS) entries.splice(0, entries.length - DAILY_CHALLENGE_HISTORY_DAYS);
   }
 
   /** Refresh daily objectives for the current local date (persisting if it changed). */
@@ -342,6 +386,9 @@ export class PlayerState {
     if (song.environment && !d.environmentsPlayed.includes(song.environment)) d.environmentsPlayed.push(song.environment);
     d.lastSongId = result.songId;
     d.lastDifficulty = result.difficulty;
+
+    // Daily challenge (single chart + goal for the local date).
+    this.recordDailyChallenge(result);
 
     // Daily objectives.
     const isNormalPlus = result.difficulty !== 'easy' && result.difficulty !== 'tutorial';

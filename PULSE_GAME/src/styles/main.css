@@ -1093,6 +1093,130 @@ html[lang='en'] .en-only {
 }
 
 /* ------------------------------- Song select ----------------------------- */
+.daily-challenge-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  flex-shrink: 0;
+  width: 100%;
+  padding: 0.42rem 0.55rem 0.4rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(var(--accent2-rgb), 0.5);
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
+    linear-gradient(135deg, rgba(var(--accent-rgb), 0.6), rgba(var(--accent2-rgb), 0.22) 58%, rgba(15, 12, 36, 0.82));
+  box-shadow: 0 0 18px rgba(var(--accent2-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  text-align: left;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s, border-color 0.15s;
+}
+.daily-challenge-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(var(--accent2-rgb), 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.daily-challenge-card.state-success {
+  border-color: rgba(125, 255, 192, 0.6);
+  box-shadow: 0 0 18px rgba(99, 242, 176, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.daily-challenge-card.state-fail {
+  border-color: rgba(255, 120, 150, 0.5);
+}
+.dc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.dc-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  min-width: 0;
+  font-family: var(--button);
+  font-size: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+}
+.dc-kicker-icon {
+  width: 0.68rem;
+  height: 0.68rem;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.55));
+}
+.dc-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12rem;
+  flex-shrink: 0;
+  padding: 0.08rem 0.3rem 0.08rem 0.22rem;
+  border-radius: 999px;
+  background: rgba(7, 6, 20, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--button);
+  font-size: 0.48rem;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #fff;
+}
+.dc-state-icon {
+  width: 0.5rem;
+  height: 0.5rem;
+  object-fit: contain;
+}
+.dc-state.success {
+  color: #7dffc0;
+  border-color: rgba(125, 255, 192, 0.45);
+  background: rgba(16, 64, 48, 0.62);
+}
+.dc-state.fail {
+  color: #ff9ab1;
+  border-color: rgba(255, 120, 150, 0.45);
+  background: rgba(70, 18, 36, 0.62);
+}
+.dc-goal {
+  font-family: var(--button);
+  font-size: clamp(0.7rem, 0.88vw, 0.84rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+.dc-song {
+  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.76);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dc-history {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-top: 0.04rem;
+}
+.dc-dot {
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.dc-dot.success {
+  background: #63f2b0;
+  box-shadow: 0 0 6px rgba(99, 242, 176, 0.7);
+}
+.dc-dot.fail {
+  background: #ff5c7a;
+}
+.dc-dot.today {
+  outline: 1px solid rgba(255, 255, 255, 0.75);
+  outline-offset: 1px;
+}
 .songs-layout {
   position: relative;
   z-index: 2;
@@ -1644,6 +1768,24 @@ html[lang='en'] .en-only {
     gap: 0.4rem;
     padding-left: 0.5rem;
     padding-right: 0.5rem;
+  }
+  .daily-challenge-card {
+    padding: 0.34rem 0.45rem 0.32rem;
+    gap: 0.12rem;
+  }
+  .dc-kicker {
+    font-size: 0.45rem;
+    letter-spacing: 0.04em;
+  }
+  .dc-state {
+    font-size: 0.44rem;
+    padding: 0.06rem 0.24rem 0.06rem 0.18rem;
+  }
+  .dc-goal {
+    font-size: 0.7rem;
+  }
+  .dc-song {
+    font-size: 0.55rem;
   }
   .song-artist {
     display: none;

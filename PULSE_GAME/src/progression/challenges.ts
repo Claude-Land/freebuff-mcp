@@ -1,9 +1,13 @@
 import type {
   AchievementDef,
   AchievementMetric,
+  DailyChallengeDef,
+  DailyChallengeDifficulty,
+  DailyChallengeGoal,
   DailyMetric,
   DailyObjectiveDef,
   DailyProgress,
+  PlayResult,
   PlayerSave,
   Rank,
 } from '../core/types';
@@ -235,5 +239,42 @@ export function applyDailyMetric(items: DailyProgress[], metric: DailyMetric, va
     if (mode === 'max') item.progress = Math.max(item.progress, value);
     else item.progress += value;
     item.progress = Math.min(item.progress, def.target);
+  }
+}
+
+/* ------------------------------ Daily challenge ----------------------------- */
+
+/** Catalog order; the daily challenge uses songs only, never the tutorial. */
+export const DAILY_CHALLENGE_SONGS = [
+  'aurora_drift', 'neon_orbit', 'crystal_echo', 'tidal_pulse', 'sugar_rush', 'cyber_bloom',
+] as const;
+const DAILY_CHALLENGE_DIFFS: DailyChallengeDifficulty[] = ['easy', 'normal', 'normal', 'hard'];
+const DAILY_CHALLENGE_GOALS: DailyChallengeGoal[] = ['noMiss', 'accuracy', 'rank', 'score'];
+export const DAILY_CHALLENGE_HISTORY_DAYS = 7;
+
+/** One deterministic challenge per local date: same song, difficulty and goal for everyone. */
+export function dailyChallengeForDate(date: string): DailyChallengeDef {
+  const rng = seededRandom(hashString(`pulse-daily-challenge:${date}`));
+  const songId = DAILY_CHALLENGE_SONGS[Math.floor(rng() * DAILY_CHALLENGE_SONGS.length) % DAILY_CHALLENGE_SONGS.length];
+  const difficulty = DAILY_CHALLENGE_DIFFS[Math.floor(rng() * DAILY_CHALLENGE_DIFFS.length) % DAILY_CHALLENGE_DIFFS.length];
+  const goal = DAILY_CHALLENGE_GOALS[Math.floor(rng() * DAILY_CHALLENGE_GOALS.length) % DAILY_CHALLENGE_GOALS.length];
+  return { date, songId, difficulty, goal };
+}
+
+/** True when this finished result clears the daily challenge goal on its exact chart. */
+export function dailyChallengeSuccess(def: DailyChallengeDef, result: PlayResult): boolean {
+  if (!result.finished || result.isTutorial) return false;
+  if (result.songId !== def.songId || result.difficulty !== def.difficulty) return false;
+  switch (def.goal) {
+    case 'noMiss':
+      return result.counts.miss === 0;
+    case 'accuracy':
+      return result.accuracy >= 90;
+    case 'rank':
+      return rankAtLeast(result.rank, 'A');
+    case 'score':
+      return result.score >= Math.round(result.maxScore * 0.8);
+    default:
+      return false;
   }
 }

@@ -12,7 +12,10 @@ import {
 import {
   ACHIEVEMENTS,
   ACHIEVEMENT_MAP,
+  DAILY_CHALLENGE_SONGS,
   DAILY_POOL,
+  dailyChallengeForDate,
+  dailyChallengeSuccess,
   dailyDef,
   dailyDefsForDate,
   freshDaily,
@@ -86,6 +89,7 @@ describe('PlayerState — fresh save', () => {
     expect(d.owned.sort()).toEqual(defaultOwnedIds().sort());
     expect(d.equipped).toEqual(defaultEquipped());
     expect(d.daily.items).toHaveLength(3);
+    expect(d.dailyChallengeHistory).toEqual([]);
     expect(player.level.level).toBe(1);
     expect(player.data.achievements.tutorial_done.progress).toBe(0);
   });
@@ -365,6 +369,123 @@ describe('Daily objectives', () => {
     player.recordPlay(makeResult({ difficulty: 'easy' }), SONG, 60);
     expect(player.data.daily.date).toBe('2026-01-16');
     expect(player.data.daily.items.every((i) => !i.claimed)).toBe(true);
+  });
+});
+
+describe('Daily challenge', () => {
+  it('picks one deterministic chart and goal per local date, same for everyone', () => {
+    const a = dailyChallengeForDate('2026-12-18');
+    const b = dailyChallengeForDate('2026-12-18');
+    expect(a).toEqual(b);
+    expect(a.date).toBe('2026-12-18');
+    expect(DAILY_CHALLENGE_SONGS).toEqual(catalog.songs.map((s) => s.id));
+    const songs = new Set<string>();
+    const goals = new Set<string>();
+    for (let day = 1; day <= 30; day++) {
+      const date = `2026-12-${String(day).padStart(2, '0')}`;
+      const def = dailyChallengeForDate(date);
+      expect(def.date).toBe(date);
+      expect(DAILY_CHALLENGE_SONGS).toContain(def.songId);
+      expect(['easy', 'normal', 'hard']).toContain(def.difficulty);
+      expect(['noMiss', 'accuracy', 'rank', 'score']).toContain(def.goal);
+      const song = catalog.songs.find((s) => s.id === def.songId)!;
+      expect(song.charts[def.difficulty], `${date} ${def.songId}/${def.difficulty}`).toBeTruthy();
+      expect(dailyChallengeForDate(date)).toEqual(def);
+      songs.add(def.songId);
+      goals.add(def.goal);
+    }
+    // The deterministic rotation really varies across days.
+    expect(songs.size).toBeGreaterThan(1);
+    expect(goals.size).toBeGreaterThan(1);
+  });
+
+  it('marks success only on the exact chart when the goal is met', () => {
+    const def = (goal: 'noMiss' | 'accuracy' | 'rank' | 'score') =>
+      ({ date: '2026-12-18', songId: SONG.id, difficulty: 'easy' as const, goal });
+    const onChart = (goal: 'noMiss' | 'accuracy' | 'rank' | 'score', over: Partial<PlayResult> = {}) =>
+      dailyChallengeSuccess(def(goal), makeResult({ songId: SONG.id, difficulty: 'easy', ...over }));
+    expect(onChart('noMiss', { counts: { perfect: 90, great: 10, good: 0, miss: 0 } })).toBe(true);
+    expect(onChart('noMiss', { counts: { perfect: 90, great: 9, good: 0, miss: 1 } })).toBe(false);
+    expect(onChart('accuracy', { accuracy: 90 })).toBe(true);
+    expect(onChart('accuracy', { accuracy: 89.99 })).toBe(false);
+    expect(onChart('rank', { rank: 'A' })).toBe(true);
+    expect(onChart('rank', { rank: 'B' })).toBe(false);
+    expect(onChart('score', { score: 80000, maxScore: 100000 })).toBe(true);
+    expect(onChart('score', { score: 79999, maxScore: 100000 })).toBe(false);
+    expect(dailyChallengeSuccess(def('noMiss'), makeResult({ songId: 'other_song', difficulty: 'easy' }))).toBe(false);
+    expect(dailyChallengeSuccess(def('noMiss'), makeResult({ songId: SONG.id, difficulty: 'hard' }))).toBe(false);
+    expect(dailyChallengeSuccess(def('noMiss'), makeResult({ songId: SONG.id, difficulty: 'easy', isTutorial: true }))).toBe(false);
+    expect(dailyChallengeSuccess(def('noMiss'), makeResult({ songId: SONG.id, difficulty: 'easy', finished: false }))).toBe(false);
+  });
+
+  it('records success or fail once per day, keeps success and keeps a 7-day history', () => {
+    const { player } = freshPlayer();
+    player.now = () => new Date(2026, 11, 18, 12, 0, 0);
+    const def = player.getDailyChallenge();
+    expect(def).toEqual(dailyChallengeForDate('2026-12-18'));
+    const song = catalog.songs.find((s) => s.id === def.songId)!;
+    const otherSong = catalog.songs.find((s) => s.id !== def.songId)!;
+
+    // Another chart does not count.
+    player.recordPlay(makeResult({ songId: otherSong.id, difficulty: def.difficulty }), otherSong, 60);
+    expect(player.data.dailyChallengeHistory).toEqual([]);
+
+    const fail = () => makeResult({
+      songId: def.songId, difficulty: def.difficulty, score: 0, accuracy: 0, maxCombo: 0,
+      counts: { perfect: 0, great: 0, good: 0, miss: 10 }, totalNotes: 10, rank: 'C',
+      fullCombo: false, allPerfect: false, specialHits: 0,
+    });
+    const win = () => makeResult({
+      songId: def.songId, difficulty: def.difficulty, score: 100000, maxScore: 123456, accuracy: 100,
+      maxCombo: 100, counts: { perfect: 100, great: 0, good: 0, miss: 0 }, totalNotes: 100,
+      rank: 'SSS', fullCombo: true, allPerfect: true, specialHits: 2,
+    });
+
+    player.recordPlay(fail(), song, 60);
+    expect(player.dailyChallengeResult('2026-12-18')).toEqual({ date: '2026-12-18', success: false });
+    player.recordPlay(win(), song, 60);
+    expect(player.dailyChallengeResult('2026-12-18')).toEqual({ date: '2026-12-18', success: true });
+    player.recordPlay(fail(), song, 60);
+    expect(player.dailyChallengeResult('2026-12-18')?.success).toBe(true);
+    expect(player.data.dailyChallengeHistory).toHaveLength(1);
+
+    // A new local day creates a new entry; only the last 7 days are kept.
+    for (let day = 10; day <= 17; day++) {
+      player.now = () => new Date(2026, 11, day, 12, 0, 0);
+      const d = player.getDailyChallenge();
+      const s = catalog.songs.find((x) => x.id === d.songId)!;
+      player.recordPlay(makeResult({ songId: d.songId, difficulty: d.difficulty }), s, 60);
+    }
+    expect(player.data.dailyChallengeHistory).toHaveLength(7);
+    expect(player.data.dailyChallengeHistory.map((e) => e.date)).toEqual([
+      '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18',
+    ]);
+    expect(player.data.dailyChallengeHistory.at(-1)).toEqual({ date: '2026-12-18', success: true });
+  });
+
+  it('sanitizes the daily challenge history on load and clears it on reset', () => {
+    const mem = new MemStorage();
+    const first = new PlayerState(new JsonStore(mem));
+    const raw = first.data as unknown as Record<string, unknown>;
+    raw.dailyChallengeHistory = [
+      { date: '2026-12-16', success: false },
+      { date: '2026-12-16', success: true },
+      { date: 'bad-date', success: true },
+      { date: '2026-12-15', success: 'yes' },
+      null,
+      ...Array.from({ length: 8 }, (_, i) => ({ date: `2026-12-0${i + 1}`, success: i % 2 === 0 })),
+    ];
+    mem.setItem(SAVE_KEY, JSON.stringify(raw));
+    const player = new PlayerState(new JsonStore(mem));
+    const history = player.data.dailyChallengeHistory;
+    expect(history).toHaveLength(7);
+    expect(history.every((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date) && typeof e.success === 'boolean')).toBe(true);
+    expect(history.map((e) => e.date)).toEqual([...history.map((e) => e.date)].sort());
+    expect(history.at(-1)!.date).toBe('2026-12-16');
+    expect(history.find((e) => e.date === '2026-12-16')?.success).toBe(true);
+
+    player.resetProgress();
+    expect(player.data.dailyChallengeHistory).toEqual([]);
   });
 });
 

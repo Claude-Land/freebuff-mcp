@@ -211,6 +211,21 @@ export interface DailyState {
   items: DailyProgress[];
 }
 
+export type DailyChallengeGoal = 'noMiss' | 'accuracy' | 'rank' | 'score';
+export type DailyChallengeDifficulty = 'easy' | 'normal' | 'hard';
+
+export interface DailyChallengeDef {
+  date: string;
+  songId: string;
+  difficulty: DailyChallengeDifficulty;
+  goal: DailyChallengeGoal;
+}
+
+export interface DailyChallengeEntry {
+  date: string;
+  success: boolean;
+}
+
 export type AchievementMetric =
   | 'clears'
   | 'tutorialDone'
@@ -265,6 +280,7 @@ export interface PlayerSave {
   environmentsPlayed: string[];
   achievements: Record<string, AchievementProgress>;
   daily: DailyState;
+  dailyChallengeHistory: DailyChallengeEntry[];
   lastSongId?: string;
   lastDifficulty?: string;
   createdAt: number;

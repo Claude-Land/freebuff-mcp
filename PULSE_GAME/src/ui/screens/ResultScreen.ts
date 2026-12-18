@@ -1,14 +1,14 @@
 import type { Screen, ScreenCtx } from '../App';
 import type { Judgment, PlayResult, RewardSummary } from '../../core/types';
 import type { ActionReward } from '../../progression/PlayerState';
-import { clamp, easeOutCubic, formatInt, formatPercent, formatTime } from '../../core/utils';
+import { clamp, easeOutCubic, formatInt, formatPercent, formatTime, localDateKey } from '../../core/utils';
 import { UI_IMAGES } from '../../core/Assets';
 import { levelInfo } from '../../progression/PlayerState';
-import { ACHIEVEMENT_MAP } from '../../progression/challenges';
+import { ACHIEVEMENT_MAP, dailyChallengeForDate, dailyChallengeSuccess } from '../../progression/challenges';
 import { cosmeticName, getItem, RARITY_COLORS } from '../../progression/cosmetics';
 import { settingsStore } from '../../settings/Settings';
 import { t, loc, getLang } from '../i18n';
-import { el, clear, icon } from '../dom';
+import { el, clear, icon, toast } from '../dom';
 
 interface ResultParams {
   result: PlayResult;
@@ -359,6 +359,15 @@ export class ResultScreen implements Screen {
 
     const main = el('main', { class: 'result-layout' }, [left, middle, right]);
     root.append(bg, topbar, main);
+
+    // Short feedback when this run was today's daily challenge chart.
+    if (!result.isTutorial && result.finished) {
+      const challenge = dailyChallengeForDate(localDateKey(app.player.now()));
+      if (result.songId === challenge.songId && result.difficulty === challenge.difficulty) {
+        const cleared = dailyChallengeSuccess(challenge, result);
+        toast(t(cleared ? 'challenge.toastSuccess' : 'challenge.toastFail'), cleared ? 'success' : 'info');
+      }
+    }
 
     /* Animations */
     const finishAnim = () => {

@@ -1,6 +1,6 @@
 import type { Screen, ScreenCtx } from '../App';
 import type { SongDef, SongRecord } from '../../core/types';
-import { formatInt, formatPercent, formatTime } from '../../core/utils';
+import { formatInt, formatPercent, formatTime, localDateKey } from '../../core/utils';
 import { UI_IMAGES } from '../../core/Assets';
 import { t, loc } from '../i18n';
 import { el, clear, icon } from '../dom';
@@ -126,8 +126,53 @@ export class SongSelectScreen implements Screen {
       ]),
     ]);
 
-    /* Song list */
+    /* Song list: today's challenge first, then the songs. */
     const list = el('aside', { class: 'song-list', role: 'listbox', 'aria-label': t('nav.songs') });
+    const daily = player.getDailyChallenge();
+    const dailySong = app.catalog.song(daily.songId);
+    if (dailySong) {
+      const outcome = player.dailyChallengeResult(daily.date);
+      const state = outcome ? (outcome.success ? 'success' : 'fail') : 'none';
+      const stateIcon = state === 'success' ? 'check' : state === 'fail' ? 'close' : 'play';
+      const goalLabel = t(`challenge.goal.${daily.goal}`);
+      const now = player.now();
+      const historyDots: HTMLElement[] = [];
+      for (let offset = 6; offset >= 0; offset--) {
+        const key = localDateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset));
+        const entry = player.data.dailyChallengeHistory.find((h) => h.date === key);
+        const dayState = entry ? (entry.success ? 'success' : 'fail') : 'empty';
+        historyDots.push(el('span', {
+          class: `dc-dot ${dayState} ${offset === 0 ? 'today' : ''}`,
+          title: key,
+        }));
+      }
+      list.appendChild(
+        el('button', {
+          class: `daily-challenge-card glass state-${state}`,
+          type: 'button',
+          dataset: { dailyChallenge: daily.date, goal: daily.goal, state },
+          'aria-label': t('challenge.playLabel', { goal: goalLabel, song: dailySong.title, diff: t(`diff.${daily.difficulty}`) }),
+          onClick: async () => {
+            this.stopPreview();
+            app.sfx.play('confirm');
+            try {
+              await app.audio.ensureContext();
+            } catch {
+              /* gameplay screen will show the tap-to-start fallback */
+            }
+            void app.navigate('game', { songId: daily.songId, difficulty: daily.difficulty });
+          },
+        }, [
+          el('span', { class: 'dc-head' }, [
+            el('span', { class: 'dc-kicker' }, [icon('bolt', 'dc-kicker-icon', ''), t('challenge.kicker')]),
+            el('span', { class: `dc-state ${state}` }, [icon(stateIcon, 'dc-state-icon', ''), t(`challenge.state.${state}`)]),
+          ]),
+          el('span', { class: 'dc-goal' }, goalLabel),
+          el('span', { class: 'dc-song' }, `${dailySong.title} · ${t(`diff.${daily.difficulty}`)}`),
+          el('span', { class: 'dc-history', 'aria-label': t('challenge.historyLabel') }, historyDots),
+        ]),
+      );
+    }
     for (const s of app.catalog.songs) {
       const best = this.bestAcross(s);
       const active = s.id === song.id;
