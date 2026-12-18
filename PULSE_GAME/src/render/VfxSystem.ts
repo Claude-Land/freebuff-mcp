@@ -144,46 +144,47 @@ export class VfxSystem {
     if (opts.impactUrl && (isPerfect || isGreat)) {
       this.bursts.push({
         src: opts.impactUrl, x, y,
-        size: (isPerfect ? 250 : 170) * u,
-        elapsed: 0, dur: isPerfect ? 0.5 : 0.36,
+        size: (isPerfect ? 205 : 140) * u,
+        elapsed: 0, dur: isPerfect ? 0.45 : 0.34,
         rot: this.rand() * 0.6 - 0.3, vr: (this.rand() - 0.5) * 1.5,
-        additive: true, startScale: 0.55, endScale: 1.2, alpha: isPerfect ? 0.92 : 0.68,
+        additive: true, startScale: 0.55, endScale: 1.15, alpha: isPerfect ? 0.68 : 0.48,
       });
     }
     // Equipped particle FX image (slightly delayed, rotating).
     if (opts.particleFxUrl && isPerfect) {
       this.bursts.push({
-        src: opts.particleFxUrl, x, y, size: 190 * u,
-        elapsed: 0, dur: 0.55, rot: this.rand() * Math.PI, vr: 2.2,
-        additive: true, startScale: 0.4, endScale: 1.15, alpha: 0.9,
+        src: opts.particleFxUrl, x, y, size: 150 * u,
+        elapsed: 0, dur: 0.5, rot: this.rand() * Math.PI, vr: 2.2,
+        additive: true, startScale: 0.4, endScale: 1.12, alpha: 0.68,
       });
     }
 
     // Spritesheet animations from PULSE_ASSETS.
     this.sheets.push({
-      key: 'hitRing', x, y, size: (isPerfect ? 230 : 180) * u, rot: this.rand() * 0.5 - 0.25,
-      elapsed: 0, dur: 8 / SPRITES.hitRing.fps, tintAlpha: 1,
+      key: 'hitRing', x, y, size: (isPerfect ? 195 : 150) * u, rot: this.rand() * 0.5 - 0.25,
+      elapsed: 0, dur: 8 / SPRITES.hitRing.fps, tintAlpha: 0.9,
     });
     if (isPerfect) {
       this.sheets.push({
-        key: 'perfectBurst', x, y, size: (opts.isSpecial ? 330 : 270) * u, rot: this.rand() * 0.6 - 0.3,
-        elapsed: 0, dur: 8 / SPRITES.perfectBurst.fps, tintAlpha: 1,
+        key: 'perfectBurst', x, y, size: (opts.isSpecial ? 285 : 215) * u, rot: this.rand() * 0.6 - 0.3,
+        elapsed: 0, dur: 8 / SPRITES.perfectBurst.fps, tintAlpha: 0.85,
       });
     }
     if (opts.isSpecial) {
       this.sheets.push({
-        key: 'shockwave', x, y, size: 420 * u, rot: 0, elapsed: 0, dur: 8 / SPRITES.shockwave.fps, tintAlpha: 1,
+        key: 'shockwave', x, y, size: 360 * u, rot: 0, elapsed: 0, dur: 8 / SPRITES.shockwave.fps, tintAlpha: 0.95,
       });
       this.sheets.push({
-        key: 'crystal', x, y, size: 260 * u, rot: this.rand() * 0.8, elapsed: 0, dur: 8 / SPRITES.crystal.fps, tintAlpha: 1,
+        key: 'crystal', x, y, size: 220 * u, rot: this.rand() * 0.8, elapsed: 0, dur: 8 / SPRITES.crystal.fps, tintAlpha: 0.95,
       });
       this.spawnParticleBurstExtra(x, y, '#FFD84D', u, f * pf);
     }
 
     if (isPerfect || opts.isSpecial) {
-      this.flash = Math.min(1, this.flash + (opts.isSpecial ? 0.55 : 0.16) * f);
+      // Keep the full-screen flash light so fast streams do not wash out the notes.
+      this.flash = Math.min(1, this.flash + (opts.isSpecial ? 0.5 : 0.1) * f);
       this.flashColor = opts.isSpecial ? '#FFE9A8' : accent2;
-      this.shake = Math.max(this.shake, (opts.isSpecial ? 5 : 1.8) * u * f);
+      this.shake = Math.max(this.shake, (opts.isSpecial ? 4.5 : 1.8) * u * f);
     }
   }
 
@@ -253,7 +254,8 @@ export class VfxSystem {
     return [(this.rand() - 0.5) * 2 * this.shake, (this.rand() - 0.5) * 2 * this.shake];
   }
 
-  draw(ctx: CanvasRenderingContext2D, w: number, h: number): void {
+  /** Gameplay effects drawn under the notes (bursts, sheets, particles, ripples). */
+  drawBack(ctx: CanvasRenderingContext2D): void {
     // Ripples (ring outlines).
     for (const r of this.ripples) {
       const t = clamp(r.elapsed / r.dur, 0, 1);
@@ -294,7 +296,7 @@ export class VfxSystem {
       if (def.loop) frame = Math.floor(s.elapsed * def.fps) % def.frames;
       const sx = (frame % def.cols) * def.fw;
       const sy = Math.floor(frame / def.cols) * def.fh;
-      const alpha = s.key === 'perfectBurst' ? Math.min(1, 1.4 - t) : 1 - t * 0.35;
+      const alpha = (s.key === 'perfectBurst' ? Math.min(1, 1.4 - t) : 1 - t * 0.35) * s.tintAlpha;
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       ctx.globalAlpha = clamp(alpha, 0, 1);
@@ -328,7 +330,10 @@ export class VfxSystem {
       ctx.restore();
     }
     ctx.restore();
+  }
 
+  /** Full-canvas overlays drawn above notes: soft flash and combo-break vignette. */
+  drawOverlay(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     // Perfect flash overlay.
     if (this.flash > 0.01) {
       ctx.save();

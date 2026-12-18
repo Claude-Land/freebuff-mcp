@@ -190,6 +190,8 @@ export class GameRenderer {
     this.drawBackground(ctx, time, meta, beatPulse, strongBeat);
     const activePads = this.activePadMap(notes);
     this.drawRail(ctx, time, meta, beatPulse, u, railY, pads);
+    // Hit bursts and particles sit under the notes so dense streams stay readable.
+    this.vfx.drawBack(ctx);
 
     // Double links under orbs.
     for (const g of this.doubleGroups) {
@@ -223,7 +225,7 @@ export class GameRenderer {
       }
     }
 
-    this.vfx.draw(ctx, W, H);
+    this.vfx.drawOverlay(ctx, W, H);
 
     // Soft readability vignette on the edges.
     const vg = ctx.createRadialGradient(W / 2, H * 0.58, Math.min(W, H) * 0.34, W / 2, H * 0.58, Math.max(W, H) * 0.72);
