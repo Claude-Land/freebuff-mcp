@@ -7,6 +7,11 @@ export interface AudioSettings {
   sfxVolume: number;
 }
 
+/** LAME adds 1105 samples of encoder delay that Web Audio decoders may keep. */
+const MP3_DECODER_DELAY = 1105 / 44100;
+/** Above this extra length, the decoded MP3 still carries its encoder padding. */
+const MP3_PADDING_TOLERANCE = 0.015;
+
 export class AudioEngine {
   ctx: AudioContext | null = null;
   master: GainNode | null = null;
@@ -151,7 +156,7 @@ export class AudioEngine {
    * A newer startTrack/stopTrack cancels an older pending one so two sources
    * can never play at the same time.
    */
-  async startTrack(url: string, leadIn = 2.4): Promise<AudioBuffer> {
+  async startTrack(url: string, leadIn = 2.4, chartDuration?: number): Promise<AudioBuffer> {
     const token = ++this.startToken;
     const ctx = await this.ensureContext();
     if (token !== this.startToken) throw trackAborted();
@@ -174,7 +179,12 @@ export class AudioEngine {
     src.buffer = buffer;
     src.connect(this.musicGain!);
     this.source = src;
-    this.trackDuration = buffer.duration;
+    // Some browsers keep the MP3 encoder delay at the start of the decoded
+    // buffer: skip it so chart time 0 lands on the first audible sample.
+    const trim = chartDuration !== undefined && buffer.duration - chartDuration > MP3_PADDING_TOLERANCE
+      ? Math.min(MP3_DECODER_DELAY, buffer.duration)
+      : 0;
+    this.trackDuration = buffer.duration - trim;
     this.leadIn = leadIn;
     this.startedAt = ctx.currentTime + leadIn;
     this.playing = true;
@@ -187,7 +197,7 @@ export class AudioEngine {
       this.resetMusicGain();
       this.onTrackEnded?.();
     };
-    src.start(this.startedAt);
+    src.start(this.startedAt, trim);
     if (ctx.state === 'running') this.unlock();
     this.resetMusicGain();
     return buffer;

@@ -543,7 +543,7 @@ export class GameScreen implements Screen {
     this.lastHintIndex = -1;
     this.lastCountLabel = '';
     try {
-      await this.app.audio.startTrack(this.musicUrl, LEAD_IN);
+      await this.app.audio.startTrack(this.musicUrl, LEAD_IN, this.parsed?.source.duration);
     } catch (err) {
       if (this.cancelled) return;
       console.error('[game] audio start failed', err);

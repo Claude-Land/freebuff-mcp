@@ -36,8 +36,9 @@ class FakeSource extends FakeNode {
   buffer: FakeBuffer | null = null;
   onended: (() => void) | null = null;
   startAt: number | null = null;
+  startOffset: number | null = null;
   stopAt: number[] = [];
-  start(when = 0): void { this.startAt = when; }
+  start(when = 0, offset = 0): void { this.startAt = when; this.startOffset = offset; }
   stop(when = 0): void { this.stopAt.push(when); }
   finish(): void { this.onended?.(); }
 }
@@ -211,6 +212,23 @@ describe('AudioEngine track lifecycle', () => {
     await expect(slow).rejects.toMatchObject({ name: 'AbortError' });
     expect(tracks(ctx)).toHaveLength(1);
     expect(engine.isPlaying).toBe(true);
+  });
+
+  it('skips the MP3 encoder delay so chart time 0 is the first audible beat', async () => {
+    const { engine, ctx } = await newEngine();
+    // 'fast' decodes to 62 s: longer than the 61.98 s chart -> padding is still in the buffer.
+    await engine.startTrack('fast', 2.4, 61.98);
+    const src = tracks(ctx)[0];
+    expect(src.startAt).toBeCloseTo(2.4, 5);
+    expect(src.startOffset).toBeCloseTo(1105 / 44100, 6);
+    ctx.advance(2.4 + 10);
+    expect(engine.clock()).toBeCloseTo(10, 5);
+    expect(engine.duration).toBeCloseTo(62 - 1105 / 44100, 5);
+
+    // A decoder that already trims the padding returns the exact chart length: no extra skip.
+    engine.stopTrack(true);
+    await engine.startTrack('first', 2.4, 63);
+    expect(tracks(ctx)[1].startOffset).toBe(0);
   });
 
   it('fades out and stops the source at the end of the song without JS timers', async () => {
