@@ -1,0 +1,22 @@
+{
+  "name": "pulse-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PULSE — premium mobile landscape rhythm game",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "content": "python3 tools/content/build_content.py",
+    "sync-assets": "python3 tools/sync_assets.py"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

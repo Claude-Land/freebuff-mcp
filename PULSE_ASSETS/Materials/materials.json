@@ -1,0 +1,93 @@
+{
+  "families": [
+    {
+      "id": "glass",
+      "name": "Glass",
+      "swatch": "swatch_glass.png",
+      "ball": "material_glass_aurora.png",
+      "keywords": [
+        "transparent",
+        "refraction",
+        "caustics",
+        "colored ribbons",
+        "cool highlights"
+      ],
+      "description": "Verre translucide teinté. Lumière transmise, absorption cyan/violette, caustique en croissant, deux reflets nets et rubans internes.",
+      "use_for": "Orbes rares, anneaux cristallins, transitions premium, fonds cristallins."
+    },
+    {
+      "id": "chrome",
+      "name": "Chrome",
+      "swatch": "swatch_chrome.png",
+      "ball": "material_chrome_aurora.png",
+      "keywords": [
+        "mirror",
+        "crisp horizon",
+        "bright sky",
+        "dark floor",
+        "colored softboxes",
+        "graphic motifs"
+      ],
+      "description": "Métal miroir à fort contraste. Ciel coloré, plancher sombre, horizon net et panneaux lumineux nets; motifs gravés optionnels.",
+      "use_for": "Skins premium, badges, icônes de récompense, armor/anneaux métalliques."
+    },
+    {
+      "id": "jelly",
+      "name": "Jelly",
+      "swatch": "swatch_jelly.png",
+      "ball": "material_jelly_strawberry.png",
+      "keywords": [
+        "soft body",
+        "subsurface glow",
+        "wet glossy specular",
+        "bubbles",
+        "saturated"
+      ],
+      "description": "Gelée douce et translucide. Corps saturé non clippé, diffusion sous-surface en bas à droite, reflets mouillés très nets, micro-bulles.",
+      "use_for": "Orbes faciles à lire, cibles débutantes, éléments candy, feedback tactile."
+    },
+    {
+      "id": "holo",
+      "name": "Holographic",
+      "swatch": "swatch_holo.png",
+      "ball": "material_holo_prism.png",
+      "keywords": [
+        "thin-film iridescence",
+        "pastel rainbow",
+        "foil relief",
+        "pearl highlights"
+      ],
+      "description": "Feuille holographique à bandes fines cyan → violet → rose → or, relief ondulé, plis lumineux et reflets nacrés.",
+      "use_for": "Récompenses, skins collection, cartes de score, badges d'événement."
+    },
+    {
+      "id": "energy",
+      "name": "Energy",
+      "swatch": "swatch_energy.png",
+      "ball": "material_energy_nova.png",
+      "keywords": [
+        "plasma",
+        "spiral arms",
+        "glowing core",
+        "glass shell",
+        "outer aura"
+      ],
+      "description": "Plasma lumineux sous coque de verre. Bras spiraux lisibles, filaments, cœur chaud, liseré électrique et aura extérieure.",
+      "use_for": "Orbes signature, effets de combo/impact, états chargés, thème Cyber Storm."
+    },
+    {
+      "id": "liquid",
+      "name": "Liquid",
+      "swatch": "swatch_liquid.png",
+      "ball": "material_liquid_chrome.png",
+      "keywords": [
+        "flowing metal",
+        "mercury pools",
+        "wavy reflections",
+        "organic silhouette"
+      ],
+      "description": "Métal liquide et mercure coloré. Silhouette ondulée, reflets déformés, bassins pigmentés et crêtes liquides brillantes.",
+      "use_for": "Skins rares, traînées, effets liquides, fonds Liquid Dreams."
+    }
+  ]
+}

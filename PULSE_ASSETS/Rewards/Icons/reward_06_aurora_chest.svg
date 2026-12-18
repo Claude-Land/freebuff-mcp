@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none"><defs><linearGradient id="rw6_body" x1="0%" y1="0%" x2="100%" y2="100%" ><stop offset="0" stop-color="#6D4DFF"/><stop offset="0.5" stop-color="#3A1B9A"/><stop offset="1" stop-color="#1B0B5E"/></linearGradient><linearGradient id="rw6_lid" x1="0%" y1="0%" x2="100%" y2="100%" ><stop offset="0" stop-color="#B9F6FF"/><stop offset="0.35" stop-color="#22D3EE"/><stop offset="0.7" stop-color="#8B4DFF"/><stop offset="1" stop-color="#FF4FA8"/></linearGradient><linearGradient id="rw6_gold" x1="0%" y1="0%" x2="100%" y2="100%" ><stop offset="0" stop-color="#FFF6C8"/><stop offset="0.5" stop-color="#FFD24A"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient><linearGradient id="rw6_hl" x1="0%" y1="0%" x2="100%" y2="100%" ><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.8"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.0"/></linearGradient><radialGradient id="rw6_gem" cx="35%" cy="30%" r="75%" ><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.4" stop-color="#7FE9FF"/><stop offset="1" stop-color="#3F6BFF"/></radialGradient><filter id="rw6_glow" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="34"/></filter><filter id="rw6_sh" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="14"/></filter><filter id="rw6_dsh" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#05020F" flood-opacity="0.45"/></filter></defs><ellipse cx="256" cy="262" rx="190" ry="180" fill="#8B4DFF" opacity=".42" filter="url(#rw6_glow)"/><ellipse cx="256" cy="446" rx="128" ry="22" fill="#04020E" opacity=".55" filter="url(#rw6_sh)"/><g filter="url(#rw6_dsh)">
+    <!-- feet -->
+    <rect x="142" y="392" width="52" height="34" rx="14" fill="url(#rw6_gold)"/>
+    <rect x="318" y="392" width="52" height="34" rx="14" fill="url(#rw6_gold)"/>
+    <!-- body -->
+    <rect x="126" y="244" width="260" height="164" rx="30" fill="url(#rw6_body)"/>
+    <rect x="126" y="244" width="260" height="164" rx="30" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="4" fill="none"/>
+    <!-- lid -->
+    <path d="M 116 252 V 220 C 116 176 152 150 196 150 H 316 C 360 150 396 176 396 220 V 252 Z" fill="url(#rw6_lid)"/>
+    <path d="M 116 252 V 220 C 116 176 152 150 196 150 H 316 C 360 150 396 176 396 220 V 252 Z" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="5" fill="none"/>
+    <path d="M 140 214 C 146 184 172 168 206 166" stroke="url(#rw6_hl)" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <!-- gold bands -->
+    <rect x="168" y="150" width="28" height="258" fill="url(#rw6_gold)" opacity=".95"/>
+    <rect x="316" y="150" width="28" height="258" fill="url(#rw6_gold)" opacity=".95"/>
+    <rect x="116" y="238" width="280" height="24" rx="10" fill="url(#rw6_gold)"/>
+    <rect x="116" y="238" width="280" height="24" rx="10" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="3" fill="none"/>
+    <!-- lock -->
+    <rect x="212" y="222" width="88" height="86" rx="24" fill="url(#rw6_gold)" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="4"/>
+    <circle cx="256" cy="260" r="24" fill="url(#rw6_gem)" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="4"/>
+    <circle cx="248" cy="252" r="7" fill="#FFFFFF" opacity=".8"/>
+    <rect x="248" y="278" width="16" height="20" rx="8" fill="#8A4A1E" opacity=".65"/>
+    <!-- glow seam -->
+    <path d="M 132 254 H 380" stroke="#B9F6FF" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/>
+    <g transform="rotate(10 388 138)" opacity="0.95"><path d="M386.08 119.08 Q388.00 104.00 389.92 119.08 Q391.85 134.15 406.92 136.08 Q422.00 138.00 406.92 139.92 Q391.85 141.85 389.92 156.92 Q388.00 172.00 386.08 156.92 Q384.15 141.85 369.08 139.92 Q354.00 138.00 369.08 136.08 Q384.15 134.15 386.08 119.08 Z" fill="#FFFFFF"/></g>
+    <g transform="rotate(0.0 122 320)" opacity="0.9"><path d="M120.73 308.73 Q122.00 300.00 123.27 308.73 Q124.55 317.45 133.27 318.73 Q142.00 320.00 133.27 321.27 Q124.55 322.55 123.27 331.27 Q122.00 340.00 120.73 331.27 Q119.45 322.55 110.73 321.27 Q102.00 320.00 110.73 318.73 Q119.45 317.45 120.73 308.73 Z" fill="#B9F6FF"/></g>
+    <g transform="rotate(0.0 360 380)" opacity="0.9"><path d="M358.98 370.98 Q360.00 364.00 361.02 370.98 Q362.04 377.96 369.02 378.98 Q376.00 380.00 369.02 381.02 Q362.04 382.04 361.02 389.02 Q360.00 396.00 358.98 389.02 Q357.96 382.04 350.98 381.02 Q344.00 380.00 350.98 378.98 Q357.96 377.96 358.98 370.98 Z" fill="#FFE6FA"/></g>
+    </g></svg>

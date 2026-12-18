@@ -1,0 +1,15 @@
+wrote bg_01_liquid_dreams (7.6s)
+wrote bg_02_neon_galaxy (5.1s)
+wrote bg_03_crystal_world (12.5s)
+wrote bg_04_digital_ocean (9.5s)
+wrote bg_05_candy_universe (5.5s)
+wrote bg_06_cyber_space (4.5s)
+Traceback (most recent call last):
+  File "/workspace/chats/455b39d91375e941772c7a8d/tools/pulse/gen_backgrounds.py", line 983, in <module>
+    main()
+  File "/workspace/chats/455b39d91375e941772c7a8d/tools/pulse/gen_backgrounds.py", line 978, in main
+    build_preview()
+  File "/workspace/chats/455b39d91375e941772c7a8d/tools/pulse/gen_backgrounds.py", line 953, in build_preview
+    d.text((x0 + 22, y0 + img_h + 16), f"{i + 1:02d}", font=font("manrope", 17, "Bold"), fill=accent)
+                                                            ^^^^
+NameError: name 'font' is not defined. Did you mean: 'float'?

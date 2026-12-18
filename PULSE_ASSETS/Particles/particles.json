@@ -1,0 +1,146 @@
+{
+  "name": "PULSE Particle Sprites",
+  "cell_size": [
+    256,
+    256
+  ],
+  "grid": [
+    4,
+    3
+  ],
+  "count": 12,
+  "sprites": [
+    {
+      "name": "particle_spark_4point",
+      "file": "particle_spark_4point.png",
+      "svg": "particle_spark_4point.svg",
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "name": "particle_spark_soft",
+      "file": "particle_spark_soft.png",
+      "svg": "particle_spark_soft.svg",
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "name": "particle_dot_glow",
+      "file": "particle_dot_glow.png",
+      "svg": "particle_dot_glow.svg",
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "name": "particle_star_5point",
+      "file": "particle_star_5point.png",
+      "svg": "particle_star_5point.svg",
+      "rect": [
+        768,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "name": "particle_bubble",
+      "file": "particle_bubble.png",
+      "svg": "particle_bubble.svg",
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ]
+    },
+    {
+      "name": "particle_ring_soft",
+      "file": "particle_ring_soft.png",
+      "svg": "particle_ring_soft.svg",
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ]
+    },
+    {
+      "name": "particle_shard_crystal",
+      "file": "particle_shard_crystal.png",
+      "svg": "particle_shard_crystal.svg",
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ]
+    },
+    {
+      "name": "particle_petal",
+      "file": "particle_petal.png",
+      "svg": "particle_petal.svg",
+      "rect": [
+        768,
+        256,
+        256,
+        256
+      ]
+    },
+    {
+      "name": "particle_ember",
+      "file": "particle_ember.png",
+      "svg": "particle_ember.svg",
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ]
+    },
+    {
+      "name": "particle_note",
+      "file": "particle_note.png",
+      "svg": "particle_note.svg",
+      "rect": [
+        256,
+        512,
+        256,
+        256
+      ]
+    },
+    {
+      "name": "particle_heart",
+      "file": "particle_heart.png",
+      "svg": "particle_heart.svg",
+      "rect": [
+        512,
+        512,
+        256,
+        256
+      ]
+    },
+    {
+      "name": "particle_dust_mote",
+      "file": "particle_dust_mote.png",
+      "svg": "particle_dust_mote.svg",
+      "rect": [
+        768,
+        512,
+        256,
+        256
+      ]
+    }
+  ]
+}

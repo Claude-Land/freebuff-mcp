@@ -1,0 +1,69 @@
+Rendering core orbs...
+  glass_01_aurora_prism.png (12.0s)
+  glass_02_rose_quartz.png (11.3s)
+  glass_03_solar_amber.png (12.0s)
+  glass_04_tidal_blue.png (11.8s)
+  glass_05_opaline_dream.png (11.3s)
+  chrome_01_aurora_prime.png (5.2s)
+  chrome_02_solar_flare.png (5.6s)
+  chrome_03_bubblegum.png (5.8s)
+  chrome_04_abyssal_tide.png (5.4s)
+  chrome_05_prism_core.png (5.6s)
+  jelly_01_strawberry_pop.png (8.6s)
+  jelly_02_blueberry_bounce.png (8.3s)
+  jelly_03_citrus_splash.png (8.6s)
+  jelly_04_mint_drop.png (8.6s)
+  jelly_05_grape_glow.png (8.5s)
+  energy_01_nova_violet.png (11.7s)
+  energy_02_volt_cyan.png (11.3s)
+  energy_03_solar_flare.png (11.6s)
+  energy_04_rose_storm.png (11.8s)
+  energy_05_pearl_singularity.png (11.8s)
+Rendering material balls...
+  material_glass_aurora.png (6.8s)
+  material_chrome_aurora.png (3.0s)
+  material_jelly_strawberry.png (4.5s)
+  material_holo_prism.png (5.4s)
+  material_energy_nova.png (6.0s)
+  material_liquid_chrome.png (6.0s)
+Rendering cosmetic skins...
+  skin_01_holo_dream.png (2.2s)
+  skin_02_liquid_mercury.png (2.4s)
+  skin_03_holo_sunset.png (2.2s)
+  skin_04_liquid_lagoon.png (2.3s)
+  skin_05_holo_bubblegum.png (2.2s)
+  skin_06_liquid_magma.png (2.3s)
+  skin_07_glass_glacier.png (2.5s)
+  skin_08_glass_rosewater.png (2.4s)
+  skin_09_glass_citrine.png (2.5s)
+  skin_10_glass_nebula.png (2.4s)
+  skin_11_chrome_aurora.png (1.1s)
+  skin_12_chrome_royal.png (1.2s)
+  skin_13_chrome_candy.png (1.3s)
+  skin_14_jelly_kiwi.png (1.8s)
+  skin_15_jelly_peach.png (1.7s)
+  skin_16_jelly_galaxy.png (1.8s)
+  skin_17_energy_blizzard.png (2.8s)
+  skin_18_energy_inferno.png (2.4s)
+  skin_19_energy_venom.png (2.4s)
+  skin_20_energy_aurora.png (2.2s)
+Building orb previews...
+Traceback (most recent call last):
+  File "/workspace/chats/455b39d91375e941772c7a8d/tools/pulse/gen_orbs.py", line 146, in <module>
+    main()
+  File "/workspace/chats/455b39d91375e941772c7a8d/tools/pulse/gen_orbs.py", line 141, in main
+    build_previews()
+  File "/workspace/chats/455b39d91375e941772c7a8d/tools/pulse/gen_orbs.py", line 71, in build_previews
+    make_grid_preview(
+  File "/workspace/chats/455b39d91375e941772c7a8d/tools/pulse/preview_utils.py", line 185, in make_grid_preview
+    d.text((x0 + 22, y0 + img_box + 8), f"{i + 1:02d}", font=fs, fill=tag_col + (235,))
+  File "/workspace/chats/455b39d91375e941772c7a8d/.venv/lib/python3.12/site-packages/PIL/ImageDraw.py", line 570, in text
+    ink = getink(fill)
+          ^^^^^^^^^^^^
+  File "/workspace/chats/455b39d91375e941772c7a8d/.venv/lib/python3.12/site-packages/PIL/ImageDraw.py", line 564, in getink
+    ink, fill_ink = self._getink(fill)
+                    ^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/455b39d91375e941772c7a8d/.venv/lib/python3.12/site-packages/PIL/ImageDraw.py", line 152, in _getink
+    result_ink = self.draw.draw_ink(ink)
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: color must be int, or tuple of one, three or four elements

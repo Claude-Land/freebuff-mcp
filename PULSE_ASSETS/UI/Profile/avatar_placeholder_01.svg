@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none"><defs><linearGradient id="av_glass" x1="0%" y1="0%" x2="0%" y2="100%" ><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.17"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.06"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.025"/></linearGradient><linearGradient id="av_rim" x1="0%" y1="0%" x2="100%" y2="100%" ><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.72"/><stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="0.7" stop-color="#FFFFFF" stop-opacity="0.08"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.42"/></linearGradient><linearGradient id="av_dark" x1="0%" y1="0%" x2="0%" y2="100%" ><stop offset="0" stop-color="#211640"/><stop offset="0.55" stop-color="#130B2C"/><stop offset="1" stop-color="#0A0618"/></linearGradient><linearGradient id="av_gloss" x1="0%" y1="0%" x2="0%" y2="100%" ><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.0"/></linearGradient><linearGradient id="av_grad" x1="0%" y1="0%" x2="100%" y2="100%" ><stop offset="0" stop-color="#6D4DFF"/><stop offset="0.5" stop-color="#22D3EE"/><stop offset="1" stop-color="#FF4FA8"/></linearGradient><filter id="av_glow" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="20"/></filter><filter id="av_sh" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="14"/></filter><filter id="av_dsh" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#04020E" flood-opacity="0.5"/></filter><linearGradient id="av_bg" x1="10%" y1="0%" x2="90%" y2="100%" ><stop offset="0" stop-color="#6D4DFF"/><stop offset="0.55" stop-color="#22D3EE"/><stop offset="1" stop-color="#FF4FA8"/></linearGradient><linearGradient id="av_face" x1="0%" y1="0%" x2="100%" y2="100%" ><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#FFF6FF"/><stop offset="1" stop-color="#D9C8FF"/></linearGradient><clipPath id="av_clip"><circle cx="256" cy="256" r="220"/></clipPath></defs>
+        <circle cx="256" cy="256" r="228" fill="url(#av_bg)"/>
+        <g clip-path="url(#av_clip)">
+          <circle cx="160" cy="130" r="150" fill="#FFFFFF" opacity=".18"/>
+          <circle cx="390" cy="410" r="150" fill="#0B0618" opacity=".22"/>
+          <path d="M 40 40 H 472 V 190 C 360 130 150 130 40 200 Z" fill="url(#av_gloss)" opacity=".35"/>
+        
+            <path d="M 140 190 L 150 86 L 226 146 Z" fill="url(#av_face)" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M 372 190 L 362 86 L 286 146 Z" fill="url(#av_face)" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M 160 150 L 164 112 L 196 142 Z" fill="#FF7AC8"/><path d="M 352 150 L 348 112 L 316 142 Z" fill="#FF7AC8"/>
+            <ellipse cx="256" cy="270" rx="146" ry="128" fill="url(#av_face)"/>
+            <rect x="140" y="226" width="232" height="72" rx="36" fill="#130B2C"/>
+            <ellipse cx="204" cy="262" rx="24" ry="18" fill="#22D3EE"/><ellipse cx="308" cy="262" rx="24" ry="18" fill="#22D3EE"/>
+            <circle cx="196" cy="256" r="7" fill="#FFFFFF"/><circle cx="300" cy="256" r="7" fill="#FFFFFF"/>
+            <path d="M 236 326 Q 256 344 276 326" stroke="#8B3DFF" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <ellipse cx="256" cy="304" rx="14" ry="10" fill="#FF7AC8"/>
+            
+        </g>
+        <circle cx="256" cy="256" r="220" stroke="url(#av_rim)" stroke-width="8" fill="none"/>
+        <circle cx="256" cy="256" r="206" stroke="#05020F" stroke-opacity=".25" stroke-width="4" fill="none"/>
+        <g transform="rotate(0.0 404 112)" opacity="0.9"><path d="M402.56 98.56 Q404.00 88.00 405.44 98.56 Q406.88 109.12 417.44 110.56 Q428.00 112.00 417.44 113.44 Q406.88 114.88 405.44 125.44 Q404.00 136.00 402.56 125.44 Q401.12 114.88 390.56 113.44 Q380.00 112.00 390.56 110.56 Q401.12 109.12 402.56 98.56 Z" fill="#FFFFFF"/></g>
+        </svg>

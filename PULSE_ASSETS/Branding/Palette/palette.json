@@ -1,0 +1,87 @@
+{
+  "brand": "PULSE",
+  "updated": "2026-12-17",
+  "core": [
+    {
+      "name": "Electric Violet",
+      "hex": "#7C4DFF",
+      "usage": "Primaire • énergie, magie, profondeur"
+    },
+    {
+      "name": "Cyan Pulse",
+      "hex": "#22D3EE",
+      "usage": "Secondaire • fraîcheur, vitesse, reflets"
+    },
+    {
+      "name": "Fluorescent Rose",
+      "hex": "#FF4FA8",
+      "usage": "Accent • désir, feedback, combos"
+    },
+    {
+      "name": "Coral Orange",
+      "hex": "#FF7A59",
+      "usage": "Chaleur • récompenses, caustiques"
+    },
+    {
+      "name": "Luminous Yellow",
+      "hex": "#FFD84D",
+      "usage": "Éclat • perfect hit, étoiles, or"
+    },
+    {
+      "name": "Pearl White",
+      "hex": "#FFF6FF",
+      "usage": "Lumière • highlights, textes, verre"
+    },
+    {
+      "name": "Deep Ink",
+      "hex": "#070614",
+      "usage": "Fond profond • environnements"
+    }
+  ],
+  "extended": [
+    {
+      "name": "Midnight Dusk",
+      "hex": "#130B2C",
+      "usage": "Surfaces UI • panneaux, cartes"
+    },
+    {
+      "name": "Soft Lavender",
+      "hex": "#C9B8FF",
+      "usage": "Texte secondaire • bordures"
+    },
+    {
+      "name": "Ice Glow",
+      "hex": "#B9F6FF",
+      "usage": "Verre • halos froids"
+    }
+  ],
+  "gradients": {
+    "brand_flow": [
+      "#7C4DFF",
+      "#FF4FA8",
+      "#FF8A4C",
+      "#FFD84D"
+    ],
+    "cool_glass": [
+      "#6D4DFF",
+      "#22D3EE",
+      "#B9F6FF"
+    ],
+    "aurora": [
+      "#5B2BFF",
+      "#22D3EE",
+      "#FF4FA8"
+    ],
+    "sunset_chrome": [
+      "#FF4F5E",
+      "#FF7A59",
+      "#FFD24A"
+    ]
+  },
+  "dark_backgrounds": [
+    "#070614",
+    "#0B0618",
+    "#130B2C",
+    "#1B1238"
+  ]
+}

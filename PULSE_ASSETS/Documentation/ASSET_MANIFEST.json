@@ -1,0 +1,5698 @@
+{
+  "pack": "PULSE — Premium Rhythm Game Asset Pack",
+  "version": "1.0",
+  "generated": "2026-12-17",
+  "root": "PULSE_ASSETS",
+  "summary": {
+    "total_files": 621,
+    "total_size_bytes": 112235451,
+    "total_size_mb": 107.04,
+    "by_format": {
+      "gif": 12,
+      "jpg": 31,
+      "json": 20,
+      "md": 9,
+      "png": 314,
+      "py": 20,
+      "svg": 202,
+      "ttf": 4,
+      "webp": 9
+    },
+    "previews": [
+      "backgrounds_overview.jpg",
+      "badges_overview.jpg",
+      "brand_board.jpg",
+      "brand_palette.jpg",
+      "cosmetics_hit_rings.jpg",
+      "cosmetics_particle_effects.jpg",
+      "cosmetics_skins.jpg",
+      "cosmetics_themes.jpg",
+      "cosmetics_trails.jpg",
+      "icons_overview.jpg",
+      "materials_overview.jpg",
+      "materials_swatches.jpg",
+      "orbs_chrome.jpg",
+      "orbs_energy.jpg",
+      "orbs_glass.jpg",
+      "orbs_jelly.jpg",
+      "orbs_overview.jpg",
+      "particles_overview.jpg",
+      "rewards_overview.jpg",
+      "spritesheets_overview.jpg",
+      "ui_hud_mockup.jpg",
+      "ui_overview.jpg",
+      "vfx_impact.jpg",
+      "vfx_outlines_activation.jpg",
+      "vfx_rings_halos.jpg",
+      "vfx_static.jpg"
+    ],
+    "backgrounds_metrics": {
+      "bg_01_liquid_dreams": {
+        "mean_luma": 84.3,
+        "central_mean_luma": 53.0,
+        "central_std_luma": 22.5,
+        "edge_density_full": 2.58,
+        "edge_density_central": 1.13
+      },
+      "bg_02_neon_galaxy": {
+        "mean_luma": 44.6,
+        "central_mean_luma": 37.8,
+        "central_std_luma": 25.5,
+        "edge_density_full": 2.46,
+        "edge_density_central": 2.02
+      },
+      "bg_03_crystal_world": {
+        "mean_luma": 77.9,
+        "central_mean_luma": 63.6,
+        "central_std_luma": 30.8,
+        "edge_density_full": 4.16,
+        "edge_density_central": 1.61
+      },
+      "bg_04_digital_ocean": {
+        "mean_luma": 69.2,
+        "central_mean_luma": 102.5,
+        "central_std_luma": 37.1,
+        "edge_density_full": 2.76,
+        "edge_density_central": 1.97
+      },
+      "bg_05_candy_universe": {
+        "mean_luma": 77.7,
+        "central_mean_luma": 66.2,
+        "central_std_luma": 22.7,
+        "edge_density_full": 2.04,
+        "edge_density_central": 0.59
+      },
+      "bg_06_cyber_space": {
+        "mean_luma": 34.9,
+        "central_mean_luma": 43.7,
+        "central_std_luma": 9.4,
+        "edge_density_full": 4.18,
+        "edge_density_central": 2.21
+      }
+    }
+  },
+  "collections": {
+    "orbs": {
+      "count": 20,
+      "collections": {
+        "Glass": 5,
+        "Chrome": 5,
+        "Jelly": 5,
+        "Energy": 5
+      },
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    "materials": {
+      "count": 6,
+      "swatches": 6,
+      "balls_resolution": [
+        768,
+        768
+      ],
+      "swatch_resolution": [
+        512,
+        512
+      ]
+    },
+    "cosmetic_skins": {
+      "count": 20,
+      "resolution": [
+        512,
+        512
+      ]
+    },
+    "trails": {
+      "count": 10,
+      "resolution": [
+        1024,
+        512
+      ]
+    },
+    "particle_effects": {
+      "count": 10,
+      "resolution": [
+        512,
+        512
+      ]
+    },
+    "hit_rings": {
+      "count": 10,
+      "resolution": [
+        512,
+        512
+      ]
+    },
+    "themes": {
+      "count": 4,
+      "folders": [
+        "theme_01_aurora_dream",
+        "theme_02_neon_galaxy",
+        "theme_03_crystal_frost",
+        "theme_04_cyber_pulse"
+      ]
+    },
+    "backgrounds": {
+      "count": 6,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "formats": [
+        "png",
+        "webp"
+      ]
+    },
+    "ui": {
+      "png": 76,
+      "svg": 76
+    },
+    "icons": {
+      "count": 20,
+      "resolution": [
+        512,
+        512
+      ]
+    },
+    "rewards": {
+      "icons": 12,
+      "progression_badges": 6,
+      "resolution": [
+        512,
+        512
+      ]
+    },
+    "particles": {
+      "sprites": 12,
+      "resolution": [
+        256,
+        256
+      ],
+      "sheet": [
+        1024,
+        768
+      ]
+    },
+    "vfx": {
+      "rings": 5,
+      "halos": 5,
+      "energy_outlines": 5,
+      "activation": 5,
+      "impact": 5,
+      "static": 12
+    },
+    "spritesheets": {
+      "animations": 12,
+      "frames": 8,
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "sheet": [
+        2048,
+        1024
+      ]
+    },
+    "branding": {
+      "logos": [
+        "mark",
+        "wordmark",
+        "primary",
+        "ink",
+        "on_dark",
+        "on_light"
+      ],
+      "app_icons": 3,
+      "palette": true,
+      "key_art": true,
+      "brand_board": true
+    }
+  },
+  "files": [
+    {
+      "path": "Backgrounds/bg_01_liquid_dreams.png",
+      "format": "png",
+      "bytes": 1997501,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Backgrounds/bg_01_liquid_dreams.webp",
+      "format": "webp",
+      "bytes": 110796,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Backgrounds/bg_02_neon_galaxy.png",
+      "format": "png",
+      "bytes": 2481014,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Backgrounds/bg_02_neon_galaxy.webp",
+      "format": "webp",
+      "bytes": 159080,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Backgrounds/bg_03_crystal_world.png",
+      "format": "png",
+      "bytes": 2349670,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Backgrounds/bg_03_crystal_world.webp",
+      "format": "webp",
+      "bytes": 143980,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Backgrounds/bg_04_digital_ocean.png",
+      "format": "png",
+      "bytes": 2106672,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Backgrounds/bg_04_digital_ocean.webp",
+      "format": "webp",
+      "bytes": 165256,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Backgrounds/bg_05_candy_universe.png",
+      "format": "png",
+      "bytes": 2020218,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Backgrounds/bg_05_candy_universe.webp",
+      "format": "webp",
+      "bytes": 98440,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Backgrounds/bg_06_cyber_space.png",
+      "format": "png",
+      "bytes": 2706730,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Backgrounds/bg_06_cyber_space.webp",
+      "format": "webp",
+      "bytes": 192060,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Branding/AppIcon/app_icon_256.png",
+      "format": "png",
+      "bytes": 60167,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 0,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Branding/AppIcon/app_icon_256.svg",
+      "format": "svg",
+      "bytes": 5564,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Branding/AppIcon/app_icon_512.png",
+      "format": "png",
+      "bytes": 182655,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 0,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Branding/AppIcon/app_icon_512.svg",
+      "format": "svg",
+      "bytes": 5564,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Branding/AppIcon/app_icon_rounded_512.png",
+      "format": "png",
+      "bytes": 178124,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 11898,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Branding/AppIcon/app_icon_rounded_512.svg",
+      "format": "svg",
+      "bytes": 5777,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Branding/KeyArt/key_art_1920x1080.jpg",
+      "format": "jpg",
+      "bytes": 327533,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Branding/KeyArt/key_art_1920x1080.webp",
+      "format": "webp",
+      "bytes": 121664,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Branding/KeyArt/key_art_overlay.svg",
+      "format": "svg",
+      "bytes": 52875,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "path": "Branding/Logo/pulse_logo_ink.png",
+      "format": "png",
+      "bytes": 41939,
+      "width": 1600,
+      "height": 520,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 667076,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Branding/Logo/pulse_logo_ink.svg",
+      "format": "svg",
+      "bytes": 8358,
+      "width": 1600,
+      "height": 520
+    },
+    {
+      "path": "Branding/Logo/pulse_logo_mark.png",
+      "format": "png",
+      "bytes": 26003,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 177885,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Branding/Logo/pulse_logo_mark.svg",
+      "format": "svg",
+      "bytes": 2595,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Branding/Logo/pulse_logo_primary.png",
+      "format": "png",
+      "bytes": 87532,
+      "width": 1600,
+      "height": 520,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 667076,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Branding/Logo/pulse_logo_primary.svg",
+      "format": "svg",
+      "bytes": 9303,
+      "width": 1600,
+      "height": 520
+    },
+    {
+      "path": "Branding/Logo/pulse_logo_primary_on_dark.png",
+      "format": "png",
+      "bytes": 1104868,
+      "width": 1600,
+      "height": 520,
+      "mode": "RGB"
+    },
+    {
+      "path": "Branding/Logo/pulse_logo_primary_on_dark.webp",
+      "format": "webp",
+      "bytes": 210062,
+      "width": 1600,
+      "height": 520,
+      "mode": "RGB"
+    },
+    {
+      "path": "Branding/Logo/pulse_logo_primary_on_light.png",
+      "format": "png",
+      "bytes": 326478,
+      "width": 1600,
+      "height": 520,
+      "mode": "RGB"
+    },
+    {
+      "path": "Branding/Logo/pulse_logo_primary_on_light.webp",
+      "format": "webp",
+      "bytes": 24002,
+      "width": 1600,
+      "height": 520,
+      "mode": "RGB"
+    },
+    {
+      "path": "Branding/Logo/pulse_wordmark.png",
+      "format": "png",
+      "bytes": 28259,
+      "width": 1400,
+      "height": 380,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 453384,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Branding/Logo/pulse_wordmark.svg",
+      "format": "svg",
+      "bytes": 7473,
+      "width": 1400,
+      "height": 380
+    },
+    {
+      "path": "Branding/Palette/palette.json",
+      "format": "json",
+      "bytes": 1712
+    },
+    {
+      "path": "Branding/Palette/palette.png",
+      "format": "png",
+      "bytes": 238446,
+      "width": 1800,
+      "height": 1040,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 0,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Branding/Palette/palette.svg",
+      "format": "svg",
+      "bytes": 246650,
+      "width": 1800,
+      "height": 1040
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_01_neon_ring.png",
+      "format": "png",
+      "bytes": 104817,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 234855,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_01_neon_ring.svg",
+      "format": "svg",
+      "bytes": 3048,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_02_holo_ring.png",
+      "format": "png",
+      "bytes": 110152,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 243133,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_02_holo_ring.svg",
+      "format": "svg",
+      "bytes": 2531,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_03_gold_ring.png",
+      "format": "png",
+      "bytes": 99806,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 237691,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_03_gold_ring.svg",
+      "format": "svg",
+      "bytes": 4009,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_04_rose_ring.png",
+      "format": "png",
+      "bytes": 102430,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 237449,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_04_rose_ring.svg",
+      "format": "svg",
+      "bytes": 3839,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_05_aqua_ring.png",
+      "format": "png",
+      "bytes": 137337,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 237446,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_05_aqua_ring.svg",
+      "format": "svg",
+      "bytes": 4087,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_06_prism_ring.png",
+      "format": "png",
+      "bytes": 86542,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 236313,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_06_prism_ring.svg",
+      "format": "svg",
+      "bytes": 2381,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_07_chrome_ring.png",
+      "format": "png",
+      "bytes": 97249,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 228067,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_07_chrome_ring.svg",
+      "format": "svg",
+      "bytes": 1788,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_08_pulse_ring.png",
+      "format": "png",
+      "bytes": 117734,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 239309,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_08_pulse_ring.svg",
+      "format": "svg",
+      "bytes": 1977,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_09_flame_ring.png",
+      "format": "png",
+      "bytes": 101530,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 237463,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_09_flame_ring.svg",
+      "format": "svg",
+      "bytes": 3828,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_10_cosmic_ring.png",
+      "format": "png",
+      "bytes": 114180,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 234696,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/HitRings/hit_ring_10_cosmic_ring.svg",
+      "format": "svg",
+      "bytes": 9102,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_01_sparkle_burst.png",
+      "format": "png",
+      "bytes": 91410,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 261776,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_01_sparkle_burst.svg",
+      "format": "svg",
+      "bytes": 11402,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_02_bubble_pop.png",
+      "format": "png",
+      "bytes": 123662,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 262144,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_02_bubble_pop.svg",
+      "format": "svg",
+      "bytes": 6412,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_03_heart_petals.png",
+      "format": "png",
+      "bytes": 90808,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 260722,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_03_heart_petals.svg",
+      "format": "svg",
+      "bytes": 5217,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_04_star_confetti.png",
+      "format": "png",
+      "bytes": 102254,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 261925,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_04_star_confetti.svg",
+      "format": "svg",
+      "bytes": 9030,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_05_snow_crystal.png",
+      "format": "png",
+      "bytes": 128278,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 262144,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_05_snow_crystal.svg",
+      "format": "svg",
+      "bytes": 38410,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_06_fire_embers.png",
+      "format": "png",
+      "bytes": 110199,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 262144,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_06_fire_embers.svg",
+      "format": "svg",
+      "bytes": 4927,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_07_music_notes.png",
+      "format": "png",
+      "bytes": 105567,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 262143,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_07_music_notes.svg",
+      "format": "svg",
+      "bytes": 14327,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_08_lightning_sparks.png",
+      "format": "png",
+      "bytes": 146790,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 259610,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_08_lightning_sparks.svg",
+      "format": "svg",
+      "bytes": 5287,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_09_petal_swirl.png",
+      "format": "png",
+      "bytes": 152788,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 262144,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_09_petal_swirl.svg",
+      "format": "svg",
+      "bytes": 4313,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_10_galaxy_dust.png",
+      "format": "png",
+      "bytes": 182002,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 262144,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/ParticleEffects/particle_fx_10_galaxy_dust.svg",
+      "format": "svg",
+      "bytes": 9690,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_01_holo_dream.png",
+      "format": "png",
+      "bytes": 137223,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 57480,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_02_liquid_mercury.png",
+      "format": "png",
+      "bytes": 215005,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 58763,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_03_holo_sunset.png",
+      "format": "png",
+      "bytes": 145032,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 62145,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_04_liquid_lagoon.png",
+      "format": "png",
+      "bytes": 221584,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 60024,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_05_holo_bubblegum.png",
+      "format": "png",
+      "bytes": 135979,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 56402,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_06_liquid_magma.png",
+      "format": "png",
+      "bytes": 221647,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 55732,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_07_glass_glacier.png",
+      "format": "png",
+      "bytes": 142677,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 56402,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_08_glass_rosewater.png",
+      "format": "png",
+      "bytes": 144751,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 62145,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_09_glass_citrine.png",
+      "format": "png",
+      "bytes": 150782,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 62172,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_10_glass_nebula.png",
+      "format": "png",
+      "bytes": 163126,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 55732,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_11_chrome_aurora.png",
+      "format": "png",
+      "bytes": 172109,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 57480,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_12_chrome_royal.png",
+      "format": "png",
+      "bytes": 148181,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 57480,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_13_chrome_candy.png",
+      "format": "png",
+      "bytes": 151134,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 62145,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_14_jelly_kiwi.png",
+      "format": "png",
+      "bytes": 106513,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 60024,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_15_jelly_peach.png",
+      "format": "png",
+      "bytes": 86332,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 62899,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_16_jelly_galaxy.png",
+      "format": "png",
+      "bytes": 96127,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 56402,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_17_energy_blizzard.png",
+      "format": "png",
+      "bytes": 204842,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 57480,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_18_energy_inferno.png",
+      "format": "png",
+      "bytes": 192557,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 57480,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_19_energy_venom.png",
+      "format": "png",
+      "bytes": 217269,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 57480,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Skins/Balls/skin_20_energy_aurora.png",
+      "format": "png",
+      "bytes": 234140,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 57480,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_01_aurora_dream/background.png",
+      "format": "png",
+      "bytes": 1997501,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Cosmetics/Themes/theme_01_aurora_dream/badge.png",
+      "format": "png",
+      "bytes": 24038,
+      "width": 320,
+      "height": 128,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12869,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_01_aurora_dream/bar.png",
+      "format": "png",
+      "bytes": 11269,
+      "width": 900,
+      "height": 64,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 15740,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_01_aurora_dream/button.png",
+      "format": "png",
+      "bytes": 33498,
+      "width": 720,
+      "height": 200,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 43753,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_01_aurora_dream/card.png",
+      "format": "png",
+      "bytes": 96123,
+      "width": 800,
+      "height": 400,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 39176,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_01_aurora_dream/hit_ring.png",
+      "format": "png",
+      "bytes": 104817,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 234855,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_01_aurora_dream/particles.png",
+      "format": "png",
+      "bytes": 91410,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 261776,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_01_aurora_dream/score_plate.png",
+      "format": "png",
+      "bytes": 48066,
+      "width": 720,
+      "height": 220,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 27336,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_01_aurora_dream/skin.png",
+      "format": "png",
+      "bytes": 137223,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 57480,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_01_aurora_dream/theme.json",
+      "format": "json",
+      "bytes": 1736
+    },
+    {
+      "path": "Cosmetics/Themes/theme_01_aurora_dream/theme_preview.jpg",
+      "format": "jpg",
+      "bytes": 209968,
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB"
+    },
+    {
+      "path": "Cosmetics/Themes/theme_01_aurora_dream/trail.png",
+      "format": "png",
+      "bytes": 197076,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 496706,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_02_neon_galaxy/background.png",
+      "format": "png",
+      "bytes": 2481014,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Cosmetics/Themes/theme_02_neon_galaxy/badge.png",
+      "format": "png",
+      "bytes": 20175,
+      "width": 320,
+      "height": 128,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12869,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_02_neon_galaxy/bar.png",
+      "format": "png",
+      "bytes": 11358,
+      "width": 900,
+      "height": 64,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 15740,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_02_neon_galaxy/button.png",
+      "format": "png",
+      "bytes": 35313,
+      "width": 720,
+      "height": 200,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 43753,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_02_neon_galaxy/card.png",
+      "format": "png",
+      "bytes": 116393,
+      "width": 640,
+      "height": 760,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 45898,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_02_neon_galaxy/hit_ring.png",
+      "format": "png",
+      "bytes": 114180,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 234696,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_02_neon_galaxy/particles.png",
+      "format": "png",
+      "bytes": 182002,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 262144,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_02_neon_galaxy/score_plate.png",
+      "format": "png",
+      "bytes": 48066,
+      "width": 720,
+      "height": 220,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 27336,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_02_neon_galaxy/skin.png",
+      "format": "png",
+      "bytes": 96127,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 56402,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_02_neon_galaxy/theme.json",
+      "format": "json",
+      "bytes": 1746
+    },
+    {
+      "path": "Cosmetics/Themes/theme_02_neon_galaxy/theme_preview.jpg",
+      "format": "jpg",
+      "bytes": 196335,
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB"
+    },
+    {
+      "path": "Cosmetics/Themes/theme_02_neon_galaxy/trail.png",
+      "format": "png",
+      "bytes": 170320,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 499242,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_03_crystal_frost/background.png",
+      "format": "png",
+      "bytes": 2349670,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Cosmetics/Themes/theme_03_crystal_frost/badge.png",
+      "format": "png",
+      "bytes": 25479,
+      "width": 320,
+      "height": 128,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12869,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_03_crystal_frost/bar.png",
+      "format": "png",
+      "bytes": 12859,
+      "width": 900,
+      "height": 64,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 15740,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_03_crystal_frost/button.png",
+      "format": "png",
+      "bytes": 43078,
+      "width": 720,
+      "height": 200,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 43753,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_03_crystal_frost/card.png",
+      "format": "png",
+      "bytes": 68567,
+      "width": 900,
+      "height": 340,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 40456,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_03_crystal_frost/hit_ring.png",
+      "format": "png",
+      "bytes": 110152,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 243133,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_03_crystal_frost/particles.png",
+      "format": "png",
+      "bytes": 128278,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 262144,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_03_crystal_frost/score_plate.png",
+      "format": "png",
+      "bytes": 48066,
+      "width": 720,
+      "height": 220,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 27336,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_03_crystal_frost/skin.png",
+      "format": "png",
+      "bytes": 142677,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 56402,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_03_crystal_frost/theme.json",
+      "format": "json",
+      "bytes": 1759
+    },
+    {
+      "path": "Cosmetics/Themes/theme_03_crystal_frost/theme_preview.jpg",
+      "format": "jpg",
+      "bytes": 230192,
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB"
+    },
+    {
+      "path": "Cosmetics/Themes/theme_03_crystal_frost/trail.png",
+      "format": "png",
+      "bytes": 119059,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 495600,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_04_cyber_pulse/background.png",
+      "format": "png",
+      "bytes": 2706730,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Cosmetics/Themes/theme_04_cyber_pulse/badge.png",
+      "format": "png",
+      "bytes": 22729,
+      "width": 320,
+      "height": 128,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12869,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_04_cyber_pulse/bar.png",
+      "format": "png",
+      "bytes": 14348,
+      "width": 900,
+      "height": 64,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 15740,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_04_cyber_pulse/button.png",
+      "format": "png",
+      "bytes": 33498,
+      "width": 720,
+      "height": 200,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 43753,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_04_cyber_pulse/card.png",
+      "format": "png",
+      "bytes": 96123,
+      "width": 800,
+      "height": 400,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 39176,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_04_cyber_pulse/hit_ring.png",
+      "format": "png",
+      "bytes": 117734,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 239309,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_04_cyber_pulse/particles.png",
+      "format": "png",
+      "bytes": 146790,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 259610,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_04_cyber_pulse/score_plate.png",
+      "format": "png",
+      "bytes": 48066,
+      "width": 720,
+      "height": 220,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 27336,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_04_cyber_pulse/skin.png",
+      "format": "png",
+      "bytes": 234140,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 57480,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Themes/theme_04_cyber_pulse/theme.json",
+      "format": "json",
+      "bytes": 1762
+    },
+    {
+      "path": "Cosmetics/Themes/theme_04_cyber_pulse/theme_preview.jpg",
+      "format": "jpg",
+      "bytes": 252807,
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB"
+    },
+    {
+      "path": "Cosmetics/Themes/theme_04_cyber_pulse/trail.png",
+      "format": "png",
+      "bytes": 276944,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 498940,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Trails/trail_01_aurora_ribbon.png",
+      "format": "png",
+      "bytes": 197076,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 496706,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Trails/trail_01_aurora_ribbon.svg",
+      "format": "svg",
+      "bytes": 3900,
+      "width": 1024,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/Trails/trail_02_solar_flare.png",
+      "format": "png",
+      "bytes": 166757,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 496000,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Trails/trail_02_solar_flare.svg",
+      "format": "svg",
+      "bytes": 4718,
+      "width": 1024,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/Trails/trail_03_bubble_stream.png",
+      "format": "png",
+      "bytes": 213552,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 501218,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Trails/trail_03_bubble_stream.svg",
+      "format": "svg",
+      "bytes": 7376,
+      "width": 1024,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/Trails/trail_04_galaxy_dust.png",
+      "format": "png",
+      "bytes": 170320,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 499242,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Trails/trail_04_galaxy_dust.svg",
+      "format": "svg",
+      "bytes": 6556,
+      "width": 1024,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/Trails/trail_05_rainbow_prism.png",
+      "format": "png",
+      "bytes": 189153,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 509524,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Trails/trail_05_rainbow_prism.svg",
+      "format": "svg",
+      "bytes": 5525,
+      "width": 1024,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/Trails/trail_06_rose_silk.png",
+      "format": "png",
+      "bytes": 220454,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 510998,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Trails/trail_06_rose_silk.svg",
+      "format": "svg",
+      "bytes": 3660,
+      "width": 1024,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/Trails/trail_07_electric_bolt.png",
+      "format": "png",
+      "bytes": 276944,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 498940,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Trails/trail_07_electric_bolt.svg",
+      "format": "svg",
+      "bytes": 4604,
+      "width": 1024,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/Trails/trail_08_gold_comet.png",
+      "format": "png",
+      "bytes": 136723,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 494760,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Trails/trail_08_gold_comet.svg",
+      "format": "svg",
+      "bytes": 5262,
+      "width": 1024,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/Trails/trail_09_liquid_ink.png",
+      "format": "png",
+      "bytes": 186952,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 492230,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Trails/trail_09_liquid_ink.svg",
+      "format": "svg",
+      "bytes": 5050,
+      "width": 1024,
+      "height": 512
+    },
+    {
+      "path": "Cosmetics/Trails/trail_10_holo_wave.png",
+      "format": "png",
+      "bytes": 119059,
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 495600,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Cosmetics/Trails/trail_10_holo_wave.svg",
+      "format": "svg",
+      "bytes": 3583,
+      "width": 1024,
+      "height": 512
+    },
+    {
+      "path": "Documentation/ART_DIRECTION.md",
+      "format": "md",
+      "bytes": 6385
+    },
+    {
+      "path": "Documentation/CREDITS_AND_LICENSES.md",
+      "format": "md",
+      "bytes": 1845
+    },
+    {
+      "path": "Documentation/Fonts/Manrope.ttf",
+      "format": "ttf",
+      "bytes": 164700
+    },
+    {
+      "path": "Documentation/Fonts/OFL_NOTICE.md",
+      "format": "md",
+      "bytes": 542
+    },
+    {
+      "path": "Documentation/Fonts/Outfit.ttf",
+      "format": "ttf",
+      "bytes": 110884
+    },
+    {
+      "path": "Documentation/Fonts/Sora.ttf",
+      "format": "ttf",
+      "bytes": 111400
+    },
+    {
+      "path": "Documentation/Fonts/Unbounded.ttf",
+      "format": "ttf",
+      "bytes": 778272
+    },
+    {
+      "path": "Documentation/INTEGRATION_UNITY_GODOT.md",
+      "format": "md",
+      "bytes": 8180
+    },
+    {
+      "path": "Documentation/Previews/backgrounds_overview.jpg",
+      "format": "jpg",
+      "bytes": 674187,
+      "width": 1920,
+      "height": 1140,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/badges_overview.jpg",
+      "format": "jpg",
+      "bytes": 673983,
+      "width": 1920,
+      "height": 1056,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/brand_board.jpg",
+      "format": "jpg",
+      "bytes": 934583,
+      "width": 1920,
+      "height": 1640,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/brand_palette.jpg",
+      "format": "jpg",
+      "bytes": 198458,
+      "width": 1800,
+      "height": 1040,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/cosmetics_hit_rings.jpg",
+      "format": "jpg",
+      "bytes": 907122,
+      "width": 1920,
+      "height": 1320,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/cosmetics_particle_effects.jpg",
+      "format": "jpg",
+      "bytes": 806264,
+      "width": 1920,
+      "height": 1320,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/cosmetics_skins.jpg",
+      "format": "jpg",
+      "bytes": 1109170,
+      "width": 1920,
+      "height": 1692,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/cosmetics_themes.jpg",
+      "format": "jpg",
+      "bytes": 808388,
+      "width": 1920,
+      "height": 1500,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/cosmetics_trails.jpg",
+      "format": "jpg",
+      "bytes": 1009841,
+      "width": 1920,
+      "height": 1560,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/icons_overview.jpg",
+      "format": "jpg",
+      "bytes": 1051930,
+      "width": 1920,
+      "height": 1692,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/materials_overview.jpg",
+      "format": "jpg",
+      "bytes": 711131,
+      "width": 1920,
+      "height": 1176,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/materials_swatches.jpg",
+      "format": "jpg",
+      "bytes": 773729,
+      "width": 1920,
+      "height": 1116,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/orbs_chrome.jpg",
+      "format": "jpg",
+      "bytes": 413209,
+      "width": 1920,
+      "height": 638,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/orbs_energy.jpg",
+      "format": "jpg",
+      "bytes": 403865,
+      "width": 1920,
+      "height": 638,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/orbs_glass.jpg",
+      "format": "jpg",
+      "bytes": 392671,
+      "width": 1920,
+      "height": 638,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/orbs_jelly.jpg",
+      "format": "jpg",
+      "bytes": 376605,
+      "width": 1920,
+      "height": 638,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/orbs_overview.jpg",
+      "format": "jpg",
+      "bytes": 1083112,
+      "width": 1920,
+      "height": 1692,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/particles_overview.jpg",
+      "format": "jpg",
+      "bytes": 768802,
+      "width": 1920,
+      "height": 1240,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/rewards_overview.jpg",
+      "format": "jpg",
+      "bytes": 894026,
+      "width": 1920,
+      "height": 1474,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/spritesheets_overview.jpg",
+      "format": "jpg",
+      "bytes": 1493526,
+      "width": 1920,
+      "height": 1900,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/ui_hud_mockup.jpg",
+      "format": "jpg",
+      "bytes": 443504,
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/ui_overview.jpg",
+      "format": "jpg",
+      "bytes": 1416849,
+      "width": 1920,
+      "height": 2360,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/vfx_impact.jpg",
+      "format": "jpg",
+      "bytes": 429470,
+      "width": 1920,
+      "height": 596,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/vfx_outlines_activation.jpg",
+      "format": "jpg",
+      "bytes": 713214,
+      "width": 1920,
+      "height": 982,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/vfx_rings_halos.jpg",
+      "format": "jpg",
+      "bytes": 688725,
+      "width": 1920,
+      "height": 982,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/Previews/vfx_static.jpg",
+      "format": "jpg",
+      "bytes": 1161098,
+      "width": 1920,
+      "height": 1578,
+      "mode": "RGB"
+    },
+    {
+      "path": "Documentation/QUALITY_CHECKLIST.md",
+      "format": "md",
+      "bytes": 6141
+    },
+    {
+      "path": "Documentation/README.md",
+      "format": "md",
+      "bytes": 8471
+    },
+    {
+      "path": "Documentation/SKILL_TEXTURE_GENERATION.md",
+      "format": "md",
+      "bytes": 10804
+    },
+    {
+      "path": "Documentation/Source/README.md",
+      "format": "md",
+      "bytes": 1654
+    },
+    {
+      "path": "Documentation/Source/common.py",
+      "format": "py",
+      "bytes": 9112
+    },
+    {
+      "path": "Documentation/Source/gen_backgrounds.py",
+      "format": "py",
+      "bytes": 51917
+    },
+    {
+      "path": "Documentation/Source/gen_brand_board.py",
+      "format": "py",
+      "bytes": 4611
+    },
+    {
+      "path": "Documentation/Source/gen_branding.py",
+      "format": "py",
+      "bytes": 19960
+    },
+    {
+      "path": "Documentation/Source/gen_cosmetics.py",
+      "format": "py",
+      "bytes": 46776
+    },
+    {
+      "path": "Documentation/Source/gen_hud_mockup.py",
+      "format": "py",
+      "bytes": 4685
+    },
+    {
+      "path": "Documentation/Source/gen_icons.py",
+      "format": "py",
+      "bytes": 41920
+    },
+    {
+      "path": "Documentation/Source/gen_materials.py",
+      "format": "py",
+      "bytes": 15320
+    },
+    {
+      "path": "Documentation/Source/gen_orbs.py",
+      "format": "py",
+      "bytes": 6222
+    },
+    {
+      "path": "Documentation/Source/gen_particles.py",
+      "format": "py",
+      "bytes": 9400
+    },
+    {
+      "path": "Documentation/Source/gen_spritesheets.py",
+      "format": "py",
+      "bytes": 16950
+    },
+    {
+      "path": "Documentation/Source/gen_ui.py",
+      "format": "py",
+      "bytes": 49702
+    },
+    {
+      "path": "Documentation/Source/gen_ui_preview.py",
+      "format": "py",
+      "bytes": 8397
+    },
+    {
+      "path": "Documentation/Source/gen_vfx.py",
+      "format": "py",
+      "bytes": 44764
+    },
+    {
+      "path": "Documentation/Source/orb_defs.py",
+      "format": "py",
+      "bytes": 12385
+    },
+    {
+      "path": "Documentation/Source/orb_engine.py",
+      "format": "py",
+      "bytes": 31371
+    },
+    {
+      "path": "Documentation/Source/preview_utils.py",
+      "format": "py",
+      "bytes": 8458
+    },
+    {
+      "path": "Documentation/Source/pulse_texture_studio.py",
+      "format": "py",
+      "bytes": 29063
+    },
+    {
+      "path": "Documentation/Source/svg_helpers.py",
+      "format": "py",
+      "bytes": 7104
+    },
+    {
+      "path": "Documentation/Source/validate_pack.py",
+      "format": "py",
+      "bytes": 13092
+    },
+    {
+      "path": "Icons/icon_back.png",
+      "format": "png",
+      "bytes": 121217,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_back.svg",
+      "format": "svg",
+      "bytes": 3482,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_bolt.png",
+      "format": "png",
+      "bytes": 107076,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_bolt.svg",
+      "format": "svg",
+      "bytes": 3365,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_check.png",
+      "format": "png",
+      "bytes": 108913,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_check.svg",
+      "format": "svg",
+      "bytes": 3354,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_close.png",
+      "format": "png",
+      "bytes": 110622,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_close.svg",
+      "format": "svg",
+      "bytes": 3364,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_crown.png",
+      "format": "png",
+      "bytes": 102541,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_crown.svg",
+      "format": "svg",
+      "bytes": 3649,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_gift.png",
+      "format": "png",
+      "bytes": 101669,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_gift.svg",
+      "format": "svg",
+      "bytes": 3647,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_heart.png",
+      "format": "png",
+      "bytes": 103136,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_heart.svg",
+      "format": "svg",
+      "bytes": 3498,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_home.png",
+      "format": "png",
+      "bytes": 110544,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_home.svg",
+      "format": "svg",
+      "bytes": 3634,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_info.png",
+      "format": "png",
+      "bytes": 133566,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_info.svg",
+      "format": "svg",
+      "bytes": 3532,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_lock.png",
+      "format": "png",
+      "bytes": 121207,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_lock.svg",
+      "format": "svg",
+      "bytes": 3592,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_music.png",
+      "format": "png",
+      "bytes": 114397,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_music.svg",
+      "format": "svg",
+      "bytes": 3633,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_pause.png",
+      "format": "png",
+      "bytes": 92032,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_pause.svg",
+      "format": "svg",
+      "bytes": 3528,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_play.png",
+      "format": "png",
+      "bytes": 105865,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_play.svg",
+      "format": "svg",
+      "bytes": 3433,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_profile.png",
+      "format": "png",
+      "bytes": 111857,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_profile.svg",
+      "format": "svg",
+      "bytes": 3512,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_restart.png",
+      "format": "png",
+      "bytes": 129957,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_restart.svg",
+      "format": "svg",
+      "bytes": 3492,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_settings.png",
+      "format": "png",
+      "bytes": 138252,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_settings.svg",
+      "format": "svg",
+      "bytes": 4587,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_shop.png",
+      "format": "png",
+      "bytes": 104663,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_shop.svg",
+      "format": "svg",
+      "bytes": 3577,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_star.png",
+      "format": "png",
+      "bytes": 108481,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_star.svg",
+      "format": "svg",
+      "bytes": 3747,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_trophy.png",
+      "format": "png",
+      "bytes": 117858,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_trophy.svg",
+      "format": "svg",
+      "bytes": 4181,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Icons/icon_volume.png",
+      "format": "png",
+      "bytes": 128286,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 125755,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Icons/icon_volume.svg",
+      "format": "svg",
+      "bytes": 3651,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Materials/material_chrome_aurora.png",
+      "format": "png",
+      "bytes": 194321,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 128420,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Materials/material_energy_nova.png",
+      "format": "png",
+      "bytes": 373708,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 128420,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Materials/material_glass_aurora.png",
+      "format": "png",
+      "bytes": 310917,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 128420,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Materials/material_holo_prism.png",
+      "format": "png",
+      "bytes": 269462,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 128420,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Materials/material_jelly_strawberry.png",
+      "format": "png",
+      "bytes": 144811,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 139112,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Materials/material_liquid_chrome.png",
+      "format": "png",
+      "bytes": 442655,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 124522,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Materials/materials.json",
+      "format": "json",
+      "bytes": 3208
+    },
+    {
+      "path": "Materials/swatch_chrome.png",
+      "format": "png",
+      "bytes": 412798,
+      "width": 512,
+      "height": 512,
+      "mode": "RGB"
+    },
+    {
+      "path": "Materials/swatch_energy.png",
+      "format": "png",
+      "bytes": 314063,
+      "width": 512,
+      "height": 512,
+      "mode": "RGB"
+    },
+    {
+      "path": "Materials/swatch_glass.png",
+      "format": "png",
+      "bytes": 290697,
+      "width": 512,
+      "height": 512,
+      "mode": "RGB"
+    },
+    {
+      "path": "Materials/swatch_holo.png",
+      "format": "png",
+      "bytes": 305460,
+      "width": 512,
+      "height": 512,
+      "mode": "RGB"
+    },
+    {
+      "path": "Materials/swatch_jelly.png",
+      "format": "png",
+      "bytes": 267096,
+      "width": 512,
+      "height": 512,
+      "mode": "RGB"
+    },
+    {
+      "path": "Materials/swatch_liquid.png",
+      "format": "png",
+      "bytes": 446043,
+      "width": 512,
+      "height": 512,
+      "mode": "RGB"
+    },
+    {
+      "path": "Orbs/Chrome/chrome_01_aurora_prime.png",
+      "format": "png",
+      "bytes": 293903,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 227492,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Chrome/chrome_02_solar_flare.png",
+      "format": "png",
+      "bytes": 327428,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 227492,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Chrome/chrome_03_bubblegum.png",
+      "format": "png",
+      "bytes": 406789,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 246662,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Chrome/chrome_04_abyssal_tide.png",
+      "format": "png",
+      "bytes": 340661,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 227492,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Chrome/chrome_05_prism_core.png",
+      "format": "png",
+      "bytes": 335806,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 227492,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Energy/energy_01_nova_violet.png",
+      "format": "png",
+      "bytes": 575341,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 227492,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Energy/energy_02_volt_cyan.png",
+      "format": "png",
+      "bytes": 562683,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 227492,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Energy/energy_03_solar_flare.png",
+      "format": "png",
+      "bytes": 555918,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 227492,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Energy/energy_04_rose_storm.png",
+      "format": "png",
+      "bytes": 550977,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 227492,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Energy/energy_05_pearl_singularity.png",
+      "format": "png",
+      "bytes": 576918,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 227492,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Glass/glass_01_aurora_prism.png",
+      "format": "png",
+      "bytes": 475355,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 227492,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Glass/glass_02_rose_quartz.png",
+      "format": "png",
+      "bytes": 376272,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 249552,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Glass/glass_03_solar_amber.png",
+      "format": "png",
+      "bytes": 394831,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 232801,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Glass/glass_04_tidal_blue.png",
+      "format": "png",
+      "bytes": 391061,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 246788,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Glass/glass_05_opaline_dream.png",
+      "format": "png",
+      "bytes": 375995,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 267140,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Jelly/jelly_01_strawberry_pop.png",
+      "format": "png",
+      "bytes": 212843,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 246662,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Jelly/jelly_02_blueberry_bounce.png",
+      "format": "png",
+      "bytes": 212894,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 267140,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Jelly/jelly_03_citrus_splash.png",
+      "format": "png",
+      "bytes": 230406,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 237838,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Jelly/jelly_04_mint_drop.png",
+      "format": "png",
+      "bytes": 297885,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 249552,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Orbs/Jelly/jelly_05_grape_glow.png",
+      "format": "png",
+      "bytes": 239141,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 223483,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Particles/particle_bubble.png",
+      "format": "png",
+      "bytes": 40958,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 65536,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Particles/particle_bubble.svg",
+      "format": "svg",
+      "bytes": 1317,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Particles/particle_dot_glow.png",
+      "format": "png",
+      "bytes": 29484,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 62796,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Particles/particle_dot_glow.svg",
+      "format": "svg",
+      "bytes": 839,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Particles/particle_dust_mote.png",
+      "format": "png",
+      "bytes": 29408,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 64624,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Particles/particle_dust_mote.svg",
+      "format": "svg",
+      "bytes": 974,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Particles/particle_ember.png",
+      "format": "png",
+      "bytes": 28278,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 53406,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Particles/particle_ember.svg",
+      "format": "svg",
+      "bytes": 1269,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Particles/particle_heart.png",
+      "format": "png",
+      "bytes": 21873,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 49765,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Particles/particle_heart.svg",
+      "format": "svg",
+      "bytes": 1252,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Particles/particle_note.png",
+      "format": "png",
+      "bytes": 26100,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 58114,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Particles/particle_note.svg",
+      "format": "svg",
+      "bytes": 1283,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Particles/particle_petal.png",
+      "format": "png",
+      "bytes": 23429,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 50006,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Particles/particle_petal.svg",
+      "format": "svg",
+      "bytes": 1231,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Particles/particle_ring_soft.png",
+      "format": "png",
+      "bytes": 47452,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 56918,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Particles/particle_ring_soft.svg",
+      "format": "svg",
+      "bytes": 1159,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Particles/particle_shard_crystal.png",
+      "format": "png",
+      "bytes": 29968,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 49302,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Particles/particle_shard_crystal.svg",
+      "format": "svg",
+      "bytes": 1269,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Particles/particle_spark_4point.png",
+      "format": "png",
+      "bytes": 35370,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 62116,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Particles/particle_spark_4point.svg",
+      "format": "svg",
+      "bytes": 1400,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Particles/particle_spark_soft.png",
+      "format": "png",
+      "bytes": 38920,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 64268,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Particles/particle_spark_soft.svg",
+      "format": "svg",
+      "bytes": 859,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Particles/particle_star_5point.png",
+      "format": "png",
+      "bytes": 37297,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 55678,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Particles/particle_star_5point.svg",
+      "format": "svg",
+      "bytes": 1787,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Particles/particles.json",
+      "format": "json",
+      "bytes": 2531
+    },
+    {
+      "path": "Particles/particles_sheet.png",
+      "format": "png",
+      "bytes": 397506,
+      "width": 1024,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 692529,
+      "alpha_bbox": true
+    },
+    {
+      "path": "README.md",
+      "format": "md",
+      "bytes": 4022
+    },
+    {
+      "path": "Rewards/Icons/reward_01_prism_gem.png",
+      "format": "png",
+      "bytes": 170101,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 222708,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/Icons/reward_01_prism_gem.svg",
+      "format": "svg",
+      "bytes": 4046,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/Icons/reward_02_pulse_coin.png",
+      "format": "png",
+      "bytes": 158822,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 186099,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/Icons/reward_02_pulse_coin.svg",
+      "format": "svg",
+      "bytes": 3881,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/Icons/reward_03_starlight_shard.png",
+      "format": "png",
+      "bytes": 181231,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 226558,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/Icons/reward_03_starlight_shard.svg",
+      "format": "svg",
+      "bytes": 3855,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/Icons/reward_04_melody_key.png",
+      "format": "png",
+      "bytes": 201702,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 227115,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/Icons/reward_04_melody_key.svg",
+      "format": "svg",
+      "bytes": 3581,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/Icons/reward_05_neon_ticket.png",
+      "format": "png",
+      "bytes": 158940,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 198380,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/Icons/reward_05_neon_ticket.svg",
+      "format": "svg",
+      "bytes": 8579,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/Icons/reward_06_aurora_chest.png",
+      "format": "png",
+      "bytes": 142185,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 193882,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/Icons/reward_06_aurora_chest.svg",
+      "format": "svg",
+      "bytes": 4678,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/Icons/reward_07_combo_core.png",
+      "format": "png",
+      "bytes": 203161,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 217593,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/Icons/reward_07_combo_core.svg",
+      "format": "svg",
+      "bytes": 3509,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/Icons/reward_08_lucky_capsule.png",
+      "format": "png",
+      "bytes": 155943,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 219826,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/Icons/reward_08_lucky_capsule.svg",
+      "format": "svg",
+      "bytes": 3847,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/Icons/reward_09_heart_note.png",
+      "format": "png",
+      "bytes": 156403,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 210622,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/Icons/reward_09_heart_note.svg",
+      "format": "svg",
+      "bytes": 2998,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/Icons/reward_10_star_trophy.png",
+      "format": "png",
+      "bytes": 163744,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 211072,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/Icons/reward_10_star_trophy.svg",
+      "format": "svg",
+      "bytes": 4171,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/Icons/reward_11_royal_crown.png",
+      "format": "png",
+      "bytes": 171944,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 204820,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/Icons/reward_11_royal_crown.svg",
+      "format": "svg",
+      "bytes": 3955,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/Icons/reward_12_mystery_box.png",
+      "format": "png",
+      "bytes": 159611,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 176945,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/Icons/reward_12_mystery_box.svg",
+      "format": "svg",
+      "bytes": 5164,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/ProgressionBadges/badge_01_rookie.png",
+      "format": "png",
+      "bytes": 152321,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 165235,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/ProgressionBadges/badge_01_rookie.svg",
+      "format": "svg",
+      "bytes": 4548,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/ProgressionBadges/badge_02_rising.png",
+      "format": "png",
+      "bytes": 157093,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 165235,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/ProgressionBadges/badge_02_rising.svg",
+      "format": "svg",
+      "bytes": 4965,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/ProgressionBadges/badge_03_pro.png",
+      "format": "png",
+      "bytes": 151328,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 165235,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/ProgressionBadges/badge_03_pro.svg",
+      "format": "svg",
+      "bytes": 5382,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/ProgressionBadges/badge_04_elite.png",
+      "format": "png",
+      "bytes": 152751,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 165235,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/ProgressionBadges/badge_04_elite.svg",
+      "format": "svg",
+      "bytes": 5702,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/ProgressionBadges/badge_05_master.png",
+      "format": "png",
+      "bytes": 158854,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 165235,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/ProgressionBadges/badge_05_master.svg",
+      "format": "svg",
+      "bytes": 5979,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Rewards/ProgressionBadges/badge_06_legend.png",
+      "format": "png",
+      "bytes": 154895,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 165235,
+      "alpha_bbox": true
+    },
+    {
+      "path": "Rewards/ProgressionBadges/badge_06_legend.svg",
+      "format": "svg",
+      "bytes": 6396,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "SpriteSheets/anim_01_orb_pulse_glass.json",
+      "format": "json",
+      "bytes": 1438
+    },
+    {
+      "path": "SpriteSheets/anim_01_orb_pulse_glass.png",
+      "format": "png",
+      "bytes": 1496321,
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 879015,
+      "alpha_bbox": true
+    },
+    {
+      "path": "SpriteSheets/anim_02_orb_spin_chrome.json",
+      "format": "json",
+      "bytes": 1438
+    },
+    {
+      "path": "SpriteSheets/anim_02_orb_spin_chrome.png",
+      "format": "png",
+      "bytes": 1729494,
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 685703,
+      "alpha_bbox": true
+    },
+    {
+      "path": "SpriteSheets/anim_03_orb_wobble_jelly.json",
+      "format": "json",
+      "bytes": 1437
+    },
+    {
+      "path": "SpriteSheets/anim_03_orb_wobble_jelly.png",
+      "format": "png",
+      "bytes": 755565,
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 819140,
+      "alpha_bbox": true
+    },
+    {
+      "path": "SpriteSheets/anim_04_orb_charge_energy.json",
+      "format": "json",
+      "bytes": 1450
+    },
+    {
+      "path": "SpriteSheets/anim_04_orb_charge_energy.png",
+      "format": "png",
+      "bytes": 1826908,
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 743637,
+      "alpha_bbox": true
+    },
+    {
+      "path": "SpriteSheets/anim_05_hit_ring_expand.json",
+      "format": "json",
+      "bytes": 1435
+    },
+    {
+      "path": "SpriteSheets/anim_05_hit_ring_expand.png",
+      "format": "png",
+      "bytes": 1704585,
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 2090655,
+      "alpha_bbox": true
+    },
+    {
+      "path": "SpriteSheets/anim_06_hit_burst_perfect.json",
+      "format": "json",
+      "bytes": 1429
+    },
+    {
+      "path": "SpriteSheets/anim_06_hit_burst_perfect.png",
+      "format": "png",
+      "bytes": 2044189,
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 2091817,
+      "alpha_bbox": true
+    },
+    {
+      "path": "SpriteSheets/anim_07_combo_flame_loop.json",
+      "format": "json",
+      "bytes": 1439
+    },
+    {
+      "path": "SpriteSheets/anim_07_combo_flame_loop.png",
+      "format": "png",
+      "bytes": 893897,
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 1767137,
+      "alpha_bbox": true
+    },
+    {
+      "path": "SpriteSheets/anim_08_particle_explosion.json",
+      "format": "json",
+      "bytes": 1435
+    },
+    {
+      "path": "SpriteSheets/anim_08_particle_explosion.png",
+      "format": "png",
+      "bytes": 1813284,
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 2096937,
+      "alpha_bbox": true
+    },
+    {
+      "path": "SpriteSheets/anim_09_shockwave_ring.json",
+      "format": "json",
+      "bytes": 1422
+    },
+    {
+      "path": "SpriteSheets/anim_09_shockwave_ring.png",
+      "format": "png",
+      "bytes": 2075861,
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 2093193,
+      "alpha_bbox": true
+    },
+    {
+      "path": "SpriteSheets/anim_10_crystal_shatter.json",
+      "format": "json",
+      "bytes": 1426
+    },
+    {
+      "path": "SpriteSheets/anim_10_crystal_shatter.png",
+      "format": "png",
+      "bytes": 1563946,
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 2096630,
+      "alpha_bbox": true
+    },
+    {
+      "path": "SpriteSheets/anim_11_liquid_splash.json",
+      "format": "json",
+      "bytes": 1413
+    },
+    {
+      "path": "SpriteSheets/anim_11_liquid_splash.png",
+      "format": "png",
+      "bytes": 1839084,
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 2090461,
+      "alpha_bbox": true
+    },
+    {
+      "path": "SpriteSheets/anim_12_portal_swirl.json",
+      "format": "json",
+      "bytes": 1421
+    },
+    {
+      "path": "SpriteSheets/anim_12_portal_swirl.png",
+      "format": "png",
+      "bytes": 883014,
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 1896906,
+      "alpha_bbox": true
+    },
+    {
+      "path": "SpriteSheets/gifs/anim_01_orb_pulse_glass.gif",
+      "format": "gif",
+      "bytes": 155610
+    },
+    {
+      "path": "SpriteSheets/gifs/anim_02_orb_spin_chrome.gif",
+      "format": "gif",
+      "bytes": 146415
+    },
+    {
+      "path": "SpriteSheets/gifs/anim_03_orb_wobble_jelly.gif",
+      "format": "gif",
+      "bytes": 76094
+    },
+    {
+      "path": "SpriteSheets/gifs/anim_04_orb_charge_energy.gif",
+      "format": "gif",
+      "bytes": 192387
+    },
+    {
+      "path": "SpriteSheets/gifs/anim_05_hit_ring_expand.gif",
+      "format": "gif",
+      "bytes": 159972
+    },
+    {
+      "path": "SpriteSheets/gifs/anim_06_hit_burst_perfect.gif",
+      "format": "gif",
+      "bytes": 192376
+    },
+    {
+      "path": "SpriteSheets/gifs/anim_07_combo_flame_loop.gif",
+      "format": "gif",
+      "bytes": 103037
+    },
+    {
+      "path": "SpriteSheets/gifs/anim_08_particle_explosion.gif",
+      "format": "gif",
+      "bytes": 151811
+    },
+    {
+      "path": "SpriteSheets/gifs/anim_09_shockwave_ring.gif",
+      "format": "gif",
+      "bytes": 162649
+    },
+    {
+      "path": "SpriteSheets/gifs/anim_10_crystal_shatter.gif",
+      "format": "gif",
+      "bytes": 143460
+    },
+    {
+      "path": "SpriteSheets/gifs/anim_11_liquid_splash.gif",
+      "format": "gif",
+      "bytes": 182993
+    },
+    {
+      "path": "SpriteSheets/gifs/anim_12_portal_swirl.gif",
+      "format": "gif",
+      "bytes": 139626
+    },
+    {
+      "path": "SpriteSheets/spritesheets.json",
+      "format": "json",
+      "bytes": 21643
+    },
+    {
+      "path": "UI/Badges/badge_clear.png",
+      "format": "png",
+      "bytes": 20475,
+      "width": 320,
+      "height": 128,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12869,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Badges/badge_clear.svg",
+      "format": "svg",
+      "bytes": 4443,
+      "width": 320,
+      "height": 128
+    },
+    {
+      "path": "UI/Badges/badge_fc.png",
+      "format": "png",
+      "bytes": 22729,
+      "width": 320,
+      "height": 128,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12869,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Badges/badge_fc.svg",
+      "format": "svg",
+      "bytes": 3764,
+      "width": 320,
+      "height": 128
+    },
+    {
+      "path": "UI/Badges/badge_hot.png",
+      "format": "png",
+      "bytes": 20175,
+      "width": 320,
+      "height": 128,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12869,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Badges/badge_hot.svg",
+      "format": "svg",
+      "bytes": 3876,
+      "width": 320,
+      "height": 128
+    },
+    {
+      "path": "UI/Badges/badge_limited.png",
+      "format": "png",
+      "bytes": 19704,
+      "width": 320,
+      "height": 128,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12869,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Badges/badge_limited.svg",
+      "format": "svg",
+      "bytes": 4101,
+      "width": 320,
+      "height": 128
+    },
+    {
+      "path": "UI/Badges/badge_new.png",
+      "format": "png",
+      "bytes": 24038,
+      "width": 320,
+      "height": 128,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12869,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Badges/badge_new.svg",
+      "format": "svg",
+      "bytes": 3520,
+      "width": 320,
+      "height": 128
+    },
+    {
+      "path": "UI/Badges/badge_ss.png",
+      "format": "png",
+      "bytes": 25479,
+      "width": 320,
+      "height": 128,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12869,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Badges/badge_ss.svg",
+      "format": "svg",
+      "bytes": 4657,
+      "width": 320,
+      "height": 128
+    },
+    {
+      "path": "UI/Buttons/btn_accent_normal.png",
+      "format": "png",
+      "bytes": 35313,
+      "width": 720,
+      "height": 200,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 43753,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Buttons/btn_accent_normal.svg",
+      "format": "svg",
+      "bytes": 3250,
+      "width": 720,
+      "height": 200
+    },
+    {
+      "path": "UI/Buttons/btn_close.png",
+      "format": "png",
+      "bytes": 22309,
+      "width": 180,
+      "height": 180,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 18730,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Buttons/btn_close.svg",
+      "format": "svg",
+      "bytes": 2574,
+      "width": 180,
+      "height": 180
+    },
+    {
+      "path": "UI/Buttons/btn_dark_normal.png",
+      "format": "png",
+      "bytes": 30659,
+      "width": 720,
+      "height": 200,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 43753,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Buttons/btn_dark_normal.svg",
+      "format": "svg",
+      "bytes": 3250,
+      "width": 720,
+      "height": 200
+    },
+    {
+      "path": "UI/Buttons/btn_ghost_normal.png",
+      "format": "png",
+      "bytes": 8414,
+      "width": 720,
+      "height": 200,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 144000,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Buttons/btn_ghost_normal.svg",
+      "format": "svg",
+      "bytes": 2322,
+      "width": 720,
+      "height": 200
+    },
+    {
+      "path": "UI/Buttons/btn_icon_circle_normal.png",
+      "format": "png",
+      "bytes": 41799,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 37008,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Buttons/btn_icon_circle_normal.svg",
+      "format": "svg",
+      "bytes": 3134,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "UI/Buttons/btn_pill_small.png",
+      "format": "png",
+      "bytes": 18529,
+      "width": 420,
+      "height": 132,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 24013,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Buttons/btn_pill_small.svg",
+      "format": "svg",
+      "bytes": 3283,
+      "width": 420,
+      "height": 132
+    },
+    {
+      "path": "UI/Buttons/btn_primary_disabled.png",
+      "format": "png",
+      "bytes": 16035,
+      "width": 720,
+      "height": 200,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 43748,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Buttons/btn_primary_disabled.svg",
+      "format": "svg",
+      "bytes": 3278,
+      "width": 720,
+      "height": 200
+    },
+    {
+      "path": "UI/Buttons/btn_primary_normal.png",
+      "format": "png",
+      "bytes": 33498,
+      "width": 720,
+      "height": 200,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 43753,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Buttons/btn_primary_normal.svg",
+      "format": "svg",
+      "bytes": 3250,
+      "width": 720,
+      "height": 200
+    },
+    {
+      "path": "UI/Buttons/btn_primary_pressed.png",
+      "format": "png",
+      "bytes": 31951,
+      "width": 720,
+      "height": 200,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 43754,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Buttons/btn_primary_pressed.svg",
+      "format": "svg",
+      "bytes": 3252,
+      "width": 720,
+      "height": 200
+    },
+    {
+      "path": "UI/Buttons/btn_secondary_normal.png",
+      "format": "png",
+      "bytes": 43078,
+      "width": 720,
+      "height": 200,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 43753,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Buttons/btn_secondary_normal.svg",
+      "format": "svg",
+      "bytes": 3250,
+      "width": 720,
+      "height": 200
+    },
+    {
+      "path": "UI/Buttons/btn_secondary_pressed.png",
+      "format": "png",
+      "bytes": 35684,
+      "width": 720,
+      "height": 200,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 43754,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Buttons/btn_secondary_pressed.svg",
+      "format": "svg",
+      "bytes": 3252,
+      "width": 720,
+      "height": 200
+    },
+    {
+      "path": "UI/Cards/card_album_placeholder.png",
+      "format": "png",
+      "bytes": 105360,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 39264,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Cards/card_album_placeholder.svg",
+      "format": "svg",
+      "bytes": 3565,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "UI/Cards/card_glass_panel.png",
+      "format": "png",
+      "bytes": 52486,
+      "width": 1000,
+      "height": 620,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 65693,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Cards/card_glass_panel.svg",
+      "format": "svg",
+      "bytes": 2922,
+      "width": 1000,
+      "height": 620
+    },
+    {
+      "path": "UI/Cards/card_leaderboard_row.png",
+      "format": "png",
+      "bytes": 37564,
+      "width": 920,
+      "height": 140,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 21892,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Cards/card_leaderboard_row.svg",
+      "format": "svg",
+      "bytes": 7474,
+      "width": 920,
+      "height": 140
+    },
+    {
+      "path": "UI/Cards/card_profile.png",
+      "format": "png",
+      "bytes": 68567,
+      "width": 900,
+      "height": 340,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 40456,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Cards/card_profile.svg",
+      "format": "svg",
+      "bytes": 5780,
+      "width": 900,
+      "height": 340
+    },
+    {
+      "path": "UI/Cards/card_reward.png",
+      "format": "png",
+      "bytes": 116393,
+      "width": 640,
+      "height": 760,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 45898,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Cards/card_reward.svg",
+      "format": "svg",
+      "bytes": 7442,
+      "width": 640,
+      "height": 760
+    },
+    {
+      "path": "UI/Cards/card_song.png",
+      "format": "png",
+      "bytes": 96123,
+      "width": 800,
+      "height": 400,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 39176,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Cards/card_song.svg",
+      "format": "svg",
+      "bytes": 5651,
+      "width": 800,
+      "height": 400
+    },
+    {
+      "path": "UI/Combo/combo_badge_x2.png",
+      "format": "png",
+      "bytes": 36019,
+      "width": 360,
+      "height": 180,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 25877,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Combo/combo_badge_x2.svg",
+      "format": "svg",
+      "bytes": 3947,
+      "width": 360,
+      "height": 180
+    },
+    {
+      "path": "UI/Combo/combo_badge_x3.png",
+      "format": "png",
+      "bytes": 30826,
+      "width": 360,
+      "height": 180,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 25877,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Combo/combo_badge_x3.svg",
+      "format": "svg",
+      "bytes": 4224,
+      "width": 360,
+      "height": 180
+    },
+    {
+      "path": "UI/Combo/combo_badge_x4.png",
+      "format": "png",
+      "bytes": 31143,
+      "width": 360,
+      "height": 180,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 25877,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Combo/combo_badge_x4.svg",
+      "format": "svg",
+      "bytes": 3536,
+      "width": 360,
+      "height": 180
+    },
+    {
+      "path": "UI/Combo/combo_badge_x5.png",
+      "format": "png",
+      "bytes": 29503,
+      "width": 360,
+      "height": 180,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 25877,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Combo/combo_badge_x5.svg",
+      "format": "svg",
+      "bytes": 4065,
+      "width": 360,
+      "height": 180
+    },
+    {
+      "path": "UI/Combo/combo_flame.png",
+      "format": "png",
+      "bytes": 28133,
+      "width": 200,
+      "height": 256,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 36821,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Combo/combo_flame.svg",
+      "format": "svg",
+      "bytes": 1572,
+      "width": 200,
+      "height": 256
+    },
+    {
+      "path": "UI/Combo/combo_plate.png",
+      "format": "png",
+      "bytes": 47755,
+      "width": 560,
+      "height": 260,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 24130,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Combo/combo_plate.svg",
+      "format": "svg",
+      "bytes": 7762,
+      "width": 560,
+      "height": 260
+    },
+    {
+      "path": "UI/Difficulty/difficulty_easy.png",
+      "format": "png",
+      "bytes": 25151,
+      "width": 420,
+      "height": 120,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12710,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Difficulty/difficulty_easy.svg",
+      "format": "svg",
+      "bytes": 5601,
+      "width": 420,
+      "height": 120
+    },
+    {
+      "path": "UI/Difficulty/difficulty_expert.png",
+      "format": "png",
+      "bytes": 22130,
+      "width": 420,
+      "height": 120,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12710,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Difficulty/difficulty_expert.svg",
+      "format": "svg",
+      "bytes": 5756,
+      "width": 420,
+      "height": 120
+    },
+    {
+      "path": "UI/Difficulty/difficulty_hard.png",
+      "format": "png",
+      "bytes": 22247,
+      "width": 420,
+      "height": 120,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12710,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Difficulty/difficulty_hard.svg",
+      "format": "svg",
+      "bytes": 5446,
+      "width": 420,
+      "height": 120
+    },
+    {
+      "path": "UI/Difficulty/difficulty_master.png",
+      "format": "png",
+      "bytes": 25204,
+      "width": 420,
+      "height": 120,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12710,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Difficulty/difficulty_master.svg",
+      "format": "svg",
+      "bytes": 6128,
+      "width": 420,
+      "height": 120
+    },
+    {
+      "path": "UI/Difficulty/difficulty_normal.png",
+      "format": "png",
+      "bytes": 22690,
+      "width": 420,
+      "height": 120,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12710,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Difficulty/difficulty_normal.svg",
+      "format": "svg",
+      "bytes": 6096,
+      "width": 420,
+      "height": 120
+    },
+    {
+      "path": "UI/Difficulty/difficulty_star_empty.png",
+      "format": "png",
+      "bytes": 3529,
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 7572,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Difficulty/difficulty_star_empty.svg",
+      "format": "svg",
+      "bytes": 979,
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "UI/Difficulty/difficulty_star_full.png",
+      "format": "png",
+      "bytes": 9054,
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 7567,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Difficulty/difficulty_star_full.svg",
+      "format": "svg",
+      "bytes": 1470,
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "UI/Navigation/bottom_dock.png",
+      "format": "png",
+      "bytes": 50706,
+      "width": 900,
+      "height": 160,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 29041,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Navigation/bottom_dock.svg",
+      "format": "svg",
+      "bytes": 3756,
+      "width": 900,
+      "height": 160
+    },
+    {
+      "path": "UI/Navigation/tab_active.png",
+      "format": "png",
+      "bytes": 14428,
+      "width": 260,
+      "height": 110,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 8899,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Navigation/tab_active.svg",
+      "format": "svg",
+      "bytes": 2456,
+      "width": 260,
+      "height": 110
+    },
+    {
+      "path": "UI/Navigation/tab_inactive.png",
+      "format": "png",
+      "bytes": 3381,
+      "width": 260,
+      "height": 110,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 28600,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Navigation/tab_inactive.svg",
+      "format": "svg",
+      "bytes": 2032,
+      "width": 260,
+      "height": 110
+    },
+    {
+      "path": "UI/Navigation/top_bar.png",
+      "format": "png",
+      "bytes": 12221,
+      "width": 1920,
+      "height": 140,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 268568,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Navigation/top_bar.svg",
+      "format": "svg",
+      "bytes": 1536,
+      "width": 1920,
+      "height": 140
+    },
+    {
+      "path": "UI/Profile/avatar_frame_01.png",
+      "format": "png",
+      "bytes": 74836,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 232715,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Profile/avatar_frame_01.svg",
+      "format": "svg",
+      "bytes": 3685,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "UI/Profile/avatar_frame_02.png",
+      "format": "png",
+      "bytes": 94446,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 228054,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Profile/avatar_frame_02.svg",
+      "format": "svg",
+      "bytes": 4175,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "UI/Profile/avatar_frame_03.png",
+      "format": "png",
+      "bytes": 191897,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 233107,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Profile/avatar_frame_03.svg",
+      "format": "svg",
+      "bytes": 3007,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "UI/Profile/avatar_placeholder_01.png",
+      "format": "png",
+      "bytes": 84256,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 99539,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Profile/avatar_placeholder_01.svg",
+      "format": "svg",
+      "bytes": 4238,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "UI/Profile/avatar_placeholder_02.png",
+      "format": "png",
+      "bytes": 78711,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 99539,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Profile/avatar_placeholder_02.svg",
+      "format": "svg",
+      "bytes": 4370,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "UI/Profile/avatar_placeholder_03.png",
+      "format": "png",
+      "bytes": 85293,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 99539,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Profile/avatar_placeholder_03.svg",
+      "format": "svg",
+      "bytes": 3942,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "UI/Profile/level_ring.png",
+      "format": "png",
+      "bytes": 91670,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 234131,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Profile/level_ring.svg",
+      "format": "svg",
+      "bytes": 3188,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "UI/Profile/nameplate.png",
+      "format": "png",
+      "bytes": 33606,
+      "width": 760,
+      "height": 140,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 20887,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Profile/nameplate.svg",
+      "format": "svg",
+      "bytes": 5700,
+      "width": 760,
+      "height": 140
+    },
+    {
+      "path": "UI/Progress/progress_fill_cyan.png",
+      "format": "png",
+      "bytes": 12859,
+      "width": 900,
+      "height": 64,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 15740,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Progress/progress_fill_cyan.svg",
+      "format": "svg",
+      "bytes": 1285,
+      "width": 900,
+      "height": 64
+    },
+    {
+      "path": "UI/Progress/progress_fill_rainbow.png",
+      "format": "png",
+      "bytes": 14348,
+      "width": 900,
+      "height": 64,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 15740,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Progress/progress_fill_rainbow.svg",
+      "format": "svg",
+      "bytes": 1327,
+      "width": 900,
+      "height": 64
+    },
+    {
+      "path": "UI/Progress/progress_fill_sunset.png",
+      "format": "png",
+      "bytes": 11358,
+      "width": 900,
+      "height": 64,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 15740,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Progress/progress_fill_sunset.svg",
+      "format": "svg",
+      "bytes": 1285,
+      "width": 900,
+      "height": 64
+    },
+    {
+      "path": "UI/Progress/progress_fill_violet.png",
+      "format": "png",
+      "bytes": 11269,
+      "width": 900,
+      "height": 64,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 15740,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Progress/progress_fill_violet.svg",
+      "format": "svg",
+      "bytes": 1285,
+      "width": 900,
+      "height": 64
+    },
+    {
+      "path": "UI/Progress/progress_ring_512.png",
+      "format": "png",
+      "bytes": 149472,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 230020,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Progress/progress_ring_512.svg",
+      "format": "svg",
+      "bytes": 4919,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "UI/Progress/progress_segmented.png",
+      "format": "png",
+      "bytes": 19998,
+      "width": 900,
+      "height": 96,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 45752,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Progress/progress_segmented.svg",
+      "format": "svg",
+      "bytes": 4066,
+      "width": 900,
+      "height": 96
+    },
+    {
+      "path": "UI/Progress/progress_track.png",
+      "format": "png",
+      "bytes": 8225,
+      "width": 900,
+      "height": 96,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 34220,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Progress/progress_track.svg",
+      "format": "svg",
+      "bytes": 2312,
+      "width": 900,
+      "height": 96
+    },
+    {
+      "path": "UI/Score/Digits/digit_0.png",
+      "format": "png",
+      "bytes": 10361,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12080,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_0.svg",
+      "format": "svg",
+      "bytes": 1171,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/Digits/digit_1.png",
+      "format": "png",
+      "bytes": 4294,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 14443,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_1.svg",
+      "format": "svg",
+      "bytes": 745,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/Digits/digit_2.png",
+      "format": "png",
+      "bytes": 8800,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12486,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_2.svg",
+      "format": "svg",
+      "bytes": 1173,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/Digits/digit_3.png",
+      "format": "png",
+      "bytes": 10863,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12496,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_3.svg",
+      "format": "svg",
+      "bytes": 1450,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/Digits/digit_4.png",
+      "format": "png",
+      "bytes": 7059,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12643,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_4.svg",
+      "format": "svg",
+      "bytes": 768,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/Digits/digit_5.png",
+      "format": "png",
+      "bytes": 9921,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12427,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_5.svg",
+      "format": "svg",
+      "bytes": 1298,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/Digits/digit_6.png",
+      "format": "png",
+      "bytes": 11206,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12084,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_6.svg",
+      "format": "svg",
+      "bytes": 1512,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/Digits/digit_7.png",
+      "format": "png",
+      "bytes": 6755,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 13600,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_7.svg",
+      "format": "svg",
+      "bytes": 743,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/Digits/digit_8.png",
+      "format": "png",
+      "bytes": 10717,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 11481,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_8.svg",
+      "format": "svg",
+      "bytes": 1531,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/Digits/digit_9.png",
+      "format": "png",
+      "bytes": 11083,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12078,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_9.svg",
+      "format": "svg",
+      "bytes": 1509,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/Digits/digit_comma.png",
+      "format": "png",
+      "bytes": 4099,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 16229,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_comma.svg",
+      "format": "svg",
+      "bytes": 968,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/Digits/digit_percent.png",
+      "format": "png",
+      "bytes": 12742,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 12533,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_percent.svg",
+      "format": "svg",
+      "bytes": 1732,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/Digits/digit_plus.png",
+      "format": "png",
+      "bytes": 5727,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 15160,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_plus.svg",
+      "format": "svg",
+      "bytes": 734,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/Digits/digit_x.png",
+      "format": "png",
+      "bytes": 8966,
+      "width": 112,
+      "height": 152,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 13889,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/Digits/digit_x.svg",
+      "format": "svg",
+      "bytes": 830,
+      "width": 112,
+      "height": 152
+    },
+    {
+      "path": "UI/Score/judgment_good.png",
+      "format": "png",
+      "bytes": 64510,
+      "width": 700,
+      "height": 240,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 151019,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/judgment_good.svg",
+      "format": "svg",
+      "bytes": 9141,
+      "width": 700,
+      "height": 240
+    },
+    {
+      "path": "UI/Score/judgment_great.png",
+      "format": "png",
+      "bytes": 77336,
+      "width": 700,
+      "height": 240,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 148958,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/judgment_great.svg",
+      "format": "svg",
+      "bytes": 6558,
+      "width": 700,
+      "height": 240
+    },
+    {
+      "path": "UI/Score/judgment_miss.png",
+      "format": "png",
+      "bytes": 55719,
+      "width": 700,
+      "height": 240,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 152438,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/judgment_miss.svg",
+      "format": "svg",
+      "bytes": 6897,
+      "width": 700,
+      "height": 240
+    },
+    {
+      "path": "UI/Score/judgment_perfect.png",
+      "format": "png",
+      "bytes": 75449,
+      "width": 700,
+      "height": 240,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 147564,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/judgment_perfect.svg",
+      "format": "svg",
+      "bytes": 7681,
+      "width": 700,
+      "height": 240
+    },
+    {
+      "path": "UI/Score/score_pill.png",
+      "format": "png",
+      "bytes": 34485,
+      "width": 480,
+      "height": 140,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 15287,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/score_pill.svg",
+      "format": "svg",
+      "bytes": 11199,
+      "width": 480,
+      "height": 140
+    },
+    {
+      "path": "UI/Score/score_plate.png",
+      "format": "png",
+      "bytes": 48066,
+      "width": 720,
+      "height": 220,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 27336,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/score_plate.svg",
+      "format": "svg",
+      "bytes": 11834,
+      "width": 720,
+      "height": 220
+    },
+    {
+      "path": "UI/Score/score_popup_plus.png",
+      "format": "png",
+      "bytes": 33946,
+      "width": 520,
+      "height": 160,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 75422,
+      "alpha_bbox": true
+    },
+    {
+      "path": "UI/Score/score_popup_plus.svg",
+      "format": "svg",
+      "bytes": 8153,
+      "width": 520,
+      "height": 160
+    },
+    {
+      "path": "VFX/Activation/vfx_activate_01_flash_burst.png",
+      "format": "png",
+      "bytes": 249087,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 582093,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Activation/vfx_activate_01_flash_burst.svg",
+      "format": "svg",
+      "bytes": 7852,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Activation/vfx_activate_02_ring_pop.png",
+      "format": "png",
+      "bytes": 373679,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 589617,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Activation/vfx_activate_02_ring_pop.svg",
+      "format": "svg",
+      "bytes": 6007,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Activation/vfx_activate_03_energy_surge.png",
+      "format": "png",
+      "bytes": 186114,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 582614,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Activation/vfx_activate_03_energy_surge.svg",
+      "format": "svg",
+      "bytes": 4102,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Activation/vfx_activate_04_star_bloom.png",
+      "format": "png",
+      "bytes": 143627,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 551910,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Activation/vfx_activate_04_star_bloom.svg",
+      "format": "svg",
+      "bytes": 5513,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Activation/vfx_activate_05_liquid_ripple.png",
+      "format": "png",
+      "bytes": 400412,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 589031,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Activation/vfx_activate_05_liquid_ripple.svg",
+      "format": "svg",
+      "bytes": 23643,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/EnergyOutlines/vfx_outline_01_plasma_ring.png",
+      "format": "png",
+      "bytes": 210374,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 559451,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/EnergyOutlines/vfx_outline_01_plasma_ring.svg",
+      "format": "svg",
+      "bytes": 14403,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/EnergyOutlines/vfx_outline_02_hex_shield.png",
+      "format": "png",
+      "bytes": 108288,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 559152,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/EnergyOutlines/vfx_outline_02_hex_shield.svg",
+      "format": "svg",
+      "bytes": 2188,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/EnergyOutlines/vfx_outline_03_star_aura.png",
+      "format": "png",
+      "bytes": 240548,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 546892,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/EnergyOutlines/vfx_outline_03_star_aura.svg",
+      "format": "svg",
+      "bytes": 5088,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/EnergyOutlines/vfx_outline_04_flame_contour.png",
+      "format": "png",
+      "bytes": 148298,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 559906,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/EnergyOutlines/vfx_outline_04_flame_contour.svg",
+      "format": "svg",
+      "bytes": 4283,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/EnergyOutlines/vfx_outline_05_holo_contour.png",
+      "format": "png",
+      "bytes": 133809,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 562680,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/EnergyOutlines/vfx_outline_05_holo_contour.svg",
+      "format": "svg",
+      "bytes": 1887,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Halos/vfx_halo_01_soft_aura.png",
+      "format": "png",
+      "bytes": 143814,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 589824,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Halos/vfx_halo_01_soft_aura.svg",
+      "format": "svg",
+      "bytes": 1106,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Halos/vfx_halo_02_cyan_bloom.png",
+      "format": "png",
+      "bytes": 188157,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 589824,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Halos/vfx_halo_02_cyan_bloom.svg",
+      "format": "svg",
+      "bytes": 2732,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Halos/vfx_halo_03_solar_corona.png",
+      "format": "png",
+      "bytes": 225449,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 589824,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Halos/vfx_halo_03_solar_corona.svg",
+      "format": "svg",
+      "bytes": 5082,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Halos/vfx_halo_04_rose_glow.png",
+      "format": "png",
+      "bytes": 134722,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 589293,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Halos/vfx_halo_04_rose_glow.svg",
+      "format": "svg",
+      "bytes": 5223,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Halos/vfx_halo_05_holo_sheen.png",
+      "format": "png",
+      "bytes": 157955,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 589824,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Halos/vfx_halo_05_holo_sheen.svg",
+      "format": "svg",
+      "bytes": 5052,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Impact/vfx_impact_01_shockwave.png",
+      "format": "png",
+      "bytes": 310009,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 552304,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Impact/vfx_impact_01_shockwave.svg",
+      "format": "svg",
+      "bytes": 12538,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Impact/vfx_impact_02_spark_burst.png",
+      "format": "png",
+      "bytes": 208092,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 587712,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Impact/vfx_impact_02_spark_burst.svg",
+      "format": "svg",
+      "bytes": 12913,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Impact/vfx_impact_03_crystal_crack.png",
+      "format": "png",
+      "bytes": 156789,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 589742,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Impact/vfx_impact_03_crystal_crack.svg",
+      "format": "svg",
+      "bytes": 4132,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Impact/vfx_impact_04_liquid_splash.png",
+      "format": "png",
+      "bytes": 163676,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 574640,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Impact/vfx_impact_04_liquid_splash.svg",
+      "format": "svg",
+      "bytes": 15705,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Impact/vfx_impact_05_combo_pop.png",
+      "format": "png",
+      "bytes": 189598,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 589201,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Impact/vfx_impact_05_combo_pop.svg",
+      "format": "svg",
+      "bytes": 10261,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Rings/vfx_ring_01_cyan_burst.png",
+      "format": "png",
+      "bytes": 237269,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 550216,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Rings/vfx_ring_01_cyan_burst.svg",
+      "format": "svg",
+      "bytes": 8447,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Rings/vfx_ring_02_violet_pulse.png",
+      "format": "png",
+      "bytes": 219032,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 555061,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Rings/vfx_ring_02_violet_pulse.svg",
+      "format": "svg",
+      "bytes": 6161,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Rings/vfx_ring_03_solar_flare.png",
+      "format": "png",
+      "bytes": 190316,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 548060,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Rings/vfx_ring_03_solar_flare.svg",
+      "format": "svg",
+      "bytes": 6901,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Rings/vfx_ring_04_rose_bloom.png",
+      "format": "png",
+      "bytes": 176017,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 554425,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Rings/vfx_ring_04_rose_bloom.svg",
+      "format": "svg",
+      "bytes": 7096,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Rings/vfx_ring_05_prism_wave.png",
+      "format": "png",
+      "bytes": 156470,
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 550427,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Rings/vfx_ring_05_prism_wave.svg",
+      "format": "svg",
+      "bytes": 5288,
+      "width": 768,
+      "height": 768
+    },
+    {
+      "path": "VFX/Static/vfx_static_01_particle_explosion.png",
+      "format": "png",
+      "bytes": 244526,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 1047582,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Static/vfx_static_01_particle_explosion.svg",
+      "format": "svg",
+      "bytes": 21794,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "VFX/Static/vfx_static_02_circular_wave.png",
+      "format": "png",
+      "bytes": 540042,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 1048440,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Static/vfx_static_02_circular_wave.svg",
+      "format": "svg",
+      "bytes": 7138,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "VFX/Static/vfx_static_03_shockwave.png",
+      "format": "png",
+      "bytes": 450063,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 976466,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Static/vfx_static_03_shockwave.svg",
+      "format": "svg",
+      "bytes": 14789,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "VFX/Static/vfx_static_04_light_trail.png",
+      "format": "png",
+      "bytes": 253075,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 1022089,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Static/vfx_static_04_light_trail.svg",
+      "format": "svg",
+      "bytes": 7286,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "VFX/Static/vfx_static_05_flare.png",
+      "format": "png",
+      "bytes": 208188,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 1016208,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Static/vfx_static_05_flare.svg",
+      "format": "svg",
+      "bytes": 5861,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "VFX/Static/vfx_static_06_crystal_fragmentation.png",
+      "format": "png",
+      "bytes": 256825,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 1048472,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Static/vfx_static_06_crystal_fragmentation.svg",
+      "format": "svg",
+      "bytes": 8225,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "VFX/Static/vfx_static_07_liquid_splash.png",
+      "format": "png",
+      "bytes": 347045,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 990741,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Static/vfx_static_07_liquid_splash.svg",
+      "format": "svg",
+      "bytes": 32061,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "VFX/Static/vfx_static_08_energy_pulse.png",
+      "format": "png",
+      "bytes": 563953,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 1031292,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Static/vfx_static_08_energy_pulse.svg",
+      "format": "svg",
+      "bytes": 10774,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "VFX/Static/vfx_static_09_combo_burst.png",
+      "format": "png",
+      "bytes": 287328,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 1045769,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Static/vfx_static_09_combo_burst.svg",
+      "format": "svg",
+      "bytes": 15921,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "VFX/Static/vfx_static_10_perfect_hit.png",
+      "format": "png",
+      "bytes": 349198,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 1007527,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Static/vfx_static_10_perfect_hit.svg",
+      "format": "svg",
+      "bytes": 12163,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "VFX/Static/vfx_static_11_light_transition.png",
+      "format": "png",
+      "bytes": 269755,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 1017090,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Static/vfx_static_11_light_transition.svg",
+      "format": "svg",
+      "bytes": 9001,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "VFX/Static/vfx_static_12_distortion.png",
+      "format": "png",
+      "bytes": 650571,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "transparent_pixels": 1048252,
+      "alpha_bbox": true
+    },
+    {
+      "path": "VFX/Static/vfx_static_12_distortion.svg",
+      "format": "svg",
+      "bytes": 32321,
+      "width": 1024,
+      "height": 1024
+    }
+  ]
+}

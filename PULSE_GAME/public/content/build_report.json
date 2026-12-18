@@ -1,0 +1,410 @@
+{
+  "songs": {
+    "aurora_drift": {
+      "peak": 0.8235,
+      "rms": -13.61,
+      "sections": {
+        "intro": -18.0,
+        "A": -14.3,
+        "B": -14.0,
+        "build": -13.7,
+        "drop1": -11.9,
+        "break": -16.7,
+        "drop2": -11.7,
+        "outro": -21.2
+      },
+      "file": "music/aurora_drift.mp3",
+      "bytes": 1972245,
+      "duration": 98.571,
+      "est_mp3_duration": 98.612,
+      "samples": 4347000
+    },
+    "neon_orbit": {
+      "peak": 0.8236,
+      "rms": -13.01,
+      "sections": {
+        "intro": -17.6,
+        "A": -13.5,
+        "B": -13.1,
+        "build": -13.3,
+        "drop1": -11.4,
+        "break": -16.7,
+        "drop2": -11.2,
+        "outro": -21.0
+      },
+      "file": "music/neon_orbit.mp3",
+      "bytes": 1781551,
+      "duration": 89.032,
+      "est_mp3_duration": 89.078,
+      "samples": 3926323
+    },
+    "crystal_echo": {
+      "peak": 0.8228,
+      "rms": -14.21,
+      "sections": {
+        "intro": -18.2,
+        "A": -15.2,
+        "B": -14.8,
+        "build": -13.0,
+        "drop1": -12.7,
+        "break": -16.9,
+        "drop2": -12.5,
+        "outro": -22.4
+      },
+      "file": "music/crystal_echo.mp3",
+      "bytes": 2208914,
+      "duration": 110.4,
+      "est_mp3_duration": 110.446,
+      "samples": 4868640
+    },
+    "tidal_pulse": {
+      "peak": 0.8234,
+      "rms": -13.41,
+      "sections": {
+        "intro": -18.0,
+        "A": -13.8,
+        "B": -13.5,
+        "build": -13.4,
+        "drop1": -11.9,
+        "break": -16.6,
+        "drop2": -11.7,
+        "outro": -21.2
+      },
+      "file": "music/tidal_pulse.mp3",
+      "bytes": 1725649,
+      "duration": 86.25,
+      "est_mp3_duration": 86.282,
+      "samples": 3803625
+    },
+    "sugar_rush": {
+      "peak": 0.8236,
+      "rms": -13.21,
+      "sections": {
+        "intro": -18.0,
+        "A": -13.8,
+        "B": -13.5,
+        "build": -13.2,
+        "drop1": -11.5,
+        "break": -16.7,
+        "drop2": -11.3,
+        "outro": -21.2
+      },
+      "file": "music/sugar_rush.mp3",
+      "bytes": 1577796,
+      "duration": 78.857,
+      "est_mp3_duration": 78.89,
+      "samples": 3477600
+    },
+    "cyber_bloom": {
+      "peak": 0.8248,
+      "rms": -12.81,
+      "sections": {
+        "intro": -17.3,
+        "A": -13.3,
+        "B": -12.9,
+        "build": -13.1,
+        "drop1": -11.2,
+        "break": -16.5,
+        "drop2": -11.0,
+        "outro": -20.4
+      },
+      "file": "music/cyber_bloom.mp3",
+      "bytes": 1673404,
+      "duration": 83.636,
+      "est_mp3_duration": 83.67,
+      "samples": 3688364
+    },
+    "tutorial": {
+      "peak": 0.8217819333076477,
+      "rms": -15.002733175341763,
+      "file": "music/tutorial.mp3",
+      "bytes": 480653,
+      "duration": 24.0,
+      "est_mp3_duration": 24.033,
+      "samples": 1058400
+    }
+  },
+  "charts": {
+    "aurora_drift_easy": {
+      "noteCount": 107,
+      "counts": {
+        "tap": 87,
+        "hold": 8,
+        "slide": 3,
+        "double": 3,
+        "special": 3
+      },
+      "level": 2
+    },
+    "aurora_drift_normal": {
+      "noteCount": 232,
+      "counts": {
+        "tap": 185,
+        "hold": 14,
+        "slide": 12,
+        "double": 8,
+        "special": 5
+      },
+      "level": 6
+    },
+    "aurora_drift_hard": {
+      "noteCount": 349,
+      "counts": {
+        "tap": 262,
+        "hold": 20,
+        "slide": 24,
+        "double": 18,
+        "special": 7
+      },
+      "level": 8
+    },
+    "aurora_drift_expert": {
+      "noteCount": 490,
+      "counts": {
+        "tap": 361,
+        "hold": 24,
+        "slide": 36,
+        "double": 30,
+        "special": 9
+      },
+      "level": 11
+    },
+    "neon_orbit_easy": {
+      "noteCount": 105,
+      "counts": {
+        "tap": 85,
+        "hold": 8,
+        "slide": 3,
+        "double": 3,
+        "special": 3
+      },
+      "level": 3
+    },
+    "neon_orbit_normal": {
+      "noteCount": 232,
+      "counts": {
+        "tap": 185,
+        "hold": 14,
+        "slide": 12,
+        "double": 8,
+        "special": 5
+      },
+      "level": 5
+    },
+    "neon_orbit_hard": {
+      "noteCount": 351,
+      "counts": {
+        "tap": 264,
+        "hold": 20,
+        "slide": 24,
+        "double": 18,
+        "special": 7
+      },
+      "level": 9
+    },
+    "neon_orbit_expert": {
+      "noteCount": 492,
+      "counts": {
+        "tap": 365,
+        "hold": 24,
+        "slide": 36,
+        "double": 29,
+        "special": 9
+      },
+      "level": 10
+    },
+    "crystal_echo_easy": {
+      "noteCount": 107,
+      "counts": {
+        "tap": 87,
+        "hold": 8,
+        "slide": 3,
+        "double": 3,
+        "special": 3
+      },
+      "level": 2
+    },
+    "crystal_echo_normal": {
+      "noteCount": 231,
+      "counts": {
+        "tap": 184,
+        "hold": 14,
+        "slide": 12,
+        "double": 8,
+        "special": 5
+      },
+      "level": 6
+    },
+    "crystal_echo_hard": {
+      "noteCount": 356,
+      "counts": {
+        "tap": 269,
+        "hold": 20,
+        "slide": 24,
+        "double": 18,
+        "special": 7
+      },
+      "level": 8
+    },
+    "crystal_echo_expert": {
+      "noteCount": 502,
+      "counts": {
+        "tap": 373,
+        "hold": 24,
+        "slide": 36,
+        "double": 30,
+        "special": 9
+      },
+      "level": 11
+    },
+    "tidal_pulse_easy": {
+      "noteCount": 105,
+      "counts": {
+        "tap": 85,
+        "hold": 8,
+        "slide": 3,
+        "double": 3,
+        "special": 3
+      },
+      "level": 3
+    },
+    "tidal_pulse_normal": {
+      "noteCount": 230,
+      "counts": {
+        "tap": 185,
+        "hold": 14,
+        "slide": 12,
+        "double": 7,
+        "special": 5
+      },
+      "level": 5
+    },
+    "tidal_pulse_hard": {
+      "noteCount": 349,
+      "counts": {
+        "tap": 262,
+        "hold": 20,
+        "slide": 24,
+        "double": 18,
+        "special": 7
+      },
+      "level": 9
+    },
+    "tidal_pulse_expert": {
+      "noteCount": 487,
+      "counts": {
+        "tap": 358,
+        "hold": 24,
+        "slide": 36,
+        "double": 30,
+        "special": 9
+      },
+      "level": 10
+    },
+    "sugar_rush_easy": {
+      "noteCount": 107,
+      "counts": {
+        "tap": 87,
+        "hold": 8,
+        "slide": 3,
+        "double": 3,
+        "special": 3
+      },
+      "level": 2
+    },
+    "sugar_rush_normal": {
+      "noteCount": 228,
+      "counts": {
+        "tap": 183,
+        "hold": 14,
+        "slide": 12,
+        "double": 7,
+        "special": 5
+      },
+      "level": 6
+    },
+    "sugar_rush_hard": {
+      "noteCount": 351,
+      "counts": {
+        "tap": 264,
+        "hold": 20,
+        "slide": 24,
+        "double": 18,
+        "special": 7
+      },
+      "level": 8
+    },
+    "sugar_rush_expert": {
+      "noteCount": 485,
+      "counts": {
+        "tap": 356,
+        "hold": 24,
+        "slide": 36,
+        "double": 30,
+        "special": 9
+      },
+      "level": 11
+    },
+    "cyber_bloom_easy": {
+      "noteCount": 105,
+      "counts": {
+        "tap": 85,
+        "hold": 8,
+        "slide": 3,
+        "double": 3,
+        "special": 3
+      },
+      "level": 3
+    },
+    "cyber_bloom_normal": {
+      "noteCount": 234,
+      "counts": {
+        "tap": 187,
+        "hold": 14,
+        "slide": 12,
+        "double": 8,
+        "special": 5
+      },
+      "level": 5
+    },
+    "cyber_bloom_hard": {
+      "noteCount": 349,
+      "counts": {
+        "tap": 262,
+        "hold": 20,
+        "slide": 24,
+        "double": 18,
+        "special": 7
+      },
+      "level": 9
+    },
+    "cyber_bloom_expert": {
+      "noteCount": 488,
+      "counts": {
+        "tap": 359,
+        "hold": 24,
+        "slide": 36,
+        "double": 30,
+        "special": 9
+      },
+      "level": 10
+    },
+    "tutorial": {
+      "noteCount": 9,
+      "counts": {
+        "tap": 4,
+        "hold": 1,
+        "slide": 1,
+        "double": 1,
+        "special": 1
+      }
+    }
+  },
+  "catalog": {
+    "songs": 6,
+    "charts": 25,
+    "updatedOrder": [
+      "tutorial"
+    ]
+  }
+}

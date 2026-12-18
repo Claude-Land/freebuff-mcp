@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "songId": "tutorial",
+  "difficulty": "tutorial",
+  "level": 1,
+  "bpm": 90,
+  "duration": 24.0,
+  "offset": 0.0,
+  "approachTime": 2.8,
+  "noteCount": 9,
+  "counts": {
+    "tap": 4,
+    "hold": 1,
+    "slide": 1,
+    "double": 1,
+    "special": 1
+  },
+  "sections": [
+    {
+      "id": "tutorial",
+      "name": {
+        "fr": "Apprentissage",
+        "en": "Learning"
+      },
+      "startBar": 0,
+      "endBar": 9,
+      "start": 0.0,
+      "end": 24.0
+    }
+  ],
+  "tutorialSteps": [
+    {
+      "at": 1.333,
+      "noteType": "tap",
+      "fr": "Touche l'anneau quand l'orbe l'atteint",
+      "en": "Tap the ring when the orb reaches it"
+    },
+    {
+      "at": 4.667,
+      "noteType": "hold",
+      "fr": "Maintiens le doigt jusqu'à la fin de la traînée",
+      "en": "Hold your finger until the ribbon ends"
+    },
+    {
+      "at": 7.333,
+      "noteType": "slide",
+      "fr": "Glisse ton doigt le long de la piste vers l'anneau voisin",
+      "en": "Slide your finger along the track to the next ring"
+    },
+    {
+      "at": 9.667,
+      "noteType": "double",
+      "fr": "Deux orbes en même temps : utilise deux doigts",
+      "en": "Two orbs at once: use two fingers"
+    },
+    {
+      "at": 11.867,
+      "noteType": "special",
+      "fr": "Les orbes spéciales déclenchent une onde de choc et un bonus",
+      "en": "Special orbs trigger a shockwave and a bonus"
+    },
+    {
+      "at": 14.0,
+      "noteType": "tap",
+      "fr": "Termine en rythme : tu es prêt !",
+      "en": "Finish on beat: you are ready!"
+    }
+  ],
+  "notes": [
+    {
+      "id": "n0001",
+      "type": "tap",
+      "time": 2.0,
+      "pad": 1
+    },
+    {
+      "id": "n0002",
+      "type": "tap",
+      "time": 3.333,
+      "pad": 2
+    },
+    {
+      "id": "n0003",
+      "type": "hold",
+      "time": 5.333,
+      "end": 6.667,
+      "pad": 1
+    },
+    {
+      "id": "n0004",
+      "type": "slide",
+      "time": 8.0,
+      "end": 8.6,
+      "pad": 2,
+      "to": 3
+    },
+    {
+      "id": "n0005",
+      "type": "double",
+      "time": 10.667,
+      "pads": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "n0006",
+      "type": "special",
+      "time": 12.667,
+      "pad": 1
+    },
+    {
+      "id": "n0007",
+      "type": "tap",
+      "time": 14.667,
+      "pad": 2
+    },
+    {
+      "id": "n0008",
+      "type": "tap",
+      "time": 16.0,
+      "pad": 3
+    }
+  ]
+}

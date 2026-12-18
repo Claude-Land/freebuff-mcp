@@ -1,0 +1,13 @@
+sheet anim_01_orb_pulse_glass
+sheet anim_02_orb_spin_chrome
+sheet anim_03_orb_wobble_jelly
+sheet anim_04_orb_charge_energy
+sheet anim_05_hit_ring_expand
+sheet anim_06_hit_burst_perfect
+sheet anim_07_combo_flame_loop
+sheet anim_08_particle_explosion
+sheet anim_09_shockwave_ring
+sheet anim_10_crystal_shatter
+sheet anim_11_liquid_splash
+sheet anim_12_portal_swirl
+spritesheets done

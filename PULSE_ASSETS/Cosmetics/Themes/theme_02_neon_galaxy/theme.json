@@ -1,0 +1,92 @@
+{
+  "id": "theme_02_neon_galaxy",
+  "name": "Neon Galaxy",
+  "tagline": "Neon Galaxy • poussière d'étoiles & cosmic glow",
+  "description": "Thème spatial profond : nébuleuses, planètes, poussière d'étoiles et accents rose/corail.",
+  "palette": [
+    "#6D4DFF",
+    "#3F8CFF",
+    "#FF4FA8",
+    "#FFD24A",
+    "#FFF6FF",
+    "#070614"
+  ],
+  "assets": {
+    "background": {
+      "file": "background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "source": "bg_02_neon_galaxy.png"
+    },
+    "skin": {
+      "file": "skin.png",
+      "size": [
+        512,
+        512
+      ],
+      "source": "skin_16_jelly_galaxy.png"
+    },
+    "trail": {
+      "file": "trail.png",
+      "size": [
+        1024,
+        512
+      ],
+      "source": "trail_04_galaxy_dust.png"
+    },
+    "hit_ring": {
+      "file": "hit_ring.png",
+      "size": [
+        512,
+        512
+      ],
+      "source": "hit_ring_10_cosmic_ring.png"
+    },
+    "particles": {
+      "file": "particles.png",
+      "size": [
+        512,
+        512
+      ],
+      "source": "particle_fx_10_galaxy_dust.png"
+    },
+    "button": {
+      "file": "button.png",
+      "size": [
+        720,
+        200
+      ],
+      "source": "btn_accent_normal.png"
+    },
+    "card": {
+      "file": "card.png",
+      "source": "card_reward.png"
+    },
+    "bar": {
+      "file": "bar.png",
+      "size": [
+        900,
+        64
+      ],
+      "source": "progress_fill_sunset.png"
+    },
+    "badge": {
+      "file": "badge.png",
+      "size": [
+        320,
+        128
+      ],
+      "source": "badge_hot.png"
+    },
+    "score_plate": {
+      "file": "score_plate.png",
+      "size": [
+        720,
+        220
+      ],
+      "source": "score_plate.png"
+    }
+  }
+}

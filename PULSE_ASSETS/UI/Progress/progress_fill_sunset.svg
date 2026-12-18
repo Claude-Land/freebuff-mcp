@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="64" viewBox="0 0 900 64" fill="none"><defs><linearGradient id="pf_fill" x1="0%" y1="0%" x2="100%" y2="0%" ><stop offset="0" stop-color="#FF4FA8"/><stop offset="0.5" stop-color="#FF7A59"/><stop offset="1" stop-color="#FFD24A"/></linearGradient><linearGradient id="pf_gloss" x1="0%" y1="0%" x2="100%" y2="100%" ><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.65"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.0"/></linearGradient><filter id="pf_glow" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="12"/></filter><clipPath id="pf_clip"><rect x="8" y="8" width="884" height="48" rx="24"/></clipPath></defs>
+        <rect x="12" y="14" width="876" height="44" rx="22" fill="#FF7A59" opacity=".45" filter="url(#pf_glow)"/>
+        <rect x="8" y="8" width="884" height="48" rx="24" fill="url(#pf_fill)"/>
+        <g clip-path="url(#pf_clip)">
+          <path d="M 8 8 H 892 V 30 C 620 16 280 16 8 34 Z" fill="url(#pf_gloss)" opacity=".5"/>
+          <ellipse cx="450" cy="62" rx="420" ry="20" fill="#05020F" opacity=".22"/>
+        </g>
+        <rect x="8" y="8" width="884" height="48" rx="24" stroke="url(#pf_rim)" stroke-width="2.5"/>
+        </svg>

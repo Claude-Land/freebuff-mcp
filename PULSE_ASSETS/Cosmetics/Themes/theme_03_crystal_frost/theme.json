@@ -1,0 +1,92 @@
+{
+  "id": "theme_03_crystal_frost",
+  "name": "Crystal Frost",
+  "tagline": "Crystal World • glace holographique & reflets prismatiques",
+  "description": "Thème cristallin : structures de glace, verre glacier et éclats holographiques cyan/violet.",
+  "palette": [
+    "#22D3EE",
+    "#B9F6FF",
+    "#8B5CFF",
+    "#FF4FA8",
+    "#FFF6FF",
+    "#070614"
+  ],
+  "assets": {
+    "background": {
+      "file": "background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "source": "bg_03_crystal_world.png"
+    },
+    "skin": {
+      "file": "skin.png",
+      "size": [
+        512,
+        512
+      ],
+      "source": "skin_07_glass_glacier.png"
+    },
+    "trail": {
+      "file": "trail.png",
+      "size": [
+        1024,
+        512
+      ],
+      "source": "trail_10_holo_wave.png"
+    },
+    "hit_ring": {
+      "file": "hit_ring.png",
+      "size": [
+        512,
+        512
+      ],
+      "source": "hit_ring_02_holo_ring.png"
+    },
+    "particles": {
+      "file": "particles.png",
+      "size": [
+        512,
+        512
+      ],
+      "source": "particle_fx_05_snow_crystal.png"
+    },
+    "button": {
+      "file": "button.png",
+      "size": [
+        720,
+        200
+      ],
+      "source": "btn_secondary_normal.png"
+    },
+    "card": {
+      "file": "card.png",
+      "source": "card_profile.png"
+    },
+    "bar": {
+      "file": "bar.png",
+      "size": [
+        900,
+        64
+      ],
+      "source": "progress_fill_cyan.png"
+    },
+    "badge": {
+      "file": "badge.png",
+      "size": [
+        320,
+        128
+      ],
+      "source": "badge_ss.png"
+    },
+    "score_plate": {
+      "file": "score_plate.png",
+      "size": [
+        720,
+        220
+      ],
+      "source": "score_plate.png"
+    }
+  }
+}

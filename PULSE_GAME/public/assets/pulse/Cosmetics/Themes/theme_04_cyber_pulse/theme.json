@@ -1,0 +1,92 @@
+{
+  "id": "theme_04_cyber_pulse",
+  "name": "Cyber Pulse",
+  "tagline": "Cyber Space • géométrie futuriste & éclairs énergétiques",
+  "description": "Thème cyber : portails géométriques, lignes de grille, éclairs cyan et énergie interne.",
+  "palette": [
+    "#22D3EE",
+    "#8B5CFF",
+    "#FF4FA8",
+    "#FFD24A",
+    "#FFF6FF",
+    "#070614"
+  ],
+  "assets": {
+    "background": {
+      "file": "background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "source": "bg_06_cyber_space.png"
+    },
+    "skin": {
+      "file": "skin.png",
+      "size": [
+        512,
+        512
+      ],
+      "source": "skin_20_energy_aurora.png"
+    },
+    "trail": {
+      "file": "trail.png",
+      "size": [
+        1024,
+        512
+      ],
+      "source": "trail_07_electric_bolt.png"
+    },
+    "hit_ring": {
+      "file": "hit_ring.png",
+      "size": [
+        512,
+        512
+      ],
+      "source": "hit_ring_08_pulse_ring.png"
+    },
+    "particles": {
+      "file": "particles.png",
+      "size": [
+        512,
+        512
+      ],
+      "source": "particle_fx_08_lightning_sparks.png"
+    },
+    "button": {
+      "file": "button.png",
+      "size": [
+        720,
+        200
+      ],
+      "source": "btn_primary_normal.png"
+    },
+    "card": {
+      "file": "card.png",
+      "source": "card_song.png"
+    },
+    "bar": {
+      "file": "bar.png",
+      "size": [
+        900,
+        64
+      ],
+      "source": "progress_fill_rainbow.png"
+    },
+    "badge": {
+      "file": "badge.png",
+      "size": [
+        320,
+        128
+      ],
+      "source": "badge_fc.png"
+    },
+    "score_plate": {
+      "file": "score_plate.png",
+      "size": [
+        720,
+        220
+      ],
+      "source": "score_plate.png"
+    }
+  }
+}

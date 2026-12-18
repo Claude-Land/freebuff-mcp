@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "songs": [
+    {
+      "id": "aurora_drift",
+      "title": "Aurora Drift",
+      "artist": "PULSE Sound Lab",
+      "bpm": 112,
+      "key": "D major",
+      "duration": 98.571,
+      "offset": 0.0,
+      "previewStart": 51.43,
+      "music": "music/aurora_drift.mp3",
+      "background": "assets/pulse/Backgrounds/bg_01_liquid_dreams.webp",
+      "environment": "bg_01_liquid_dreams",
+      "environmentName": "Liquid Dreams",
+      "themeId": "theme_01_aurora_dream",
+      "accent": "#7C4DFF",
+      "accent2": "#22D3EE",
+      "tagline": {
+        "fr": "Future bass liquide et vaporeux",
+        "en": "Dreamy liquid future bass"
+      },
+      "description": {
+        "fr": "Des nappes irisées, des basses rondes et un hook aérien pour un voyage liquide au cœur des aurores.",
+        "en": "Iridescent pads, round bass and an airy hook for a liquid journey through the aurora."
+      },
+      "charts": {
+        "easy": {
+          "file": "charts/aurora_drift_easy.json",
+          "level": 2,
+          "noteCount": 107,
+          "approachTime": 2.6
+        },
+        "normal": {
+          "file": "charts/aurora_drift_normal.json",
+          "level": 6,
+          "noteCount": 232,
+          "approachTime": 2.3
+        },
+        "hard": {
+          "file": "charts/aurora_drift_hard.json",
+          "level": 8,
+          "noteCount": 349,
+          "approachTime": 2.0
+        },
+        "expert": {
+          "file": "charts/aurora_drift_expert.json",
+          "level": 11,
+          "noteCount": 490,
+          "approachTime": 1.8
+        }
+      }
+    },
+    {
+      "id": "neon_orbit",
+      "title": "Neon Orbit",
+      "artist": "PULSE Sound Lab",
+      "bpm": 124,
+      "key": "A minor",
+      "duration": 89.032,
+      "offset": 0.0,
+      "previewStart": 46.45,
+      "music": "music/neon_orbit.mp3",
+      "background": "assets/pulse/Backgrounds/bg_02_neon_galaxy.webp",
+      "environment": "bg_02_neon_galaxy",
+      "environmentName": "Neon Galaxy",
+      "themeId": "theme_02_neon_galaxy",
+      "accent": "#FF4FA8",
+      "accent2": "#7C4DFF",
+      "tagline": {
+        "fr": "Synthwave orbital et rétro-futuriste",
+        "en": "Orbital retro-futurist synthwave"
+      },
+      "description": {
+        "fr": "Basse octavée, arpèges cristallins et mélodie néon : un classique synthwave taillé pour les étoiles.",
+        "en": "Octave bass, crystal arpeggios and a neon melody: a synthwave classic built for the stars."
+      },
+      "charts": {
+        "easy": {
+          "file": "charts/neon_orbit_easy.json",
+          "level": 3,
+          "noteCount": 105,
+          "approachTime": 2.6
+        },
+        "normal": {
+          "file": "charts/neon_orbit_normal.json",
+          "level": 5,
+          "noteCount": 232,
+          "approachTime": 2.3
+        },
+        "hard": {
+          "file": "charts/neon_orbit_hard.json",
+          "level": 9,
+          "noteCount": 351,
+          "approachTime": 2.0
+        },
+        "expert": {
+          "file": "charts/neon_orbit_expert.json",
+          "level": 10,
+          "noteCount": 492,
+          "approachTime": 1.8
+        }
+      }
+    },
+    {
+      "id": "crystal_echo",
+      "title": "Crystal Echo",
+      "artist": "PULSE Sound Lab",
+      "bpm": 100,
+      "key": "E major",
+      "duration": 110.4,
+      "offset": 0.0,
+      "previewStart": 57.6,
+      "music": "music/crystal_echo.mp3",
+      "background": "assets/pulse/Backgrounds/bg_03_crystal_world.webp",
+      "environment": "bg_03_crystal_world",
+      "environmentName": "Crystal World",
+      "themeId": "theme_03_crystal_frost",
+      "accent": "#22D3EE",
+      "accent2": "#B9F6FF",
+      "tagline": {
+        "fr": "Pop cristalline et lumineuse",
+        "en": "Bright crystalline pop"
+      },
+      "description": {
+        "fr": "Des carillons de verre, des accords ouverts et une pulsation douce qui font scintiller la glace.",
+        "en": "Glass chimes, open chords and a gentle pulse that make the ice shimmer."
+      },
+      "charts": {
+        "easy": {
+          "file": "charts/crystal_echo_easy.json",
+          "level": 2,
+          "noteCount": 107,
+          "approachTime": 2.6
+        },
+        "normal": {
+          "file": "charts/crystal_echo_normal.json",
+          "level": 6,
+          "noteCount": 231,
+          "approachTime": 2.3
+        },
+        "hard": {
+          "file": "charts/crystal_echo_hard.json",
+          "level": 8,
+          "noteCount": 356,
+          "approachTime": 2.0
+        },
+        "expert": {
+          "file": "charts/crystal_echo_expert.json",
+          "level": 11,
+          "noteCount": 502,
+          "approachTime": 1.8
+        }
+      }
+    },
+    {
+      "id": "tidal_pulse",
+      "title": "Tidal Pulse",
+      "artist": "PULSE Sound Lab",
+      "bpm": 128,
+      "key": "D minor",
+      "duration": 86.25,
+      "offset": 0.0,
+      "previewStart": 45.0,
+      "music": "music/tidal_pulse.mp3",
+      "background": "assets/pulse/Backgrounds/bg_04_digital_ocean.webp",
+      "environment": "bg_04_digital_ocean",
+      "environmentName": "Digital Ocean",
+      "themeId": "theme_01_aurora_dream",
+      "accent": "#2F4DFF",
+      "accent2": "#1FE7F2",
+      "tagline": {
+        "fr": "Deep house tropicale et saline",
+        "en": "Salty tropical deep house"
+      },
+      "description": {
+        "fr": "Basse offbeat, stabs ensoleillés et marimba : une houle chaude et dansante comme une marée numérique.",
+        "en": "Offbeat bass, sunlit stabs and marimba: a warm dancing swell like a digital tide."
+      },
+      "charts": {
+        "easy": {
+          "file": "charts/tidal_pulse_easy.json",
+          "level": 3,
+          "noteCount": 105,
+          "approachTime": 2.6
+        },
+        "normal": {
+          "file": "charts/tidal_pulse_normal.json",
+          "level": 5,
+          "noteCount": 230,
+          "approachTime": 2.3
+        },
+        "hard": {
+          "file": "charts/tidal_pulse_hard.json",
+          "level": 9,
+          "noteCount": 349,
+          "approachTime": 2.0
+        },
+        "expert": {
+          "file": "charts/tidal_pulse_expert.json",
+          "level": 10,
+          "noteCount": 487,
+          "approachTime": 1.8
+        }
+      }
+    },
+    {
+      "id": "sugar_rush",
+      "title": "Sugar Rush",
+      "artist": "PULSE Sound Lab",
+      "bpm": 140,
+      "key": "C major",
+      "duration": 78.857,
+      "offset": 0.0,
+      "previewStart": 41.14,
+      "music": "music/sugar_rush.mp3",
+      "background": "assets/pulse/Backgrounds/bg_05_candy_universe.webp",
+      "environment": "bg_05_candy_universe",
+      "environmentName": "Candy Universe",
+      "themeId": "theme_04_cyber_pulse",
+      "accent": "#FF3F9E",
+      "accent2": "#FFD24A",
+      "tagline": {
+        "fr": "Future bass kawaii et pétillante",
+        "en": "Sparkling kawaii future bass"
+      },
+      "description": {
+        "fr": "Des synthés bondissants, des claps sucrés et une mélodie acidulée qui file à 140 BPM.",
+        "en": "Bouncy synths, sugar claps and a tangy melody flying at 140 BPM."
+      },
+      "charts": {
+        "easy": {
+          "file": "charts/sugar_rush_easy.json",
+          "level": 2,
+          "noteCount": 107,
+          "approachTime": 2.6
+        },
+        "normal": {
+          "file": "charts/sugar_rush_normal.json",
+          "level": 6,
+          "noteCount": 228,
+          "approachTime": 2.3
+        },
+        "hard": {
+          "file": "charts/sugar_rush_hard.json",
+          "level": 8,
+          "noteCount": 351,
+          "approachTime": 2.0
+        },
+        "expert": {
+          "file": "charts/sugar_rush_expert.json",
+          "level": 11,
+          "noteCount": 485,
+          "approachTime": 1.8
+        }
+      }
+    },
+    {
+      "id": "cyber_bloom",
+      "title": "Cyber Bloom",
+      "artist": "PULSE Sound Lab",
+      "bpm": 132,
+      "key": "G minor",
+      "duration": 83.636,
+      "offset": 0.0,
+      "previewStart": 43.64,
+      "music": "music/cyber_bloom.mp3",
+      "background": "assets/pulse/Backgrounds/bg_06_cyber_space.webp",
+      "environment": "bg_06_cyber_space",
+      "environmentName": "Cyber Space",
+      "themeId": "theme_04_cyber_pulse",
+      "accent": "#FF7A59",
+      "accent2": "#22D3EE",
+      "tagline": {
+        "fr": "Trance cybernétique et florale",
+        "en": "Cyberpunk floral trance"
+      },
+      "description": {
+        "fr": "Basse roulante en doubles croches, supersaw et arpèges lumineux : la fleur électronique s'ouvre à pleine vitesse.",
+        "en": "Rolling sixteenth bass, supersaws and luminous arpeggios: the electronic flower blooms at full speed."
+      },
+      "charts": {
+        "easy": {
+          "file": "charts/cyber_bloom_easy.json",
+          "level": 3,
+          "noteCount": 105,
+          "approachTime": 2.6
+        },
+        "normal": {
+          "file": "charts/cyber_bloom_normal.json",
+          "level": 5,
+          "noteCount": 234,
+          "approachTime": 2.3
+        },
+        "hard": {
+          "file": "charts/cyber_bloom_hard.json",
+          "level": 9,
+          "noteCount": 349,
+          "approachTime": 2.0
+        },
+        "expert": {
+          "file": "charts/cyber_bloom_expert.json",
+          "level": 10,
+          "noteCount": 488,
+          "approachTime": 1.8
+        }
+      }
+    }
+  ],
+  "tutorial": {
+    "id": "tutorial",
+    "title": "First Pulse",
+    "music": "music/tutorial.mp3",
+    "chart": "charts/tutorial.json",
+    "background": "assets/pulse/Backgrounds/bg_04_digital_ocean.webp",
+    "accent": "#7C4DFF",
+    "accent2": "#FF4FA8"
+  }
+}

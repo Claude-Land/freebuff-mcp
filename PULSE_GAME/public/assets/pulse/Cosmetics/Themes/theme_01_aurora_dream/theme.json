@@ -1,0 +1,92 @@
+{
+  "id": "theme_01_aurora_dream",
+  "name": "Aurora Dream",
+  "tagline": "Liquid Dreams • glass irisé & rubans aurora",
+  "description": "Thème onirique et liquide : dégradés violet/cyan, rubans aurora et reflets nacrés.",
+  "palette": [
+    "#7C4DFF",
+    "#22D3EE",
+    "#FF4FA8",
+    "#FFD84D",
+    "#FFF6FF",
+    "#070614"
+  ],
+  "assets": {
+    "background": {
+      "file": "background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "source": "bg_01_liquid_dreams.png"
+    },
+    "skin": {
+      "file": "skin.png",
+      "size": [
+        512,
+        512
+      ],
+      "source": "skin_01_holo_dream.png"
+    },
+    "trail": {
+      "file": "trail.png",
+      "size": [
+        1024,
+        512
+      ],
+      "source": "trail_01_aurora_ribbon.png"
+    },
+    "hit_ring": {
+      "file": "hit_ring.png",
+      "size": [
+        512,
+        512
+      ],
+      "source": "hit_ring_01_neon_ring.png"
+    },
+    "particles": {
+      "file": "particles.png",
+      "size": [
+        512,
+        512
+      ],
+      "source": "particle_fx_01_sparkle_burst.png"
+    },
+    "button": {
+      "file": "button.png",
+      "size": [
+        720,
+        200
+      ],
+      "source": "btn_primary_normal.png"
+    },
+    "card": {
+      "file": "card.png",
+      "source": "card_song.png"
+    },
+    "bar": {
+      "file": "bar.png",
+      "size": [
+        900,
+        64
+      ],
+      "source": "progress_fill_violet.png"
+    },
+    "badge": {
+      "file": "badge.png",
+      "size": [
+        320,
+        128
+      ],
+      "source": "badge_new.png"
+    },
+    "score_plate": {
+      "file": "score_plate.png",
+      "size": [
+        720,
+        220
+      ],
+      "source": "score_plate.png"
+    }
+  }
+}
