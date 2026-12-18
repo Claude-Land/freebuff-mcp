@@ -20,13 +20,13 @@ Le jeu fonctionne intégralement côté client (aucun serveur, aucun compte) et 
 | Charts | 24 charts (Facile / Normal / Difficile / Expert) + 1 chart tutoriel, 9 à 502 notes jugées, générés musicalement sur une structure de 46 mesures ; offset initial et sections musicales (intro → outro) dans chaque chart |
 | Environnements | Liquid Dreams, Neon Galaxy, Crystal World, Digital Ocean, Candy Universe, Cyber Space (un morceau et un fond par univers) |
 | Écrans | Chargement, Accueil, Sélection des morceaux, Jeu, Pause, Résultats, Collection, Défis & succès, Profil, Réglages |
-| Progression | XP et niveaux (courbe 400 + 140 × (niveau − 1)), pièces gagnées en jouant, records par morceau et difficulté, statistiques cumulées |
+| Progression | XP et niveaux (courbe 400 + 140 × (niveau − 1)), pièces gagnées en jouant, records par morceau et difficulté, écart en direct avec le record pendant la partie (vert en avance, discret en retard, effet unique au dépassement), statistiques cumulées |
 | Collection | 76 éléments : 20 skins d'orbes, 10 traînées, 10 anneaux, 10 impacts, 10 effets de particules, 4 thèmes, 6 fonds, 6 badges. Rareté, description, aperçu, achat, équipement |
 | Défis | 12 objectifs quotidiens (3 tirés de façon déterministe par date), 16 succès permanents, 6 badges de progression, et un défi du jour unique (même morceau, difficulté et objectif pour tous, calculés depuis la date locale) accessible depuis la sélection des morceaux |
 | Réglages | Volume musique / effets, test d'effet, offset de synchronisation ±200 ms, calibration audio en 8 clics, intensité VFX, qualité graphique, grandes zones, réduction des mouvements, langue FR / EN |
 | Sauvegarde | Locale (localStorage), versionnée, assainie à la lecture, secours en mémoire si le stockage est indisponible, réinitialisation (le pseudo est conservé) |
 | Mobile / PWA | Manifest (icônes 192/512 + maskable, apple-touch-icon 180), service worker `pulse-v5` (coquille + 7 musiques + 25 charts + kit UI + visuels de jeu : 182 fichiers hors-ligne), orientation paysage, safe-areas, plein écran, réveil maintenu pendant la partie, qualité adaptative si les FPS baissent |
-| Qualité | 76 tests Vitest (score, moteur, progression, contenu, assets, réglages, audio), validation du contenu, tests en navigateur mobile simulé (tactile, audio, PWA, hors-ligne) |
+| Qualité | 80 tests Vitest (score, moteur, progression, contenu, assets, réglages, audio), validation du contenu, tests en navigateur mobile simulé (tactile, audio, PWA, hors-ligne) |
 
 Le détail des règles et des formules se trouve dans [`docs/TECHNICAL_DESIGN.md`](docs/TECHNICAL_DESIGN.md).
 
@@ -78,7 +78,7 @@ PULSE_GAME/
 │   │   ├── i18n.ts             # Dictionnaires FR / EN
 │   │   └── screens/            # Loading, Home, SongSelect, Game, Result, Collection, Challenges, Profile, Settings
 │   └── styles/                 # main.css, game.css, screens.css
-├── tests/                      # 5 suites Vitest (76 tests)
+├── tests/                      # 5 suites Vitest (80 tests)
 ├── deploy/                     # Worker statique + manifeste de déploiement Sites (worker.js, sites-manifest.json, site-id.txt)
 ├── tools/
 │   ├── sync_assets.py          # Copie curatée PULSE_ASSETS → public/assets/pulse
@@ -135,7 +135,7 @@ Autres commandes :
 
 ```bash
 npm run typecheck   # tsc --noEmit
-npm test            # 76 tests Vitest
+npm test            # 80 tests Vitest
 npm run content     # régénère public/content (Python)
 npm run sync-assets # resynchronise public/assets/pulse (Python)
 ```
@@ -169,7 +169,7 @@ Après chaque morceau, l'écran de résultats détaille score, précision, combo
 ## 7. Ce qui a été testé
 
 - `npx tsc --noEmit` : OK.
-- `npm test` : 76 tests / 5 suites, tous verts. Ils couvrent le scoring, les fenêtres de timing, les cinq types de notes, le multitouch du moteur, une lecture parfaite automatique des 25 charts, la progression, les succès, la boutique, la persistance, la robustesse de la sauvegarde, le catalogue cosmétique, les fichiers de contenu (offset, sections, compteurs), les assets et la liste de préchargement du service worker (tous les fichiers mis en cache existent, toutes les musiques et tous les charts sont couverts), et le moteur audio (source unique, annulation d'un démarrage obsolète, fondu avec arrêt réel, pause/reprise sans dérive, reprise bloquée puis différée, volume zéro).
+- `npm test` : 80 tests / 5 suites, tous verts. Ils couvrent le scoring, les fenêtres de timing, les cinq types de notes, le multitouch du moteur, une lecture parfaite automatique des 25 charts, la progression, les succès, la boutique, la persistance, la robustesse de la sauvegarde, le catalogue cosmétique, les fichiers de contenu (offset, sections, compteurs), les assets et la liste de préchargement du service worker (tous les fichiers mis en cache existent, toutes les musiques et tous les charts sont couverts), et le moteur audio (source unique, annulation d'un démarrage obsolète, fondu avec arrêt réel, pause/reprise sans dérive, reprise bloquée puis différée, volume zéro).
 - `npm run build` : OK (bundle 181 kB JS / 79 kB CSS).
 - Campagne navigateur réelle (Chromium via Playwright, plusieurs tailles d'écran) : tutoriel complet, morceau complet « Sugar Rush » en Facile (107/107 PERFECT, rang SSS, 355 500 points, 617 pièces, niveau 2, records et déblocages enregistrés), partie tactile multipoint sur « Aurora Drift » Normal (33/33 PERFECT incluant HOLD, SLIDE, DOUBLE et SPECIAL), pause / reprise / recommencer / quitter, achat et équipement d'un cosmétique, récupération de défi quotidien et de succès, calibration audio, changement de langue, édition du pseudo, persistance après rechargement, mise en page 1024×693, 844×390 et 667×375.
 - Performance mesurée en jeu : 60,3 FPS en moyenne sur le navigateur de test (Canvas 1019×690, DPR 1).
@@ -178,6 +178,7 @@ Après chaque morceau, l'écran de résultats détaille score, précision, combo
 - **PWA et hors-ligne sur le site HTTPS** : manifeste valide (aucune erreur DevTools, noms, `display: fullscreen`, `orientation: landscape`, icônes 192/512/maskable vérifiées par décodage, apple-touch 180), service worker `activated` et `controller=true`, seul avertissement d'installabilité Chromium : `in-incognito` (contexte de test privé). Préchargement complet en 5,3 s (182 entrées : 7 musiques, 25 charts, 62 fichiers UI, 5 spritesheets, 12 particules, polices, JS/CSS). **Hors-ligne dès la première visite** : rechargement servi par le service worker en 1,0 s, tutoriel jouable au doigt avec musique non silencieuse (RMS 0,123), note jugée PERFECT, aucune requête manquante ni erreur console.
 
 - **Fiabilité audio et chargement** : un seul lecteur à la fois (un démarrage obsolète ne crée pas de seconde source), fin de morceau avec fondu puis arrêt réel programmé dans le graphe audio (même après changement d'écran, gain restauré), pause/reprise avec horloge figée puis reprise au même endroit (écart mesuré 41 ms au premier rendu, sans décalage), reprise bloquée par le navigateur qui reste en pause et se fige à nouveau si elle aboutit trop tard, onglet masqué mis en pause automatique, relance depuis les résultats avec musique audible (pic 0,148) ; chargement borné à 15 s avec bouton Retour, réessai et message dédié si le morceau échoue ou tarde.
+- **Écart en direct avec le record** : pendant une partie, un petit badge à côté de la précision compare le score live au meilleur score du même morceau à difficulté égale (déjà stocké dans `records`) : vert « +1,250 » en avance, gris discret « -300 » en retard, « 0 » à égalité. Rien n'est affiché au premier essai (aucun record ou record à 0) ni pendant le décompte ; un autre morceau ou une autre difficulté n'affiche pas le record. Au premier dépassement du record : le badge passe au vert avec une animation unique (pop + anneau) et le son de record, une seule fois par partie. Vérifié en navigateur : aucun badge sans record (capture 100), « -148,000 » discret puis « -147,000 » à 844×390, 667×375 et 568×320 (101 à 103, aucun chevauchement du combo), dépassement réel en autoplay → « +3,900 » animé (104 à 106), `animationstart` recordBeat/recordRing et son de record comptés une seule fois après plusieurs secondes ; 4 tests ajoutés (80 au total).
 - **Défi du jour** : un seul défi par date locale, identique pour tous sans serveur (`dailyChallengeForDate` : morceau, difficulté et objectif tirés par RNG déterministe). Carte compacte en tête de la liste des morceaux : objectif, morceau · difficulté, état « À faire / Réussi / Raté » et 7 points d'historique. Un clic lance directement le morceau ; seuls les résultats sur le couple morceau + difficulté exact sont enregistrés (réussi ou raté, une entrée par jour, 7 derniers jours ; un succès reste acquis, un autre morceau ne compte pas). Toast court sur l'écran de résultats (« Défi du jour réussi / manqué »). Vérifié en navigateur : carte 844×390, 667×375 et 568×320 (aucun débordement), clic → partie Sugar Rush·Facile, échec → état « Raté » + point rouge, réussite → « Réussi » + point vert, historique unique ; captures 92 à 97 dans `shots/`. 4 tests ajoutés.
 - **Ressenti de jeu (timing et lisibilité)** : le délai codeur MP3 (1105 échantillons, ~25 ms) conservé par le décodeur Web Audio est sauté au démarrage quand le tampon décodé dépasse la durée du chart ; le premier temps de « Sugar Rush » passe ainsi de +24,7 ms à −0,4 ms par rapport au temps 0 du chart. Parties complètes automatiques sur « Aurora Drift » Normal (232/232 PERFECT), « Sugar Rush » Expert (475 PERFECT, 10 MISS volontaires), « Neon Orbit » Difficile (351/351 PERFECT) : dérive nulle entre début, milieu et fin (moyennes 7 à 9 ms selon les tiers, 60 FPS), aucun pic de latence d'horloge. Les bursts de hit sont plus discrets et dessinés sous les notes, le flash plein écran est réduit : les orbes restent lisibles dans les drops denses Expert sur 667×375 et 568×320, sans masquer le HUD, le combo, le score ni le jugement MISS/PERFECT. Captures 70 à 83 dans `shots/`.
 

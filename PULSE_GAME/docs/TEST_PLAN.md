@@ -19,7 +19,7 @@ npm run typecheck && npm test && npm run build
 
 ## 2. Tests automatisés (Vitest)
 
-5 suites, **76 tests**, tous verts au 18/12/2026 (durée ~1,6 s).
+5 suites, **80 tests**, tous verts au 18/12/2026 (durée ~1,5 s).
 
 ### `tests/score-engine.test.ts`
 
@@ -57,6 +57,7 @@ npm run typecheck && npm test && npm run build
 - Robustesse : JSON corrompu, sauvegarde étrangère (valeurs négatives, éléments inconnus, équipement non possédé, record invalide, succès inconnu) → assainissement ou sauvegarde neuve.
 - Stockage qui lève des exceptions (quota / privé) → fonctionnement en mémoire.
 - Réinitialisation : conservation du pseudo, remise à zéro complète.
+- Écart avec le record en direct : `recordDeltaDisplay` renvoie `null` sans record utilisable (absent, 0 ou négatif), formate « +1,250 » en vert `ahead`, « -300 » discret `behind` et « 0 » `even` ; le record est stocké par couple morceau + difficulté, un rejeu plus faible le conserve et une autre difficulté n'a pas de record à comparer.
 - Catalogue cosmétique : effectifs 20/10/10/10/10/4/6/6 (76 éléments, identifiants uniques), champs obligatoires, règles de déblocage cohérentes, aucun champ de gameplay, existence et taille de chaque fichier d'asset, badges liés à de vrais succès, noms d'impacts FR/EN, comptage des découvertes, 4 thèmes valides et fonds existants.
 
 ### `tests/content-assets.test.ts`
@@ -157,6 +158,8 @@ Aucune erreur JavaScript non gérée n'a été relevée pendant ces scénarios (
   - hors-ligne partiel après la première visite → préchargement en arrière-plan de toutes les musiques, du kit UI, des fonds, particules, spritesheets, polices et cosmétiques par défaut (182 fichiers) ; réseau d'abord pour les JSON, cache d'abord pour les assets ; le beacon Cloudflare `/cdn-cgi/` n'est plus intercepté.
 - **Passe proactive — écran de fin sur mobile paysage** :
   - à 844×390 et 667×375, les libellés de statistiques étaient tronqués (« PRÉCIS… », « MEILLE… ») et la carte des jugements affichait une barre de défilement inutile (filigrane débordant en bas) → mise en page compacte dédiée jusqu'à 900 px de large, filigrane contenu dans la carte, libellé « Combo max », boutons d'action agrandis (39–41 px de haut) ; captures 52 à 54 dans `shots/` (après) contre 50 et 51 (avant).
+- **Passe — écart avec le record en direct** :
+  - badge compact à côté de la précision : `-148,000` puis `-147,000` gris discret avec un record existant, masqué au premier essai (aucun record) et sur une autre difficulté ; `+3,900` vert avec animation `recordBeat` + anneau `recordRing` au dépassement, puis `+8,900` stable ; vérifié en navigateur à 844×390, 667×375 et 568×320 (captures 100 à 106), aucun chevauchement avec le combo ; comptage `animationstart` et son `record` à 1 après plusieurs secondes ; 80 tests OK.
 - **Passe — défi du jour** :
   - défi unique déterministe par date locale (morceau + difficulté + objectif, sans serveur), carte compacte en tête de la sélection des morceaux avec état « À faire / Réussi / Raté » et 7 points d'historique ; clic → lancement direct du morceau ; toast court sur l'écran de résultats ; vérifié en navigateur : carte et états aux tailles 844×390, 667×375 et 568×320 (captures 92 à 97), clic → partie « Sugar Rush · Facile » conforme au défi du 18/12/2026, résultat raté → toast « Défi du jour manqué » + carte « Raté » + point rouge, résultat réussi → toast « Défi du jour réussi » + carte « Réussi » + point vert, un autre morceau ne modifie pas l'historique ; 76 tests OK.
 - **Passe proactive — ressenti de jeu (timing et lisibilité)** :
