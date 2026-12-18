@@ -18,6 +18,8 @@ export class AudioEngine {
   private trackDuration = 0;
   private playing = false;
   private pausedFlag = false;
+  private startToken = 0;
+  private resumeSeq = 0;
   private leadIn = 0;
   private volumes: AudioSettings = { musicVolume: 0.8, sfxVolume: 0.8 };
   private previewAudio: HTMLAudioElement | null = null;
@@ -146,11 +148,14 @@ export class AudioEngine {
   /**
    * Start a track after `leadIn` seconds. Chart time 0 is the first sample of
    * the audio; during the lead-in the chart clock is negative.
+   * A newer startTrack/stopTrack cancels an older pending one so two sources
+   * can never play at the same time.
    */
   async startTrack(url: string, leadIn = 2.4): Promise<AudioBuffer> {
+    const token = ++this.startToken;
     const ctx = await this.ensureContext();
-    this.stopTrack(true);
-    this.pausedFlag = false;
+    if (token !== this.startToken) throw trackAborted();
+    this.stopSource(true);
     if (ctx.state === 'suspended') {
       // Never hang if the browser blocks resume without a user gesture.
       try {
@@ -162,7 +167,9 @@ export class AudioEngine {
         /* ignore */
       }
     }
+    if (token !== this.startToken) throw trackAborted();
     const buffer = await this.loadTrack(url);
+    if (token !== this.startToken) throw trackAborted();
     const src = ctx.createBufferSource();
     src.buffer = buffer;
     src.connect(this.musicGain!);
@@ -171,19 +178,18 @@ export class AudioEngine {
     this.leadIn = leadIn;
     this.startedAt = ctx.currentTime + leadIn;
     this.playing = true;
+    this.pausedFlag = false;
     src.onended = () => {
-      if (this.source === src) {
-        this.playing = false;
-        this.source = null;
-        this.onTrackEnded?.();
-      }
+      if (this.source !== src) return;
+      this.source = null;
+      this.playing = false;
+      this.pausedFlag = false;
+      this.resetMusicGain();
+      this.onTrackEnded?.();
     };
     src.start(this.startedAt);
     if (ctx.state === 'running') this.unlock();
-    if (this.musicGain) {
-      this.musicGain.gain.cancelScheduledValues(ctx.currentTime);
-      this.musicGain.gain.setValueAtTime(this.volumes.musicVolume, ctx.currentTime);
-    }
+    this.resetMusicGain();
     return buffer;
   }
 
@@ -202,43 +208,88 @@ export class AudioEngine {
   }
 
   async pause(): Promise<void> {
-    if (!this.ctx || !this.playing || this.pausedFlag) return;
+    if (!this.ctx || !this.playing) return;
     this.pausedFlag = true;
-    try {
-      await this.ctx.suspend();
-    } catch {
-      /* ignore */
+    this.resumeSeq += 1;
+    if (this.ctx.state === 'running') {
+      try {
+        await this.ctx.suspend();
+      } catch {
+        /* ignore */
+      }
     }
   }
 
   async resume(): Promise<void> {
-    if (!this.ctx || !this.playing) return;
-    this.pausedFlag = false;
-    if (this.ctx.state === 'running') return;
+    const ctx = this.ctx;
+    if (!ctx || !this.playing) return;
+    if (ctx.state === 'running') {
+      this.pausedFlag = false;
+      this.unlock();
+      return;
+    }
+    const seq = ++this.resumeSeq;
+    let timedOut = false;
+    const pending = ctx.resume().catch(() => undefined);
+    void pending.then(() => {
+      if (this.ctx !== ctx || ctx.state !== 'running') return;
+      if (!timedOut && seq === this.resumeSeq && this.playing) {
+        this.pausedFlag = false;
+        this.unlock();
+      } else if (this.pausedFlag || !this.playing) {
+        // A late resume must not let the music play under the pause screen.
+        void ctx.suspend().catch(() => undefined);
+      }
+    });
     try {
       // Bounded so a blocked resume can never freeze the pause menu.
-      await Promise.race([
-        this.ctx.resume().catch(() => undefined),
-        new Promise<void>((resolve) => setTimeout(resolve, 800)),
-      ]);
+      await Promise.race([pending, new Promise<void>((resolve) => setTimeout(resolve, 800))]);
     } catch {
       /* ignore */
     }
-    if ((this.ctx.state as string) === 'running') this.unlock();
+    if (seq !== this.resumeSeq) return;
+    if ((ctx.state as string) === 'running') {
+      this.pausedFlag = false;
+      this.unlock();
+    } else {
+      timedOut = true;
+    }
   }
 
-  /** Fade the music bus out over `seconds` (used at the end of a song). */
-  fadeOut(seconds = 0.7): void {
-    if (!this.ctx || !this.musicGain) return;
-    const t = this.ctx.currentTime;
-    const g = this.musicGain.gain;
-    g.cancelScheduledValues(t);
-    g.setValueAtTime(Math.max(0.0001, g.value), t);
-    g.exponentialRampToValueAtTime(0.0001, t + Math.max(0.05, seconds));
+  /** Fade the music bus out then stop the source when the fade ends (song end). */
+  fadeOutAndStop(seconds = 0.3): void {
+    const ctx = this.ctx;
+    const src = this.source;
+    const g = this.musicGain;
+    if (!ctx || !src || !g) {
+      this.stopTrack(true);
+      return;
+    }
+    const now = ctx.currentTime;
+    const end = now + Math.min(2, Math.max(0.05, seconds));
+    try {
+      g.gain.cancelScheduledValues(now);
+      g.gain.setValueAtTime(Math.max(0.0001, this.volumes.musicVolume), now);
+      g.gain.exponentialRampToValueAtTime(0.0001, end);
+      src.stop(end);
+    } catch {
+      this.stopTrack(true);
+      return;
+    }
+    // Invalidates any pending start; the source ends on its own in the audio graph.
+    this.startToken += 1;
+    this.resumeSeq += 1;
+    this.playing = false;
+    this.pausedFlag = false;
   }
 
   /** Stop gameplay audio immediately (or silently). */
   stopTrack(silent = false): void {
+    this.startToken += 1;
+    this.stopSource(silent);
+  }
+
+  private stopSource(silent: boolean): void {
     const ctx = this.ctx;
     if (this.source) {
       try {
@@ -260,10 +311,21 @@ export class AudioEngine {
     }
     this.playing = false;
     this.pausedFlag = false;
-    if (ctx && this.musicGain) {
-      this.musicGain.gain.cancelScheduledValues(ctx.currentTime);
-      this.musicGain.gain.setValueAtTime(this.volumes.musicVolume, ctx.currentTime);
-    }
+    this.resumeSeq += 1;
+    this.resetMusicGain();
+  }
+
+  private resetMusicGain(): void {
+    const ctx = this.ctx;
+    const g = this.musicGain;
+    if (!ctx || !g) return;
+    const t = ctx.currentTime;
+    g.gain.cancelScheduledValues(t);
+    g.gain.setValueAtTime(this.volumes.musicVolume, t);
+    // A source that just ended may leave the automated value at the fade floor
+    // until new audio is rendered; set the intrinsic value too so the next
+    // start always begins at the real music volume.
+    g.gain.value = this.volumes.musicVolume;
   }
 
   /* ------------------------- Menu preview playback ------------------------- */
@@ -323,6 +385,12 @@ export class AudioEngine {
     if (this.ctx) void this.ctx.close().catch(() => undefined);
     this.ctx = null;
   }
+}
+
+function trackAborted(): Error {
+  const err = new Error('Lecture annulée');
+  err.name = 'AbortError';
+  return err;
 }
 
 export const audioEngine = new AudioEngine();
