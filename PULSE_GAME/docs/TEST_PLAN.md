@@ -19,7 +19,7 @@ npm run typecheck && npm test && npm run build
 
 ## 2. Tests automatisés (Vitest)
 
-5 suites, **71 tests**, tous verts au 18/12/2026 (durée ~1,5 s).
+5 suites, **72 tests**, tous verts au 18/12/2026 (durée ~1,5 s).
 
 ### `tests/score-engine.test.ts`
 
@@ -75,6 +75,7 @@ Environnement Web Audio simulé (contexte, gains, sources, tampons factices) :
 - `startTrack` remplace la source en cours (l'ancienne est arrêtée et détachée) : un seul lecteur actif.
 - Un `startTrack` obsolète (chargement lent) est annulé sans créer de seconde source quand un démarrage plus récent survient.
 - `fadeOutAndStop` programme le fondu et l'arrêt réel de la source dans le graphe audio (sans minuterie JS) ; `onended` libère la source et restaure le gain ; un nouveau morceau ou `stopTrack` annule un fondu en cours.
+- Délai codeur MP3 : un tampon décodé plus long que la durée du chart démarre avec `offset = 1105 / 44100` s (~25 ms) sans décaler l'horloge ; un tampon déjà à la durée du chart démarre sans saut.
 - Pause / reprise : l'horloge musicale est figée pendant la suspension et reprend exactement au même endroit.
 - Reprise bloquée : `resume()` reste borné à 800 ms, reste en pause si le navigateur refuse, et suspend à nouveau le contexte si la reprise en attente aboutit trop tard.
 - Audio bloqué avant la première interaction : `ensureContext()` rend un contexte suspendu sans bloquer (course de 300 ms).
@@ -93,7 +94,7 @@ Environnement Web Audio simulé (contexte, gains, sources, tampons factices) :
 
 ## 4. Campagne navigateur réelle
 
-Environnement : Chromium headless via Playwright sur le serveur de développement Vite, fenêtre cloud. Tailles testées : **1024×693** (bureau), **844×390** et **667×375** (paysage mobile). Événements clavier et `PointerEvent` synthétiques (l'API `InputManager` ne filtre pas `isTrusted`, comme pour tout périphérique réel).
+Environnement : Chromium headless via Playwright sur le serveur de développement Vite, fenêtre cloud. Tailles testées : **1024×693** (bureau), **844×390**, **667×375** et **568×320** (paysage mobile). Événements clavier et `PointerEvent` synthétiques (l'API `InputManager` ne filtre pas `isTrusted`, comme pour tout périphérique réel).
 
 | Scénario | Résultat observé |
 |---|---|
@@ -155,6 +156,11 @@ Aucune erreur JavaScript non gérée n'a été relevée pendant ces scénarios (
   - hors-ligne partiel après la première visite → préchargement en arrière-plan de toutes les musiques, du kit UI, des fonds, particules, spritesheets, polices et cosmétiques par défaut (182 fichiers) ; réseau d'abord pour les JSON, cache d'abord pour les assets ; le beacon Cloudflare `/cdn-cgi/` n'est plus intercepté.
 - **Passe proactive — écran de fin sur mobile paysage** :
   - à 844×390 et 667×375, les libellés de statistiques étaient tronqués (« PRÉCIS… », « MEILLE… ») et la carte des jugements affichait une barre de défilement inutile (filigrane débordant en bas) → mise en page compacte dédiée jusqu'à 900 px de large, filigrane contenu dans la carte, libellé « Combo max », boutons d'action agrandis (39–41 px de haut) ; captures 52 à 54 dans `shots/` (après) contre 50 et 51 (avant).
+- **Passe proactive — ressenti de jeu (timing et lisibilité)** :
+  - synchronisation : l'analyse du signal décodé (analyse du tampon Web Audio, dérivée autour des temps forts) montre que les 6 MP3 + le tutoriel conservent le délai codeur MP3 de 1105 échantillons (~25 ms) : le premier kick de « Sugar Rush » arrivait à +24,7 ms du temps 0 du chart. `startTrack(url, leadIn, duration)` saute maintenant ce délai quand le tampon décodé dépasse la durée du chart ; vérifié dans le navigateur : source démarrée avec `offset = 0,025057 s`, kick ramené à −0,4 ms du temps théorique ; test unitaire ajouté. Parties complètes automatiques (appuis `PointerEvent` calés sur l'horloge audio) : « Aurora Drift » Normal 232/232 PERFECT, « Sugar Rush » Expert 475 PERFECT + 10 MISS volontaires pour le retour de raté, « Neon Orbit » Difficile 351/351 PERFECT ; moyennes des deltas par tiers début/milieu/fin : 7,3/9,1/8,6 ms, 7,0/7,1/7,5 ms et 9,0/8,1/8,7 ms (latence de dispatch rAF), soit aucune dérive ; 60 FPS constants, horloge à taux 1,00001 ;
+  - lisibilité : dans les drops denses Expert (8 à 9 notes/s), les gros bursts blancs dessinés par-dessus les notes masquaient les orbes, les pads et le jugement sur 667×375 et 568×320. Les bursts sont réduits (205/140 u au lieu de 250/170 u, alpha 0,68/0,48), le flash PERFECT passe de 0,16 à 0,10, et `VfxSystem.drawBack()` est dessiné sous les notes tandis que `drawOverlay()` garde le flash et la vignette de rupture au-dessus. Vérifié par captures avant/après 73 à 79 → 80 à 83 : orbes et anneaux nets sous les impacts, jugement PERFECT/MISS lisible, score/combo/multiplicateur/barre de progression entièrement visibles à 667×375 et 568×320 ;
+  - courbe de difficulté et jouabilité : densité jugée par section croissante et régulière (Facile ~1,1 note/s, Normal 2,2–4,5, Difficile 3,3–6,7, Expert 4,8–9,3 en drop), aucun moment ne demande 4 doigts simultanés (3 au maximum : deux HOLD + un TAP), aucun conflit de pad ou chevauchement HOLD/SLIDE (validé par les tests de contenu) ; les 485 notes de « Sugar Rush » Expert et les 351 de « Neon Orbit » Difficile sont toutes atteignables en timing parfait. Aucun rééquilibrage de chart nécessaire ;
+  - la calibration existante (offset ±200 ms + 8 clics dans les Réglages) reste disponible et n'a pas été dupliquée dans le HUD ou la pause pour éviter d'alourdir l'écran.
 - **Passe proactive — fiabilité audio et chargement** :
   - fin de morceau : le fondu était lancé mais sa minuterie d'arrêt était annulée au changement d'écran, et le gain restait au plancher du fondu → `fadeOutAndStop()` programme maintenant le fondu et `source.stop()` dans le graphe audio, `onended` libère la source et restaure le gain (0,8) ; vérifié en navigateur : source libérée, `isPlaying=false`, gain 0,8 sur l'écran de résultats, morceau suivant audible ;
   - relance / changement de morceau : `startTrack` invalide les démarrages en attente (jeton) et arrête l'ancienne source avant d'en créer une nouvelle ; clic de reprise bloqué contre les doubles appuis (garde `resuming`) ;
@@ -166,7 +172,7 @@ Aucune erreur JavaScript non gérée n'a été relevée pendant ces scénarios (
 
 - **Téléphone physique** : aucun appareil réel n'est connecté à l'environnement de développement. Les tests « mobile » ont été faits en émulation Chromium (format 844×390, DPR 3, tactile, UA Android, bridage CPU). Restent non vérifiés sur un vrai appareil : l'installation depuis l'écran d'accueil (Android et iOS), le rendu sonore à l'oreille et le volume réel, la compensation Bluetooth réelle, l'orientation verrouillée en mode installé, les encoches et zones sûres physiques, le réveil d'écran (Wake Lock) et la rotation matérielle.
 - **Écoute réelle** : le son ne peut pas être écouté dans l'environnement de test. La chaîne audio a été validée par l'état du contexte (`running`), un analyseur sur le bus musique (RMS/pic non nuls), l'évolution de l'horloge et la synchronisation des notes (deltas ≤ 20 ms sur des appuis calés sur l'horloge). Le rendu sonore des 7 MP3 et des effets n'a pas été vérifié à l'oreille.
-- **Navigateurs autres que Chromium** : Safari iOS, Firefox, Samsung Internet non testés. Les correctifs iOS sont écrits d'après les contraintes connues de Safari (AudioSession, déverrouillage dans le geste, seek après `loadedmetadata`) mais non exécutés sur Safari.
+- **Navigateurs autres que Chromium** : Safari iOS, Firefox, Samsung Internet non testés. Les correctifs iOS sont écrits d'après les contraintes connues de Safari (AudioSession, déverrouillage dans le geste, seek après `loadedmetadata`) mais non exécutés sur Safari. La compensation du délai codeur MP3 ne s'active que si le tampon décodé dépasse la durée du chart ; le comportement réel du décodeur Safari sur ces MP3 sans étiquette gapless reste à confirmer sur appareil (si Safari retire déjà ce délai, la compensation est nulle).
 - **Installation PWA réelle** : le manifeste, les icônes et le service worker sont validés sur le site HTTPS (contrôles d'installabilité Chromium : seul `in-incognito` signale le contexte de test privé). L'installation effective par l'OS (invite « Installer l'application », lancement en plein écran) n'a pas été cliquée dans un navigateur non privé.
 - **Mode avion matériel** : le hors-ligne a été simulé par la coupure réseau de Playwright (`context.setOffline(true)`) sur le site HTTPS, après préchargement complet. Un vrai mode avion n'a pas été activé sur téléphone.
 - **Tests E2E versionnés** : la campagne Playwright a été exécutée manuellement ; aucun script n'est inclus dans le dépôt.

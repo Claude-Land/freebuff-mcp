@@ -39,7 +39,7 @@ Le gameplay, l'audio et le rendu sont **indépendants** :
 | Module | Fichiers | Rôle |
 |---|---|---|
 | **Core** | `src/core/types.ts`, `utils.ts`, `Storage.ts`, `Assets.ts` | Types partagés, fonctions pures (formatage, easing, hash, RNG déterministe, couleurs), `JsonStore` sécurisé, cache et préchargeur d'images |
-| **Audio** | `src/audio/AudioEngine.ts`, `Sfx.ts` | Contexte Web Audio, gain musique/effets, compresseur, chargement/décodage/cache des morceaux, source unique, horloge, pause/reprise, fin de morceau avec fondu et arrêt réel, aperçus HTMLAudio, effets sonores synthétisés |
+| **Audio** | `src/audio/AudioEngine.ts`, `Sfx.ts` | Contexte Web Audio, gain musique/effets, compresseur, chargement/décodage/cache des morceaux, source unique, horloge, compensation du délai codeur MP3, pause/reprise, fin de morceau avec fondu et arrêt réel, aperçus HTMLAudio, effets sonores synthétisés |
 | **Chart / Timeline** | `src/gameplay/ChartRuntime.ts`, `src/content/Catalog.ts` | Validation et développement des charts (`double` → 2 taps liés), catalogue des morceaux, chargement JSON |
 | **Gameplay** | `src/gameplay/GameplayEngine.ts`, `InputManager.ts` | Machine à états des notes (pending / holding / sliding / done), jugement, combo, gestion des pointeurs, multitouch et clavier |
 | **Scoring** | `src/gameplay/ScoreSystem.ts` | Score déterministe, multiplicateurs, précision, rangs, score maximum |
@@ -59,7 +59,7 @@ Le gameplay, l'audio et le rendu sont **indépendants** :
    - crée `GameplayEngine` avec les notes neuves et un `ScoreSystem` neuf ;
    - passe l'état à `ready`.
 3. Si le contexte audio est déjà `running` (geste utilisateur lors de la navigation), `beginPlay()` démarre automatiquement. Sinon l'overlay « Touchez pour commencer » appelle `onStartTap()` → `ensureContext()` → `beginPlay()`.
-4. `beginPlay()` appelle `audio.startTrack(url, 2.4)` : l'horloge du chart vaut `-2.4 s` pendant le décompte, `0` au premier échantillon audio.
+4. `beginPlay()` appelle `audio.startTrack(url, 2.4, duration)` : l'horloge du chart vaut `-2.4 s` pendant le décompte, `0` au premier temps audible.
 5. Chaque frame (`requestAnimationFrame`) :
    - `time = audio.clock() - offsetSec` ;
    - `engine.update(time)` (MISS automatiques, fins de HOLD, expiration des SLIDE) ;
@@ -80,7 +80,7 @@ Le gameplay, l'audio et le rendu sont **indépendants** :
 ## 4. Horloge audio et synchronisation
 
 - Un seul morceau est joué via un `AudioBufferSourceNode` créé par `AudioEngine.startTrack()`. Un jeton (`startToken`) invalide les démarrages en attente dès qu'un nouveau `startTrack()`, `stopTrack()` ou `fadeOutAndStop()` survient ; l'ancienne source est arrêtée et détachée avant d'en créer une nouvelle, et une lecture obsolète lève une erreur `AbortError` sans créer de source. `fadeOutAndStop()` programme le fondu et `src.stop(fin)` dans le graphe audio ; `onended` libère la source et restaure le gain musique.
-- `startedAt = ctx.currentTime + leadIn` ; `src.start(startedAt)` programme la lecture. `clock() = ctx.currentTime - startedAt`. Pendant une pause, `ctx.suspend()` fige `currentTime` : l'horloge et les notes reprennent exactement au même endroit.
+- `startedAt = ctx.currentTime + leadIn` ; `src.start(startedAt, trim)` programme la lecture. `trim` vaut `1105 / 44100` s (~25 ms) quand le tampon décodé est plus long que la durée du chart : les MP3 sans étiquette gapless conservent le délai codeur LAME au début, et ce saut le retire pour que le temps 0 du chart tombe sur le premier temps. Si le décodeur a déjà retiré ce délai (tampon à la durée du chart), `trim = 0`. `clock() = ctx.currentTime - startedAt`. Pendant une pause, `ctx.suspend()` fige `currentTime` : l'horloge et les notes reprennent exactement au même endroit.
 - `leadIn = 2.4 s` (constante `LEAD_IN` de `GameScreen`). Pendant le décompte, `time` est négatif : les premières notes approchent déjà.
 - **Offset de synchronisation** : `chartTime = audio.clock() − offsetMs / 1000 − chart.offset`. L'offset joueur (réglages, ms) et l'offset initial du chart (`offset`, secondes, 0 par défaut) s'ajoutent ; une valeur positive retarde les notes et les jugements. L'horloge audio, elle, n'est jamais modifiée.
 - **Latence de sortie** : `audio.clock()` retire aussi `AudioContext.outputLatency` (plafonnée à 500 ms) pour que les notes visuelles et les jugements correspondent au son réellement entendu (haut-parleur du téléphone, Bluetooth).
@@ -109,7 +109,7 @@ Le gameplay, l'audio et le rendu sont **indépendants** :
 - **Notes** : orbe (skin équipée), traînée (cosmétique), lien DOUBLE, repère SPECIAL, ruban HOLD (avec progression et tête active), flèche/rail SLIDE ; états actifs distincts.
 - **Réception** : anneau (cosmétique ou `hit_ring_01`), halo, flash d'impact (VFX cosmétique), ouverture de l'anneau à l'approche.
 - **Jugements** : images `judgment_*.png`, delta en ms pour PERFECT/GREAT/GOOD.
-- **VfxSystem** : 260 particules préallouées (pool sans allocation par impact), spritesheets (anneau, burst parfait, flamme de combo, onde de choc, éclat de cristal), images de burst, ripples, flash, secousses. Le nombre de particules et l'intensité sont réduits par `particleFactor` et `intensity` issus des réglages ; `reduceMotion` atténue secousses et zoom.
+- **VfxSystem** : 260 particules préallouées (pool sans allocation par impact), spritesheets (anneau, burst parfait, flamme de combo, onde de choc, éclat de cristal), images de burst, ripples, flash, secousses. `drawBack()` est appelé avant les notes : bursts, particules et ripples passent sous les orbes pour ne jamais masquer la lecture ; `drawOverlay()` est appelé après les notes pour le flash léger et la vignette de rupture de combo. Les bursts et le flash sont dimensionnés pour rester lisibles enchaînés à haute densité, les effets spéciaux gardent une taille supérieure. Le nombre de particules et l'intensité sont réduits par `particleFactor` et `intensity` issus des réglages ; `reduceMotion` atténue secousses et zoom.
 - **HUD** : score, précision, combo et badge de multiplicateur (`combo_badge_x2..5.png`), barre de progression, titre, bouton pause. Le HUD est en DOM au-dessus du canvas.
 
 ## 7. Progression et sauvegarde
