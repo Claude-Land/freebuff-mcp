@@ -1,6 +1,6 @@
 import type { Screen, ScreenCtx } from '../App';
 import type { DifficultyKey, LocalizedText, PlayResult, SongDef, TutorialDef } from '../../core/types';
-import { clamp, formatInt, formatPercent, formatSignedMs, formatTime } from '../../core/utils';
+import { clamp, formatInt, formatPercent, formatSignedMs, formatTime, recordDeltaDisplay } from '../../core/utils';
 import { images, PARTICLE_SPRITES, SPRITES, UI_IMAGES } from '../../core/Assets';
 import { GameplayEngine, type JudgeEvent } from '../../gameplay/GameplayEngine';
 import { multiplierForCombo } from '../../gameplay/ScoreSystem';
@@ -51,6 +51,8 @@ export class GameScreen implements Screen {
   private lastHintIndex = -1;
   private lastCountLabel = '';
   private lastJudgmentTimer: number | null = null;
+  private bestScore = 0;
+  private recordBeaten = false;
   private resuming = false;
   private loadTimer: number | null = null;
   private loadReject: ((err: Error) => void) | null = null;
@@ -68,6 +70,7 @@ export class GameScreen implements Screen {
   private hud!: HTMLElement;
   private scoreVal!: HTMLElement;
   private accVal!: HTMLElement;
+  private recordDelta!: HTMLElement;
   private comboWrap!: HTMLElement;
   private comboVal!: HTMLElement;
   private multImg!: HTMLImageElement;
@@ -147,10 +150,11 @@ export class GameScreen implements Screen {
       this.comboBadgeWrap,
     ]);
 
+    this.recordDelta = el('span', { class: 'hud-score-delta hidden' }, '');
     const scoreBox = el('div', { class: 'hud-score' }, [
       el('div', { class: 'hud-caption' }, t('game.score')),
       this.scoreVal,
-      this.accVal,
+      el('div', { class: 'hud-score-meta' }, [this.accVal, this.recordDelta]),
     ]);
 
     this.progressFill = el('div', { class: 'hud-progress-fill' });
@@ -373,7 +377,9 @@ export class GameScreen implements Screen {
         this.musicUrl = `content/${song.music}`;
         this.accent = song.accent;
         this.accent2 = song.accent2;
+        this.bestScore = app.player.getRecord(song.id, this.difficulty)?.bestScore ?? 0;
       }
+      this.recordBeaten = false;
 
       const settings = settingsStore.get();
       this.intensity = settingsStore.visualFactor;
@@ -650,6 +656,7 @@ export class GameScreen implements Screen {
     if (this.scoreVal.textContent !== scoreText) this.scoreVal.textContent = scoreText;
     const acc = formatPercent(score.accuracyLive, 2);
     if (this.accVal.textContent !== acc) this.accVal.textContent = acc;
+    this.updateRecordDelta(score.score, time);
     const combo = score.combo;
     const comboText = String(combo);
     if (this.comboVal.textContent !== comboText) this.comboVal.textContent = comboText;
@@ -662,6 +669,25 @@ export class GameScreen implements Screen {
     this.progressFill.style.width = `${(frac * 100).toFixed(2)}%`;
     const pText = `${formatTime(Math.max(0, time))} / ${formatTime(dur)}`;
     if (this.progressText.textContent !== pText) this.progressText.textContent = pText;
+  }
+
+  /** Live gap against the same song+difficulty record, hidden on a first attempt. */
+  private updateRecordDelta(score: number, time: number): void {
+    const display = time >= 0 ? recordDeltaDisplay(score, this.bestScore) : null;
+    if (!display) {
+      if (!this.recordDelta.classList.contains('hidden')) this.recordDelta.classList.add('hidden');
+      return;
+    }
+    if (this.recordDelta.textContent !== display.text) this.recordDelta.textContent = display.text;
+    this.recordDelta.classList.remove('hidden', 'ahead', 'behind', 'even');
+    this.recordDelta.classList.add(display.state);
+    if (display.state === 'ahead' && !this.recordBeaten) {
+      this.recordBeaten = true;
+      this.recordDelta.classList.remove('beat');
+      void this.recordDelta.offsetWidth;
+      this.recordDelta.classList.add('beat');
+      this.app.sfx.play('record');
+    }
   }
 
   private currentMult = 0;

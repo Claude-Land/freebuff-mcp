@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { PlayResult, SongCatalogFile } from '../src/core/types';
 import { JsonStore, type StorageLike } from '../src/core/Storage';
+import { recordDeltaDisplay } from '../src/core/utils';
 import {
   PlayerState,
   SAVE_KEY,
@@ -647,6 +648,37 @@ describe('Cosmetics catalog', () => {
     expect(defaults).toHaveLength(7);
     expect(unlockedCount(defaults)).toBe(0);
     expect(unlockedCount([...defaults, 'skin_02_liquid_mercury', 'badge_01_rookie'])).toBe(1);
+  });
+
+  it('hides the live record delta when there is no usable record', () => {
+    expect(recordDeltaDisplay(1250, undefined)).toBeNull();
+    expect(recordDeltaDisplay(1250, 0)).toBeNull();
+    expect(recordDeltaDisplay(1250, -10)).toBeNull();
+  });
+
+  it('formats a positive live gap against the record', () => {
+    expect(recordDeltaDisplay(2, 1)).toEqual({ delta: 1, text: '+1', state: 'ahead' });
+    expect(recordDeltaDisplay(4250, 3000)).toEqual({ delta: 1250, text: '+1,250', state: 'ahead' });
+    expect(recordDeltaDisplay(1250000, 1230000)).toEqual({ delta: 20000, text: '+20,000', state: 'ahead' });
+  });
+
+  it('formats a discreet negative gap and the tie state', () => {
+    expect(recordDeltaDisplay(700, 1000)).toEqual({ delta: -300, text: '-300', state: 'behind' });
+    expect(recordDeltaDisplay(1000, 1000)).toEqual({ delta: 0, text: '0', state: 'even' });
+  });
+
+  it('stores the best score per song and difficulty, and only that pair feeds the live delta', () => {
+    const { player } = freshPlayer();
+    const easy = makeResult({ songId: SONG.id, difficulty: 'easy', score: 4200 });
+    player.recordPlay(easy, SONG, 100);
+    expect(player.getRecord(SONG.id, 'easy')?.bestScore).toBe(4200);
+    expect(player.getRecord(SONG.id, 'normal')).toBeUndefined();
+    expect(recordDeltaDisplay(5000, player.getRecord(SONG.id, 'easy')?.bestScore)).toEqual({ delta: 800, text: '+800', state: 'ahead' });
+    // A lower replay keeps the record; a different difficulty has no record to compare with.
+    const lower = player.recordPlay(makeResult({ songId: SONG.id, difficulty: 'easy', score: 3000 }), SONG, 100);
+    expect(lower.newRecord).toBe(false);
+    expect(player.getRecord(SONG.id, 'easy')?.bestScore).toBe(4200);
+    expect(recordDeltaDisplay(5000, player.getRecord(SONG.id, 'normal')?.bestScore)).toBeNull();
   });
 
   it('exposes 4 themes with valid backgrounds and palettes', () => {

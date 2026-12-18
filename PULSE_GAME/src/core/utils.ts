@@ -23,6 +23,24 @@ export function formatInt(n: number): string {
   return sign + out;
 }
 
+export type RecordDeltaState = 'ahead' | 'behind' | 'even';
+
+export interface RecordDeltaDisplay {
+  delta: number;
+  text: string;
+  state: RecordDeltaState;
+}
+
+/** Live gap against a personal best; null when there is no usable record yet. */
+export function recordDeltaDisplay(score: number, bestScore: number | undefined): RecordDeltaDisplay | null {
+  const best = bestScore ?? 0;
+  if (!Number.isFinite(best) || best <= 0) return null;
+  const delta = Math.round(score) - Math.round(best);
+  const text = delta > 0 ? `+${formatInt(delta)}` : formatInt(delta);
+  const state: RecordDeltaState = delta > 0 ? 'ahead' : delta < 0 ? 'behind' : 'even';
+  return { delta, text, state };
+}
+
 export function formatTime(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
   const m = Math.floor(s / 60);

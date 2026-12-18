@@ -69,9 +69,14 @@
   font-variant-numeric: tabular-nums;
   text-shadow: 0 0 18px rgba(var(--accent-rgb), 0.5);
 }
-.hud-acc-pill {
-  align-self: flex-start;
+.hud-score-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
   margin-top: 0.05rem;
+}
+.hud-acc-pill {
+  align-self: center;
   font-family: var(--button);
   font-weight: 700;
   font-size: 0.64rem;
@@ -81,6 +86,58 @@
   background: rgba(var(--accent2-rgb), 0.12);
   border: 1px solid rgba(var(--accent2-rgb), 0.3);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hud-score-delta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--button);
+  font-weight: 800;
+  font-size: 0.64rem;
+  line-height: 1.2;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.hud-score-delta.behind {
+  color: rgba(255, 255, 255, 0.56);
+}
+.hud-score-delta.even {
+  color: rgba(255, 255, 255, 0.74);
+}
+.hud-score-delta.ahead {
+  color: #7dffc0;
+  border-color: rgba(125, 255, 192, 0.5);
+  background: rgba(16, 64, 48, 0.62);
+  box-shadow: 0 0 12px rgba(99, 242, 176, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.hud-score-delta.beat {
+  animation: recordBeat 0.8s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.hud-score-delta.beat::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 1px solid rgba(125, 255, 192, 0.85);
+  animation: recordRing 0.8s ease-out both;
+}
+@keyframes recordBeat {
+  0% { transform: scale(1); }
+  22% { transform: scale(1.24); box-shadow: 0 0 22px rgba(125, 255, 192, 0.65); }
+  55% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+@keyframes recordRing {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.8); }
 }
 .hud-tutorial-chip {
   align-self: flex-start;

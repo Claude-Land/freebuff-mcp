@@ -1828,6 +1828,8 @@ html.reduce-motion .result-rank-ring,
 html.reduce-motion .tutorial-result-orb > img,
 html.reduce-motion .preview-orb-float,
 html.reduce-motion .game-loading-orb,
+html.reduce-motion .hud-score-delta.beat,
+html.reduce-motion .hud-score-delta.beat::after,
 html.reduce-motion .screen-bg {
   animation: none !important;
 }
@@ -1843,7 +1845,9 @@ html.reduce-motion .song-card {
   .home-bg,
   .float-orb,
   .play-cta-shine,
-  .result-rank-ring {
+  .result-rank-ring,
+  .hud-score-delta.beat,
+  .hud-score-delta.beat::after {
     animation: none !important;
   }
 }
